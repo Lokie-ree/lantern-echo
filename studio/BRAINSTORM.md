@@ -20,6 +20,14 @@ Open ideas, not decisions. Randall's calls go in `DECISIONS.md`.
 - Optional tests before any code: play it live in class (everyone freezes on a clap, the fake freezes a beat late), or ask a competitive student, "What's a game you lost and instantly wanted to play again, and why?"
 - **Pick up here:** does the chase fix it, or do we go a different way?
 
+**Later the same night: Randall brought an outside take**
+- It frames the Question as speedrunning vs. mystery, with three directions: (1) mystery lives in creature behavior, which racers later exploit; (2) curiosity unlocks faster shortcuts; (3) pick one lane, either a ghost race or a curiosity diorama.
+- It also suggests a web export test on day one, no menus (a hub room with doors, or stages that auto-advance), and one new wrinkle per stage.
+- Claude's recommendation, waiting on Randall: direction 1 replaces idea 2 as front-runner. Add the ghost of your own best run as the one twist, and a creature that reacts differently from its lookalikes in the last stage. Do the web test first, auto-advance the stages, and use one wrinkle per stage.
+- Draft Question, not approved: "Can learning how creatures think make a short run worth racing again and again?"
+- Unproven: saves, controllers, and itch.io access on the school's Chromebooks.
+- **Pick up here instead:** does direction 1 feel like the game?
+
 **How idea 2 would use the Foundation four**
 - Scene instancing: the crowd · State machine: each creature · Autoload: score between rounds · Save and load: best streak
 
