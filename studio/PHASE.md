@@ -1,0 +1,27 @@
+# Prototype 2: current phase
+
+**Phase:** 1 of 5, Brief
+**Started:** 2026-12-09 · **Sittings used:** 1 of about 3
+**Gate to pass:** Randall approves `GAME_BRIEF.md`. The Features list is then locked.
+
+## This phase's list
+- [x] Learning goal: the Foundation four (Randall, 2026-12-09)
+- [ ] The Question
+- [ ] Pitch, core loop, win and lose
+- [ ] Design pillars
+- [ ] Features (7 or fewer) and Out of scope
+- [ ] Parking lot sorted: each carried-over idea is in, out, or still parked
+
+## Tune rounds (2 per target, then keep / cut / park)
+| Target | Rounds used | Status |
+| --- | --- | --- |
+
+## Done checklist (whole prototype, checked in Finish)
+- [ ] The Question has a written answer, even if it's "no"
+- [ ] Every Feature is built, or cut with a reason
+- [ ] Godot headless check passes with no errors
+- [ ] Everything works on keyboard and controller
+- [ ] At least one round of student playtests, with notes
+- [ ] Keep list written, with the values behind it
+- [ ] "What I learned" note: Godot concepts used, what to do differently
+- [ ] Merged to main and tagged v1.0
