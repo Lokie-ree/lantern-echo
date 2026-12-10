@@ -29,9 +29,17 @@ Race through three dark rooms guarded by strange creatures. You can't fight them
 - **Lose:** the run clock reaches its limit (an `@export` number, set by playtesting).
 - **Restart:** one button restarts the whole run, never a single stage.
 
+## Who plays, and on what
+From Randall, 2026-12-09: school Chromebooks are likely locked down, and he can't ask for a game to be whitelisted. A handful of students have Windows laptops. Students may end up playing at home on mobile devices and bringing him feedback the next day.
+
+Proposed plan:
+- **Phone first, at home,** in the browser. Left thumb drags to move, right thumb taps to call.
+- **Keyboard and controller** for Randall's PC and the Windows laptops.
+- **Two kinds of feedback:** a few students watched in person, plus phone players reporting their time and where they got stuck.
+
 ## Design pillars
 1. **The mystery is in behavior, not the map.** Knowing the rooms should never be enough.
-2. **Every creature state is readable with the sound off.** Color, posture, or a light ring carries it. Sound only backs it up.
+2. **Every creature state is readable on a phone with the sound off.** Color, posture, or a light ring carries it. Sound only backs it up.
 3. **Creatures play fair.** The same situation always gets the same reaction, so a fast run is skill and never luck.
 4. **Learn it from one safe encounter, with no text.**
 5. **One new wrinkle per stage, and each stage is harder than the last.**
@@ -44,7 +52,7 @@ Race through three dark rooms guarded by strange creatures. You can't fight them
 | 3 | Two creatures whose reactions overlap |
 
 ## Features (7 or fewer, locked when the brief is approved)
-1. Movement and a call you can drop, on keyboard and controller
+1. Movement and a call you can drop, on touch, keyboard, and controller
 2. One creature with a state machine and clear visual states
 3. Three stages that flow into each other, with one wrinkle each
 4. Run clock that starts on your first input, with a whole-run restart
@@ -55,7 +63,7 @@ Race through three dark rooms guarded by strange creatures. You can't fight them
 That's all seven. Anything new goes to the parking lot.
 
 ## Build order
-1. **Web test first:** a moving square on itch.io, before any game code. Use the single-threaded export. Check that it loads on the devices students use, that clicking the frame wakes up the keyboard and controller, and that a save survives closing the tab. Godot's docs say saves inside an embedded page need third-party cookies allowed, so saving could fail there.
+1. **Web test first:** a moving square on itch.io, before any game code. Use the single-threaded export. Try it on Randall's phone and PC. Check that it loads and runs smoothly, that touch, keyboard, and controller all work once the frame is tapped or clicked, and that a save survives closing the browser. Godot's docs say saves inside an embedded page need third-party cookies allowed, so saving could fail there. If it does, try hosting the game on its own page.
 2. One creature in one room. If baiting it isn't fun, stop and rethink.
 3. The other stages, then the clock and best time.
 4. The ghost, only after the Phase 3 gate.

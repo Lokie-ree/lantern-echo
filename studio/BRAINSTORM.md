@@ -27,7 +27,7 @@ Open ideas, not decisions. Randall's calls go in `DECISIONS.md`.
 - Draft Question, not approved: "Can learning how creatures think make a short run worth racing again and again?"
 - Unproven: saves, controllers, and itch.io access on the school's Chromebooks.
 - Randall then shared a second outside review of direction 1. Its points are folded into the draft `GAME_BRIEF.md`, with one difference: the liar is parked rather than randomized, because a random liar makes some runs luckier than others.
-- **Pick up here instead:** Randall reads the draft brief. Open calls are the catch rule, and which devices students will play on.
+- **Pick up here instead:** Randall reads the draft brief. The open call is the catch rule. Students may mostly play on phones at home (Randall, 2026-12-09), so touch controls are in the draft.
 
 **How idea 2 would use the Foundation four**
 - Scene instancing: the crowd · State machine: each creature · Autoload: score between rounds · Save and load: best streak
