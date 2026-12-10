@@ -1,6 +1,6 @@
 # Prototype 2 (placeholder name): Game Brief
 
-**Phase 1 draft 2, 2026-12-10. Ready for Randall's approval. Nothing is locked until he gives it.**
+**Phase 1 draft 3, 2026-12-10 (Randall's revision). Waiting for Randall's approval. Nothing is locked until he gives it.**
 
 ## Question this prototype answers
 Can learning how creatures think make a short run worth racing again and again?
@@ -15,13 +15,13 @@ The Foundation four *(Randall, 2026-12-09)*, and the job each one has here:
 Custom Resources and menus built with Containers and Themes wait for prototype 3.
 
 ## One-line pitch
-Race through three dark rooms guarded by strange creatures. You can't fight them, but once you learn how they think, you can bait them out of your way.
+Race through three dark rooms guarded by strange creatures. You can't fight them, but once you learn how they think, you can bait them out of your way—and cut closer and closer to shave seconds off your best run.
 
 ## Core loop
 1. **Watch** a creature to see what it's doing.
-2. **Call:** drop a call where you're standing. Creatures react to it.
-3. **Slip past** while they're busy.
-4. **Finish, see your time, and go again faster.**
+2. **Call:** drop a limited-range pulse where you're standing (brief cooldown, or one active call at a time). Creatures inside its reach react.
+3. **Cut through** the gap before they reset—wide and safe on run one, tight and in-stride when racing.
+4. **Finish, see your time, and go again faster**—racing your own ghost once Phase 4 is in.
 
 ## Win and lose
 - **Win:** reach the end of stage 3. Everyone who keeps going gets there.
@@ -49,24 +49,25 @@ The run clock sits at the top center.
 
 ## Design pillars
 1. **The mystery is in behavior, not the map.** Knowing the rooms should never be enough.
-2. **Every creature state is readable on a phone with the sound off.** Shape, color, posture, or a light ring carries it. Sound only backs it up.
-3. **Creatures play fair.** The same situation always gets the same reaction, so a fast run is skill and never luck.
-4. **Learn it from one safe encounter, with no text.**
-5. **One new wrinkle per stage, and each stage is harder than the last.**
+2. **Safe is slow; fast is brave.** Every room has a cautious line to learn on run one, and a tighter, riskier line to master on run ten.
+3. **Every creature state is readable on a phone with the sound off.** Shape, color, posture, or a light ring carries it. Sound only backs it up.
+4. **Creatures play fair.** The same situation always gets the same reaction, so a fast run is skill and never luck.
+5. **Learn it from one safe encounter, with no text.**
+6. **One new wrinkle per stage, and each stage is harder than the last.**
 
 ## Stages
-| Stage | Creature | What it teaches |
+| Stage | Creatures | What it teaches |
 | --- | --- | --- |
-| 1 | **The Seeker:** a warm amber circle that leans in and moves **toward** your call | Lure it out of the way |
-| 2 | **The Shy One:** a cool cyan diamond that darts **away** from your call | Herd it, by choosing where you stand |
-| 3 | **Both in one room** | One call can pull the Seeker and push the Shy One, splitting a lane open |
+| 1 | **The Seeker:** a warm amber circle that leans in and moves **toward** a call within its reach | Lure it off the doorway—safely from the edge at first, then in stride to save time |
+| 2 | **The Shy One:** cool cyan diamond(s) that dart **away** from a call within reach | Herd it by choosing where you stand—and navigate tight geometry (or a second Shy One) without blocking your own exit |
+| 3 | **Seekers and Shy Ones overlapping** | Step into the narrow pocket between them so one call pulls amber in and pushes cyan out, splitting a brief lane open |
 
-Both are **one creature scene** with one state machine. An `@export` trait picks toward or away, and sets the shape and color.
+All creatures are **one creature scene** with one state machine, stamped out through scene instancing. An `@export` trait picks toward or away, and sets the shape and color.
 
 ## Features (7 or fewer, locked when the brief is approved)
-1. Movement and a call you drop, on touch, keyboard, and controller
+1. Movement and a limited-range pulse call (with a brief cooldown or one active call at a time), on touch, keyboard, and controller
 2. One creature scene with a state machine, clear visual states, and a Seeker / Shy One trait
-3. Three stages that flow into each other, with one wrinkle each
+3. Three stages that flow into each other, using instanced creatures and tight room layouts for one new wrinkle per stage
 4. Run clock that starts on your first input, with a whole-run restart on every input type
 5. The catch rule: shove, stun, and a catch count
 6. Best time saved, and a finish screen made to be screenshotted: big final time, `NEW BEST` tag, catch count, go again, and the save wipe
@@ -79,13 +80,14 @@ That's all seven. Anything new goes to the parking lot.
    - **Put the same build in two places:** itch.io and a plain static page. A borrowed iPhone is hard to come by, so one 10-minute session should answer both. Saves inside itch.io's embedded page may not last on an iPhone. If they don't, the static page becomes the home for the game.
    - **Try it on** an iPhone, Randall's Android, and his PC.
    - **Pass means** it runs smoothly for 10 minutes with sound, touch and controller work after the first tap or click, landscape fits the screen, and the saved number survives closing the browser.
-2. One creature (the Seeker) in one room. If baiting it isn't fun, stop and rethink.
-3. The Shy One, stage 3, then the clock, best time, and finish screen.
-4. The ghost, only after the Phase 3 gate.
+2. **One creature (the Seeker) in one room.** Tune the call's reach and rhythm here. If baiting it and cutting past feels flat instead of tense, stop and rethink.
+3. **The Shy One, stage 3, then the clock, best time, and finish screen.** Test multiple instanced creatures and room layouts with plain shapes before polishing.
+4. **The ghost,** only after the Phase 3 gate.
 
 ## Still open, to settle by building
-- **Why a creature is dangerous when you haven't called.** Simplest version: it guards a doorway, and touching it counts as a catch. Try that in step 2.
-- **Whether the stage 3 split works.** Calls drop where you stand, so you have to get between the two creatures first. Try it with plain shapes before drawing the room.
+- **Call reach, duration, and cooldown (or one-active-call limit):** tuned in step 2 so calling feels strategic and creates a real gap between safe play and fast play.
+- **Why a creature is dangerous when you haven't called:** simplest version is guarding a doorway or lane, where touching it triggers the shove-and-stun catch. Try that in step 2.
+- **Stage 2 and 3 creature counts and room geometry:** test whether two Shy Ones in stage 2 and two-to-three overlapping creatures in stage 3 make routing sharper without feeling unfair, using plain shapes first.
 
 ## Keep
 What Randall loves as built, never changed without asking. Add the values behind each line.
