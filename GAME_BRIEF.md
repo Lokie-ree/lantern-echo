@@ -28,7 +28,7 @@ Race through three dark rooms guarded by strange creatures. You can't fight them
 ## Movement and view
 - **Quick and crisp:** you start and stop fast, unlike Lantern Drift's float. Tight gaps and thumbs on glass need control.
 - **One room, one screen:** the camera never scrolls, so you can always watch every creature.
-- **Run length:** about 45 seconds for a good run, and 2 to 3 minutes for a first one.
+- **Run length is an outcome, not a target.** Good feel decides it. Three single-screen rooms may land around 15 to 25 seconds for a practiced run, and nothing gets slowed down to stretch that.
 
 ## Win and lose
 - **Win:** reach the end of stage 3. Everyone who keeps going gets there.
@@ -38,6 +38,8 @@ Race through three dark rooms guarded by strange creatures. You can't fight them
 
 ## Fair-race rules
 - **The world waits for you.** The clock and the creatures both start on your first input, so every run begins the same way.
+- **One catch at a time.** After a stun you get a brief grace beat when you can't be caught again, so nobody gets trapped in a corner. Creatures still block you during it, so a hit never lets you walk through one.
+- **The run number counts every run ever,** stored in the save file, so it shows who came back the next day.
 - **Creatures always return to their post** after reacting, so one can't block your exit for good.
 - **The finish screen ignores taps for its first second,** so nobody skips their time by accident.
 
