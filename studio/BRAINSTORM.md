@@ -26,7 +26,8 @@ Open ideas, not decisions. Randall's calls go in `DECISIONS.md`.
 - Claude's recommendation, waiting on Randall: direction 1 replaces idea 2 as front-runner. Add the ghost of your own best run as the one twist, and a creature that reacts differently from its lookalikes in the last stage. Do the web test first, auto-advance the stages, and use one wrinkle per stage.
 - Draft Question, not approved: "Can learning how creatures think make a short run worth racing again and again?"
 - Unproven: saves, controllers, and itch.io access on the school's Chromebooks.
-- **Pick up here instead:** does direction 1 feel like the game?
+- Randall then shared a second outside review of direction 1. Its points are folded into the draft `GAME_BRIEF.md`, with one difference: the liar is parked rather than randomized, because a random liar makes some runs luckier than others.
+- **Pick up here instead:** Randall reads the draft brief. Open calls are the catch rule, and which devices students will play on.
 
 **How idea 2 would use the Foundation four**
 - Scene instancing: the crowd · State machine: each creature · Autoload: score between rounds · Save and load: best streak
