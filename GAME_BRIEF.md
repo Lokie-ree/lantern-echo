@@ -34,6 +34,7 @@ From Randall, 2026-12-09: school Chromebooks are likely locked down, and he can'
 
 Proposed plan:
 - **Phone first, at home,** in the browser. Left thumb drags to move, right thumb taps to call.
+- **Most students have iPhones, and Randall tests on Android** (Randall, 2026-12-09). An Android pass doesn't prove it works on an iPhone, so every build students get needs a check on a borrowed iPhone first.
 - **Keyboard and controller** for Randall's PC and the Windows laptops.
 - **Two kinds of feedback:** a few students watched in person, plus phone players reporting their time and where they got stuck.
 
@@ -63,7 +64,7 @@ Proposed plan:
 That's all seven. Anything new goes to the parking lot.
 
 ## Build order
-1. **Web test first:** a moving square on itch.io, before any game code. Use the single-threaded export. Try it on Randall's phone and PC. Check that it loads and runs smoothly, that touch, keyboard, and controller all work once the frame is tapped or clicked, and that a save survives closing the browser. Godot's docs say saves inside an embedded page need third-party cookies allowed, so saving could fail there. If it does, try hosting the game on its own page.
+1. **Web test first:** a moving square on itch.io, before any game code. Use the single-threaded export. Try it on an iPhone, Randall's Android, and his PC. Include a sound and leave it running for 10 minutes, because players have reported iPhone crashes and lost itch.io saves with past Godot web builds. Check that it loads and runs smoothly, that touch, keyboard, and controller all work once the frame is tapped or clicked, and that a save survives closing the browser. Godot's docs say saves inside an embedded page need third-party cookies allowed, so saving could fail there. If it does, try hosting the game on its own page.
 2. One creature in one room. If baiting it isn't fun, stop and rethink.
 3. The other stages, then the clock and best time.
 4. The ghost, only after the Phase 3 gate.
