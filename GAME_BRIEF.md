@@ -32,9 +32,15 @@ Race through three dark rooms guarded by strange creatures. You can't fight them
 - **Full screen on the first tap** where the browser allows it. The iPhone we tested doesn't offer it (2026-12-11), so the game still has to be fun with the browser's bars showing, so creatures are big and nothing important sits near the edges.
 - **Run length is an outcome, not a target.** Good feel decides it. Three single-screen rooms may land around 15 to 25 seconds for a practiced run, and nothing gets slowed down to stretch that.
 
+## Title screen and end screen
+This is a loose sequel to Lantern Drift, so both screens should feel related to it.
+- **Title screen:** the dark, a breathing light, and the game's name, as in Lantern Drift. Your best time shows once you have one. In the dark, a Seeker leans toward the light each time it breathes, so you meet the idea before you play. No menu.
+- **End screen:** the finish screen, with your time, your best, your catches, and your run number. It's built to be screenshotted.
+- **The title never slows down a racer.** It shows once, when you open the game. "Go again" goes straight to the first room.
+
 ## Starting a run
-1. **Tap to start.** The game opens on the first room, frozen, with a simple tap picture. That first tap or button press turns on full screen and sound. It never starts the clock.
-2. **Look around.** The room stays frozen until you move or call. Faint thumb pictures show where to drag and where to tap, and they fade once you've done each one. No words.
+1. **Tap to begin, on the title screen.** That first tap or button press turns on full screen and sound. It never starts the clock.
+2. **Look around.** The first room fades in, frozen. The room stays frozen until you move or call. Faint thumb pictures show where to drag and where to tap, and they fade once you've done each one. No words.
 3. **Go.** Your first move or call starts the clock and the creatures together.
 
 Restart and "go again" skip straight to step 2.
@@ -108,9 +114,9 @@ All creatures are **one creature scene** with one state machine, stamped out thr
 1. Quick, crisp movement and a limited-range pulse call (one active at a time) with its own sound, on touch, keyboard, and controller
 2. One creature scene with a state machine, clear visual states, a voice for each creature type, and a Seeker / Shy One trait
 3. Three stages that flow into each other, using instanced creatures and tight room layouts for one new wrinkle per stage
-4. Tap to start, then a run clock that starts with the creatures on your first move or call, and a whole-run restart on every input type
+4. A title screen, then a run clock that starts with the creatures on your first move or call, and a whole-run restart on every input type
 5. The catch rule: shove, stun, and a catch count
-6. Best time saved, and a finish screen made to be screenshotted: big final time, `NEW BEST` tag, catch count, run number, input used, go again, and the save wipe
+6. Best time saved, and an end screen made to be screenshotted: big final time, `NEW BEST` tag, catch count, run number, input used, go again, and the save wipe
 7. **The twist (Phase 4):** a ghost of your best run. It's visual only, records position about 10 times a second, and never touches anything
 
 That's all seven. Anything new goes to the parking lot.
@@ -124,9 +130,9 @@ That's all seven. Anything new goes to the parking lot.
 3. **The Shy One, stage 3, then best time and the finish screen.** Test multiple instanced creatures and room layouts with plain shapes before polishing.
 4. **The ghost,** only after the Phase 3 gate.
 
-**How this fits the studio phases:** steps 1 to 3 are Phase 2 (core slice), and step 2 ends with a check-in on whether baiting is fun. Phase 3 tunes numbers and feel only. Step 4 is Phase 4, followed by the student playtest. Phase 5 finishes, with tap to start standing in for a title screen.
+**How this fits the studio phases:** steps 1 to 3 are Phase 2 (core slice), and step 2 ends with a check-in on whether baiting is fun. Phase 3 tunes numbers and feel only. Step 4 is Phase 4, followed by the student playtest. Phase 5 finishes the look and sound of the title and end screens. Plain versions of both exist earlier: the title in step 2, because iPhones need that first tap for sound, and the end screen in step 3.
 
-**If time runs short, cut in this order:** the save wipe, then the second creature type in stage 3, then the ghost. Never cut the Seeker, the clock, or the best time.
+**If time runs short, cut in this order:** the save wipe, then the second creature type in stage 3, then the ghost. Never cut the Seeker, the clock, the best time, or the title and end screens.
 
 ## Still open, to settle by building
 - **Call reach and duration:** tuned in step 2 so calling feels strategic and creates a real gap between safe play and fast play.
@@ -143,7 +149,7 @@ What Randall loves as built, never changed without asking. Add the values behind
 
 ## Out of scope
 - Custom Resources, and menus built with Containers and Themes (prototype 3)
-- Title screen (beyond tap to start), level select, and hub room
+- Title menu, level select, and hub room
 - Online leaderboard
 - Portrait mode
 - Imported art, music, pickups, and custom transitions between stages
