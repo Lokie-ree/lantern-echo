@@ -12,6 +12,16 @@
 - [ ] Features (7 or fewer) and Out of scope
 - [ ] Parking lot sorted: each carried-over idea is in, out, or still parked
 
+## Web test (build step 1)
+The page is https://phone-web-test.vercel.app, built from the `feature/web-test` branch.
+
+| Where | Result |
+| --- | --- |
+| Randall's Android, plain site | **Pass** 2026-12-10: 10:09 running, 60 FPS, slowest frame 30 ms, saves lasted across 3 opens, sound worked, movement "smooth as butter" |
+| iPhone, plain site | Not tested yet |
+| iPhone, itch.io | Not tested yet |
+| Controller in a browser | Not tested yet |
+
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
 | --- | --- | --- |

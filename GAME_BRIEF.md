@@ -99,6 +99,7 @@ That's all seven. Anything new goes to the parking lot.
 4. **The ghost,** only after the Phase 3 gate.
 
 ## Still open, to settle by building
+- **Room shape and full screen:** settle this before drawing the first room. On Randall's Android, the browser's bars squeezed a 16:9 view into about a quarter of the screen. Proposal: rooms twice as wide as they are tall, the same on every device so races stay fair, plus full screen on the first tap where the browser allows it.
 - **Call reach and duration:** tuned in step 2 so calling feels strategic and creates a real gap between safe play and fast play.
 - **Why a creature is dangerous when you haven't called:** simplest version is guarding a doorway or lane, where touching it triggers the shove-and-stun catch. Try that in step 2.
 - **Stage 2 and 3 creature counts and room geometry:** test whether two Shy Ones in stage 2 and two-to-three overlapping creatures in stage 3 make routing sharper without feeling unfair, using plain shapes first.
