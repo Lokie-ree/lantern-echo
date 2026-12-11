@@ -5,7 +5,8 @@
 **Gate to pass:** it runs, and Randall can say whether the core is fun.
 
 ## This phase's list
-- [ ] Step 2: one Seeker in one room, with a plain title screen and a bare run clock
+- [ ] Step 2: one Seeker in one room, with a plain title screen and a bare run clock. Built 2026-12-11 and passes scripted runs on touch, keyboard, and controller input. Waiting on Randall to play it
+  - Scripted runs of the room: 3.2 s calling in stride, 4.8 s playing it safe, caught when calling late
 - [ ] Check-in: is baiting the Seeker fun? If it feels flat, stop and rethink
 - [ ] iPhone sound check on that first room
 - [ ] Step 3: the Shy One, stage 3, best time, and the end screen

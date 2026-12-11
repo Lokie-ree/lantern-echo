@@ -28,7 +28,9 @@ Tiny 2D Godot prototype, a loose sequel to Lantern Drift. The design source of t
 - Change values in the scene or the Inspector. Change script defaults only when the new value should apply everywhere.
 
 ## Project conventions
-- Scripts live in `scripts/`.
+- Scripts live in `scripts/`, scenes in `scenes/`. The game starts at `scenes/title.tscn`.
+- Three autoloads: `Run` (clock, catches, best), `Sfx` (every sound, by name), `Touch` (fingers into named actions).
+- The web build lives in `web/`, committed so Vercel can serve it (`vercel.json`). Rebuild it whenever the game changes, then commit it: `"C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe" --headless --path . --export-release "Web" web/index.html`
 - Graybox visuals only: shapes drawn with `_draw()`. No imported art yet.
 - Never edit the `.godot/` folder.
 

@@ -1,0 +1,174 @@
+extends CanvasLayer
+## Autoload "Touch": turns fingers into the same named actions the keyboard and controller use,
+## so no other script ever has to ask which one you're playing with.
+
+@export_group("Thumbstick")
+## How far the thumb drags for full speed (pixels).
+@export var stick_radius: float = 80.0
+@export var stick_color: Color = Color(1, 1, 1, 0.3)
+
+@export_group("Restart target")
+@export var restart_at: Vector2 = Vector2(1375, 65)
+## Size of the picture.
+@export var restart_radius: float = 22.0
+## How close a tap has to land. Bigger than the picture, because thumbs are.
+@export var restart_touch_radius: float = 60.0
+
+@export_group("Hints")
+@export var hint_color: Color = Color(1, 1, 1, 0.4)
+## Seconds for a hint to fade once you've done it.
+@export var hint_fade: float = 0.6
+
+## True on the title and end screens, where a tap anywhere means "go".
+var tap_anywhere: bool = true
+var show_hints: bool = false
+
+var _stick_finger: int = -1
+var _stick_home: Vector2 = Vector2.ZERO
+var _stick_now: Vector2 = Vector2.ZERO
+var _confirm_finger: int = -1
+var _move_hint: float = 1.0
+var _call_hint: float = 1.0
+var _canvas: Node2D
+var _view: Vector2
+var _time: float = 0.0
+
+
+func _ready() -> void:
+	layer = 20
+	process_mode = Node.PROCESS_MODE_ALWAYS  # keeps working while the game is paused
+	_view = get_viewport().get_visible_rect().size
+	_canvas = Node2D.new()
+	_canvas.draw.connect(_draw_controls)
+	add_child(_canvas)
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	if show_hints:
+		if Input.get_vector("move_left", "move_right", "move_up", "move_down") != Vector2.ZERO and _move_hint == 1.0:
+			_move_hint = 0.999
+		if Input.is_action_just_pressed("confirm") and _call_hint == 1.0:
+			_call_hint = 0.999
+	if _move_hint < 1.0:
+		_move_hint = maxf(_move_hint - delta / hint_fade, 0.0)
+	if _call_hint < 1.0:
+		_call_hint = maxf(_call_hint - delta / hint_fade, 0.0)
+	get_tree().paused = _is_upright()
+	_canvas.queue_redraw()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		var touch := event as InputEventScreenTouch
+		if touch.pressed:
+			_finger_down(touch.index, touch.position)
+		else:
+			_finger_up(touch.index)
+	elif event is InputEventScreenDrag:
+		var drag := event as InputEventScreenDrag
+		if drag.index == _stick_finger:
+			_stick_now = drag.position
+			_steer()
+
+
+func _finger_down(finger: int, at: Vector2) -> void:
+	if tap_anywhere:
+		_press_confirm(finger)
+	elif at.distance_to(restart_at) < restart_touch_radius:
+		Input.action_press("restart")
+		Input.action_release("restart")
+	elif at.x >= _view.x / 2.0:
+		_press_confirm(finger)
+	elif _stick_finger == -1:
+		_stick_finger = finger
+		_stick_home = at
+		_stick_now = at
+
+
+func _finger_up(finger: int) -> void:
+	if finger == _stick_finger:
+		_stick_finger = -1
+		_stick_now = _stick_home
+		_steer()
+	if finger == _confirm_finger:
+		_confirm_finger = -1
+		Input.action_release("confirm")
+
+
+func _press_confirm(finger: int) -> void:
+	_confirm_finger = finger
+	Input.action_press("confirm")
+
+
+func _steer() -> void:
+	var push: Vector2 = ((_stick_now - _stick_home) / stick_radius).limit_length(1.0)
+	_set_strength("move_left", -push.x)
+	_set_strength("move_right", push.x)
+	_set_strength("move_up", -push.y)
+	_set_strength("move_down", push.y)
+
+
+func _set_strength(action: String, strength: float) -> void:
+	if strength > 0.0:
+		Input.action_press(action, strength)
+	else:
+		Input.action_release(action)
+
+
+## Web pages can't turn an iPhone sideways, so an upright phone gets a picture asking for it.
+func _is_upright() -> bool:
+	var window: Vector2i = DisplayServer.window_get_size()
+	return OS.has_feature("web") and window.y > window.x
+
+
+func _draw_controls() -> void:
+	if _is_upright():
+		_draw_turn_phone()
+		return
+	if tap_anywhere:
+		return
+	_draw_restart()
+	if _stick_finger != -1:
+		var knob: Vector2 = _stick_home + (_stick_now - _stick_home).limit_length(stick_radius)
+		_canvas.draw_arc(_stick_home, stick_radius, 0.0, TAU, 48, stick_color, 3.0, true)
+		_canvas.draw_circle(knob, 30.0, stick_color)
+	if show_hints:
+		_draw_hints()
+
+
+func _draw_restart() -> void:
+	_canvas.draw_arc(restart_at, restart_radius, 0.6, TAU - 0.3, 24, stick_color, 4.0, true)
+	var tip: Vector2 = restart_at + Vector2.from_angle(0.6) * restart_radius
+	_canvas.draw_colored_polygon([tip + Vector2(-13, 0), tip + Vector2(9, 5), tip + Vector2(3, -16)], stick_color)
+
+
+func _draw_hints() -> void:
+	var move_at := Vector2(200, 560)
+	var call_at := Vector2(1240, 560)
+	var ink := Color(hint_color, hint_color.a * _move_hint)
+	if DisplayServer.is_touchscreen_available():
+		# A thumb circling on the left, and a thumb tapping on the right.
+		_canvas.draw_arc(move_at, 70.0, 0.0, TAU, 48, ink, 3.0, true)
+		_canvas.draw_circle(move_at + Vector2.from_angle(_time * 2.0) * 36.0, 30.0, ink)
+		ink.a = hint_color.a * _call_hint
+		var tap: float = fposmod(_time, 1.2) / 1.2
+		_canvas.draw_circle(call_at, 30.0, ink)
+		_canvas.draw_arc(call_at, 30.0 + 50.0 * tap, 0.0, TAU, 48, Color(ink, ink.a * (1.0 - tap)), 4.0, true)
+	else:
+		_draw_label("WASD or left stick", move_at, ink)
+		ink.a = hint_color.a * _call_hint
+		_draw_label("Space or A", call_at, ink)
+
+
+func _draw_label(words: String, at: Vector2, ink: Color) -> void:
+	_canvas.draw_string(ThemeDB.fallback_font, at + Vector2(-150, 0), words, HORIZONTAL_ALIGNMENT_CENTER, 300.0, 28, ink)
+
+
+func _draw_turn_phone() -> void:
+	_canvas.draw_rect(Rect2(-_view * 4.0, _view * 9.0), Color.BLACK)
+	var tilt: float = smoothstep(0.3, 0.7, fposmod(_time, 2.0) / 2.0) * PI / 2.0
+	_canvas.draw_set_transform(_view / 2.0, tilt)
+	_canvas.draw_rect(Rect2(-110, -200, 220, 400), Color.WHITE, false, 14.0)
+	_canvas.draw_circle(Vector2(0, 165), 12.0, Color.WHITE)
+	_canvas.draw_set_transform(Vector2.ZERO)

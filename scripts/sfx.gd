@@ -1,0 +1,37 @@
+extends Node
+## Autoload "Sfx": every sound in the game, by name. Sfx.play("call") works from any script.
+## It lives outside the rooms, so a sound keeps ringing while a room reloads.
+
+const Tone = preload("res://scripts/tone.gd")
+
+@export_group("Loudness (decibels, 0 = full, -6 = about half)")
+@export var call_db: float = -8.0
+@export var seeker_db: float = -8.0
+@export var caught_db: float = -3.0
+@export var finish_db: float = -8.0
+@export var begin_db: float = -10.0
+
+var _players: Dictionary[String, AudioStreamPlayer] = {}
+
+
+func _ready() -> void:
+	# Your call: a clear note that echoes away into the dark.
+	_add("call", Tone.echo(587.0, 660.0, 0.35, 3, 0.22, 0.45), call_db)
+	# The Seeker's voice: low and curious. It asks, then grumbles on the way home.
+	_add("seeker_notice", Tone.blip(196.0, 330.0, 0.3), seeker_db)
+	_add("seeker_return", Tone.blip(262.0, 175.0, 0.35), seeker_db - 6.0)
+	_add("caught", Tone.blip(160.0, 50.0, 0.3), caught_db)
+	_add("finish", Tone.tune([523.0, 659.0, 784.0, 1047.0] as Array[float], 0.5, 0.11), finish_db)
+	_add("begin", Tone.echo(330.0, 440.0, 0.5, 2, 0.28, 0.4), begin_db)
+
+
+func play(sound: String) -> void:
+	_players[sound].play()
+
+
+func _add(sound: String, stream: AudioStreamWAV, volume_db: float) -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.volume_db = volume_db
+	add_child(player)
+	_players[sound] = player
