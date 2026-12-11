@@ -1,6 +1,6 @@
-# CLAUDE.md — Prototype 2 (placeholder name)
+# CLAUDE.md — Lantern Echo
 
-Tiny 2D Godot prototype. The design source of truth is `GAME_BRIEF.md`. Read it before changing gameplay.
+Tiny 2D Godot prototype, a loose sequel to Lantern Drift. The design source of truth is `GAME_BRIEF.md`. Read it before changing gameplay.
 
 ## Engine & language
 - **Godot 4.7.2, GDScript only.** Never use Godot 3 syntax:
@@ -11,16 +11,16 @@ Tiny 2D Godot prototype. The design source of truth is `GAME_BRIEF.md`. Read it 
 - Use static typing on variables, parameters, and return types (`var speed: float = 10.0`, `-> void`).
 - If an expression's type can't be inferred (dynamic node access), use an explicit type instead of `:=`.
 
-## Input: keyboard and controller, always
-- Gameplay reads **named actions** from the Input Map (Project Settings → Input Map), never raw keys or buttons. Every action has a keyboard binding and a controller binding.
+## Input: touch, keyboard, and controller, always
+- Gameplay reads **named actions** from the Input Map (Project Settings → Input Map), never raw keys or buttons. Every action has a touch, keyboard, and controller way in. Touch is turned into the same actions in one place, so gameplay never asks which device was used.
 
-| Action | Keyboard | Controller |
-| --- | --- | --- |
-| `move_left`, `move_right`, `move_up`, `move_down` | WASD, arrow keys | Left stick (0.2 deadzone), D-pad |
-| `confirm` | Enter, Space | A / Cross |
-| `pause` | Esc | Start / Options |
+| Action | Touch | Keyboard | Controller |
+| --- | --- | --- | --- |
+| `move_left`, `move_right`, `move_up`, `move_down` | Drag on the left half | WASD, arrow keys | Left stick (0.2 deadzone), D-pad |
+| `confirm` (call, begin, go again) | Tap the right half | Enter, Space | A / Cross |
+| `restart` | Small target in a top corner | R | Start / Options |
 
-- A new action needs both bindings in the same change. A change that adds or alters input isn't done until it's been tried on both.
+- A new action needs all three in the same change. A change that adds or alters input isn't done until it's been tried on all three.
 
 ## Tuning rules
 - Every gameplay number (speeds, radii, timers, colors) is an `@export` variable, grouped with `@export_group`. Don't hard-code magic numbers in logic.
@@ -28,7 +28,7 @@ Tiny 2D Godot prototype. The design source of truth is `GAME_BRIEF.md`. Read it 
 - Change values in the scene or the Inspector. Change script defaults only when the new value should apply everywhere.
 
 ## Project conventions
-- Scripts live in `scripts/`. `main.tscn` is an empty placeholder scene until the brief is approved.
+- Scripts live in `scripts/`.
 - Graybox visuals only: shapes drawn with `_draw()`. No imported art yet.
 - Never edit the `.godot/` folder.
 

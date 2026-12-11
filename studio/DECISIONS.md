@@ -1,9 +1,16 @@
-# Prototype 2: decision log
+# Lantern Echo: decision log
 
 One line per call Randall makes. Newest first. Don't re-open a logged decision unless Randall asks.
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-11 | The Brief is approved, and its seven features are locked | Three outside reviews and five drafts | Randall |
+| 2026-12-11 | The name is Lantern Echo | Reads as a sequel. The call rings out like an echo, and the ghost is an echo of your best run | Randall |
+| 2026-12-11 | It has a title screen and an end screen | "Important aspects that should go into the development of any game, including tiny prototypes" | Randall |
+| 2026-12-11 | Sound matters and gets real care | It's "super important" to Randall, and one of his dogs enjoyed Lantern Drift's sounds | Randall |
+| 2026-12-11 | Check iPhone sound again with the first playable room | One student's phone had already been borrowed several times | Randall, by approving the Brief |
+| 2026-12-10 | No run-length target and no fail timer | Good feel decides the length | Randall |
+| 2026-12-10 | Phones first. Most students have iPhones, and Randall tests on Android | School Chromebooks are likely locked down | Randall |
 | 2026-12-09 | Learning goal: the Foundation four (scene instancing, autoloads, state machines, save and load). Custom Resources and Container/Theme menus wait for prototype 3 | Six new skills plus a new game is too much scope | Randall |
 | 2026-12-09 | Learn the new skills inside prototype 2, not in a separate practice project | Picked over standalone drills | Randall |
 | 2026-12-08 | Controller support is standard in every prototype (carried over from Lantern Drift) | Several students will only playtest with a controller | Randall |

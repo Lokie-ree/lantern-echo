@@ -1,16 +1,31 @@
-# Prototype 2: current phase
+# Lantern Echo: current phase
 
-**Phase:** 1 of 5, Brief
-**Started:** 2026-12-09 · **Sittings used:** 1 of about 3
-**Gate to pass:** Randall approves `GAME_BRIEF.md`. The Features list is then locked.
+**Phase:** 2 of 5, Core slice
+**Started:** 2026-12-11 · **Sittings used:** 0 of about 3
+**Gate to pass:** it runs, and Randall can say whether the core is fun.
 
 ## This phase's list
-- [x] Learning goal: the Foundation four (Randall, 2026-12-09)
-- [ ] The Question
-- [ ] Pitch, core loop, win and lose
-- [ ] Design pillars
-- [ ] Features (7 or fewer) and Out of scope
-- [ ] Parking lot sorted: each carried-over idea is in, out, or still parked
+- [ ] Step 2: one Seeker in one room, with a plain title screen and a bare run clock
+- [ ] Check-in: is baiting the Seeker fun? If it feels flat, stop and rethink
+- [ ] iPhone sound check on that first room
+- [ ] Step 3: the Shy One, stage 3, best time, and the end screen
+
+## Passed gates
+- Phase 1, Brief: approved by Randall on 2026-12-11
+
+## Web test (build step 1)
+The page is https://phone-web-test.vercel.app, built from the `feature/web-test` branch.
+
+| Where | Result |
+| --- | --- |
+| Randall's Android, plain site | **Pass** 2026-12-10: 10:09 running, 60 FPS, slowest frame 30 ms, saves lasted across 3 opens, sound worked, movement "smooth as butter" |
+| Randall's Android, full screen and 2:1 view | **Pass** 2026-12-10: full screen on, the view fills nearly the whole screen, 72 FPS, slowest frame 16 ms, saves up to 7 opens |
+| iPhone, plain site | **Pass, except sound** 2026-12-11 (Randall): touch works, movement is just as smooth, saves last after closing the browser. 60 FPS, slowest frame 23 ms. Full screen isn't offered by the browser, but the whole view fits. No sound, and the phone was not on silent. 10-minute run not reported yet |
+| iPhone, sound test 1 | **Fail** 2026-12-11: the browser's own beeps play, but Godot's two players (sample and stream) are silent even though the sound system reports "running". Both players wait on AudioWorklet files, and blocking those files on the PC gives the same result. Not confirmed as the cause |
+| iPhone, sound test 2 | **Fail, but it found the cause** 2026-12-11: nothing was heard, yet the page measured all four sounds at full level and the AudioWorklet files loaded. So the phone mutes the page, and the AudioWorklet theory was wrong. Test 1 was only audible around its "play on silent" step (`navigator.audioSession.type = 'playback'`), which test 2 had removed |
+| iPhone, sound test 3 | Not tested yet. Always asks for `playback`. Check it with the first playable room, not by borrowing the phone again |
+| Randall's Android, sound test 1 | **Pass** 2026-12-11: all four sounds heard |
+| Controller in a browser | Not tested yet |
 
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
