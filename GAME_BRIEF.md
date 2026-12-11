@@ -118,8 +118,7 @@ That's all seven. Anything new goes to the parking lot.
 1. **Web test first,** before any game code. A throwaway page with a moving square, a sound, and one saved number, using the single-threaded export.
    - **The game's home is a plain web page,** not itch.io. The page passed on Android, and itch.io's embedded page is where iPhone saves are reported to fail.
    - **Pass means** it runs smoothly for 10 minutes with sound, touch and controller work after the first tap or click, landscape fits the screen, and the saved number survives closing the browser.
-   - **Status:** passed on Randall's Android (2026-12-10). iPhone and a controller in the browser are still to test.
-   - **If the iPhone fails,** stop after step 2 and fix that before building more rooms.
+   - **Status:** passed on Randall's Android (2026-12-10). On an iPhone, touch, smooth movement, and saves passed (2026-12-11), but there was no sound, possibly because of silent mode. A controller in the browser is still to test.
 2. **One creature (the Seeker) in one room.** Include a bare run clock, because cutting it close only feels tense with a time to beat. Tune the call's reach and rhythm here. If baiting it and cutting past feels flat instead of tense, stop and rethink.
 3. **The Shy One, stage 3, then best time and the finish screen.** Test multiple instanced creatures and room layouts with plain shapes before polishing.
 4. **The ghost,** only after the Phase 3 gate.

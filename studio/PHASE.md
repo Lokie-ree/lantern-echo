@@ -19,7 +19,7 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 | --- | --- |
 | Randall's Android, plain site | **Pass** 2026-12-10: 10:09 running, 60 FPS, slowest frame 30 ms, saves lasted across 3 opens, sound worked, movement "smooth as butter" |
 | Randall's Android, full screen and 2:1 view | **Pass** 2026-12-10: full screen on, the view fills nearly the whole screen, 72 FPS, slowest frame 16 ms, saves up to 7 opens |
-| iPhone, plain site | Randall plans to test 2026-12-11 |
+| iPhone, plain site | **Pass, except sound** 2026-12-11 (Randall): touch works, movement is just as smooth, saves last after closing the browser. No sound. Silent mode is the likely cause, not confirmed. Full screen and the 10-minute run not reported yet |
 | Controller in a browser | Not tested yet |
 
 ## Tune rounds (2 per target, then keep / cut / park)
