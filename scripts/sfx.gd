@@ -7,6 +7,8 @@ const Tone = preload("res://scripts/tone.gd")
 @export_group("Loudness (decibels, 0 = full, -6 = about half)")
 @export var call_db: float = -8.0
 @export var seeker_db: float = -8.0
+@export var shy_db: float = -10.0
+@export var stage_db: float = -10.0
 @export var caught_db: float = -3.0
 @export var finish_db: float = -8.0
 @export var begin_db: float = -10.0
@@ -20,6 +22,11 @@ func _ready() -> void:
 	# The Seeker's voice: low and curious. It asks, then grumbles on the way home.
 	_add("seeker_notice", Tone.blip(196.0, 330.0, 0.3), seeker_db)
 	_add("seeker_return", Tone.blip(262.0, 175.0, 0.35), seeker_db - 6.0)
+	# The Shy One's voice: high and quick. A startled chirp, then a careful sigh home.
+	_add("shy_notice", Tone.blip(880.0, 1320.0, 0.14), shy_db)
+	_add("shy_return", Tone.blip(659.0, 494.0, 0.28), shy_db - 6.0)
+	# Through a doorway into the next stage: a short rising echo, so you know the clock is still going.
+	_add("stage", Tone.echo(440.0, 587.0, 0.22, 2, 0.16, 0.4), stage_db)
 	_add("caught", Tone.blip(160.0, 50.0, 0.3), caught_db)
 	_add("finish", Tone.tune([523.0, 659.0, 784.0, 1047.0] as Array[float], 0.5, 0.11), finish_db)
 	_add("begin", Tone.echo(330.0, 440.0, 0.5, 2, 0.28, 0.4), begin_db)

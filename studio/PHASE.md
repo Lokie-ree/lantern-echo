@@ -11,7 +11,10 @@
 - [ ] Check-in: is baiting the Seeker fun? If it feels flat, stop and rethink
   - Randall, 2026-12-11: "too simple right now to judge", but played at least 8 times on impulse and thinks that impulse may be safe to trust. Ask again once step 3 is playable
 - [ ] iPhone sound check on that first room
-- [ ] Step 3: the Shy One, stage 3, best time, and the end screen
+- [ ] Step 3, split into three PRs (Randall, 2026-12-11):
+  - [ ] 3a: the Shy One and stage 2. Built 2026-12-11. Scripted runs: herding it down from up-left 6.78 s clean, calling straight on 6.50 s clean, calling from down-left pushes it into your path and gets you caught (7.92 s). Waiting on Randall's playtest
+  - [ ] 3b: stage 3 (both kinds overlapping) and the full three-stage run
+  - [ ] 3c: best time saved to disk, and the end screen
 
 ## Passed gates
 - Phase 1, Brief: approved by Randall on 2026-12-11

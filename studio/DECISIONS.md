@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-11 | Split step 3 into three PRs: the Shy One and stage 2, then stage 3 and the full run, then best time and the end screen | Small PRs, each played before the next. "Let's do it" | Randall |
 | 2026-12-11 | Merge the Brief and the first room before starting step 3 | "I think it is wise to handle those PRs first" | Randall |
 | 2026-12-11 | The Brief is approved, and its seven features are locked | Three outside reviews and five drafts | Randall |
 | 2026-12-11 | The name is Lantern Echo | Reads as a sequel. The call rings out like an echo, and the ghost is an echo of your best run | Randall |
