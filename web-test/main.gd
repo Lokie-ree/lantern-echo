@@ -3,7 +3,7 @@ extends Node2D
 ## take input, and keep a save on the phones students use? Not game code.
 
 const SAVE_PATH: String = "user://web_test.json"
-const VIEW: Vector2 = Vector2(1280, 720)
+const VIEW: Vector2 = Vector2(1440, 720)
 const HALF: float = 40.0
 
 @export var speed: float = 520.0
@@ -144,12 +144,20 @@ func _draw() -> void:
 
 	_text("TIMES OPENED: %d" % times_opened, Vector2(40, 90), 56, Color(0.5, 1, 0.7))
 	_text("Save: %s" % save_status, Vector2(40, 135), 30, Color.WHITE)
+	_text("Full screen: %s" % _fullscreen_note(), Vector2(40, 175), 30, Color.WHITE)
 	_text("Running: %d:%02d" % [int(run_time) / 60, int(run_time) % 60], Vector2(40, 580), 36, Color.WHITE)
 	_text("FPS: %d   Slowest frame: %d ms" % [Engine.get_frames_per_second(), int(worst_frame * 1000.0)], Vector2(40, 625), 30, Color.WHITE)
 	_text("Inputs seen: %s" % (", ".join(inputs_seen.keys()) if started else last_input), Vector2(40, 670), 30, Color.WHITE)
 	if not started:
 		_text("Left half: drag to move.  Right half: tap to call.", Vector2(0, 260), 36, Color(1, 1, 1, 0.8), VIEW.x)
 		_text("Or use WASD + Space, or a controller.", Vector2(0, 310), 30, Color(1, 1, 1, 0.6), VIEW.x)
+
+
+## The page's own script (in export_presets.cfg) asks for full screen and leaves a note here.
+func _fullscreen_note() -> String:
+	if not OS.has_feature("web"):
+		return "only in a browser"
+	return str(JavaScriptBridge.eval("window.fullscreenNote", true))
 
 
 ## Draws a line of text. Pass a width to center it.
