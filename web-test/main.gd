@@ -10,6 +10,16 @@ const HALF: float = 40.0
 @export var stick_radius: float = 90.0
 @export var chime_every: float = 2.0
 
+## Four ways to make a sound, played in turn, so one listen shows which part is broken.
+const SOUND_TESTS: Array[String] = [
+	"A: browser beep (low)",
+	"B: Godot sound, quick player",
+	"C: Godot sound, streaming player",
+	"D: browser beep, even on silent (high)",
+]
+
+var sound_test: int = -1
+
 var square: Vector2 = VIEW / 2.0
 var times_opened: int = 0
 var save_status: String = ""
@@ -46,7 +56,7 @@ func _process(delta: float) -> void:
 		chime_wait -= delta
 		if chime_wait <= 0.0:
 			chime_wait = chime_every
-			chime.play()
+			_next_sound_test()
 
 	var move: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if stick_finger != -1:
@@ -93,7 +103,28 @@ func _saw(device: String) -> void:
 func _call() -> void:
 	ring_at = square
 	ring_age = 0.0
-	chime.play()
+
+
+func _next_sound_test() -> void:
+	sound_test = (sound_test + 1) % SOUND_TESTS.size()
+	match sound_test:
+		0:
+			_page("window.pageBeep(false)")
+		1:
+			chime.playback_type = AudioServer.PLAYBACK_TYPE_SAMPLE
+			chime.play()
+		2:
+			chime.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
+			chime.play()
+		3:
+			_page("window.pageBeep(true)")
+
+
+## Runs a line of the page's own script (in export_presets.cfg) and returns the answer as text.
+func _page(code: String) -> String:
+	if not OS.has_feature("web"):
+		return "only in a browser"
+	return str(JavaScriptBridge.eval(code, true))
 
 
 func _load_and_count() -> void:
@@ -143,21 +174,18 @@ func _draw() -> void:
 		draw_circle(stick_home + (stick_now - stick_home).limit_length(stick_radius), 34.0, Color(1, 1, 1, 0.35))
 
 	_text("TIMES OPENED: %d" % times_opened, Vector2(40, 90), 56, Color(0.5, 1, 0.7))
+	_text("Sound test 1", Vector2(1200, 60), 30, Color(0.5, 1, 0.7))
 	_text("Save: %s" % save_status, Vector2(40, 135), 30, Color.WHITE)
-	_text("Full screen: %s" % _fullscreen_note(), Vector2(40, 175), 30, Color.WHITE)
+	_text("Full screen: %s" % _page("window.fullscreenNote"), Vector2(40, 175), 30, Color.WHITE)
+	_text("Audio: %s" % _page("window.audioNote()"), Vector2(40, 215), 30, Color.WHITE)
+	if started and sound_test != -1:
+		_text("Now playing  %s" % SOUND_TESTS[sound_test], Vector2(0, 500), 44, Color(0.5, 1, 0.7), VIEW.x)
 	_text("Running: %d:%02d" % [int(run_time) / 60, int(run_time) % 60], Vector2(40, 580), 36, Color.WHITE)
 	_text("FPS: %d   Slowest frame: %d ms" % [Engine.get_frames_per_second(), int(worst_frame * 1000.0)], Vector2(40, 625), 30, Color.WHITE)
 	_text("Inputs seen: %s" % (", ".join(inputs_seen.keys()) if started else last_input), Vector2(40, 670), 30, Color.WHITE)
 	if not started:
 		_text("Left half: drag to move.  Right half: tap to call.", Vector2(0, 260), 36, Color(1, 1, 1, 0.8), VIEW.x)
 		_text("Or use WASD + Space, or a controller.", Vector2(0, 310), 30, Color(1, 1, 1, 0.6), VIEW.x)
-
-
-## The page's own script (in export_presets.cfg) asks for full screen and leaves a note here.
-func _fullscreen_note() -> String:
-	if not OS.has_feature("web"):
-		return "only in a browser"
-	return str(JavaScriptBridge.eval("window.fullscreenNote", true))
 
 
 ## Draws a line of text. Pass a width to center it.
