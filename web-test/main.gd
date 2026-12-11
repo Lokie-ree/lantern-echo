@@ -181,7 +181,7 @@ func _draw() -> void:
 		draw_circle(stick_home + (stick_now - stick_home).limit_length(stick_radius), 34.0, Color(1, 1, 1, 0.35))
 
 	_text("TIMES OPENED: %d" % times_opened, Vector2(40, 90), 56, Color(0.5, 1, 0.7))
-	_text("Sound test 2", Vector2(1200, 60), 30, Color(0.5, 1, 0.7))
+	_text("Sound test 3", Vector2(1200, 60), 30, Color(0.5, 1, 0.7))
 	_text("Save: %s" % save_status, Vector2(40, 135), 30, Color.WHITE)
 	_text("Full screen: %s" % _page("window.fullscreenNote"), Vector2(40, 175), 30, Color.WHITE)
 	_text("Audio: %s" % _page("window.audioNote()"), Vector2(40, 215), 30, Color.WHITE)
