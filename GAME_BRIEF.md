@@ -1,6 +1,6 @@
 # Prototype 2 (placeholder name): Game Brief
 
-**Phase 1 draft 4, 2026-12-10 (Randall's draft 3 plus the team's suggestions). Waiting for Randall's approval. Nothing is locked until he gives it.**
+**Phase 1 draft 5, 2026-12-10 (final pass before the build). Waiting for Randall's approval. Nothing is locked until he gives it.**
 
 ## Question this prototype answers
 Can learning how creatures think make a short run worth racing again and again?
@@ -28,7 +28,28 @@ Race through three dark rooms guarded by strange creatures. You can't fight them
 ## Movement and view
 - **Quick and crisp:** you start and stop fast, unlike Lantern Drift's float. Tight gaps and thumbs on glass need control.
 - **One room, one screen:** the camera never scrolls, so you can always watch every creature.
+- **Every room is twice as wide as it is tall,** the same on every device, so races stay fair. It fills a phone nicely (checked on Randall's Android, 2026-12-10).
+- **Full screen on the first tap** where the browser allows it. Where it doesn't, the game still has to be fun with the browser's bars showing, so creatures are big and nothing important sits near the edges.
 - **Run length is an outcome, not a target.** Good feel decides it. Three single-screen rooms may land around 15 to 25 seconds for a practiced run, and nothing gets slowed down to stretch that.
+
+## Starting a run
+1. **Tap to start.** The game opens on the first room, frozen, with a simple tap picture. That first tap or button press turns on full screen and sound. It never starts the clock.
+2. **Look around.** The room stays frozen until you move or call. Faint thumb pictures show where to drag and where to tap, and they fade once you've done each one. No words.
+3. **Go.** Your first move or call starts the clock and the creatures together.
+
+Restart and "go again" skip straight to step 2.
+
+## How a creature thinks
+One state machine, four states. Each state has its own look.
+
+| State | What it does | What ends it |
+| --- | --- | --- |
+| **Guarding** | Holds its post and blocks the way | A call reaches it |
+| **Noticing** | Pauses a moment and leans toward or away. This is your warning | The pause runs out |
+| **Reacting** | Moves toward the call (Seeker) or away from it (Shy One) | The call fades |
+| **Returning** | Heads back to its post | It arrives, or a new call reaches it |
+
+Touching a creature in any state is a catch.
 
 ## Win and lose
 - **Win:** reach the end of stage 3. Everyone who keeps going gets there.
@@ -37,7 +58,11 @@ Race through three dark rooms guarded by strange creatures. You can't fight them
 - **Restart:** one button restarts the whole run, never a single stage.
 
 ## Fair-race rules
-- **The world waits for you.** The clock and the creatures both start on your first input, so every run begins the same way.
+- **The world waits for you.** The clock and the creatures both start on your first move or call, so every run begins the same way.
+- **Every phone runs the same race.** Some screens draw 60 frames a second and others 120, so the clock, creatures, and ghost all count the game's fixed steps and not screen frames.
+- **Leaving the page pauses the run.** A phone call or a locked screen doesn't ruin a time.
+- **A changed room clears old best times.** If a build makes a room easier or harder, bests from the old version don't count against the new one. The run number carries on.
+- **Compare like with like.** The finish screen says whether the run used touch, keyboard, or controller.
 - **One catch at a time.** After a stun you get a brief grace beat when you can't be caught again, so nobody gets trapped in a corner. Creatures still block you during it, so a hit never lets you walk through one.
 - **The run number counts every run ever,** stored in the save file, so it shows who came back the next day.
 - **Creatures always return to their post** after reacting, so one can't block your exit for good.
@@ -82,24 +107,29 @@ All creatures are **one creature scene** with one state machine, stamped out thr
 1. Quick, crisp movement and a limited-range pulse call (one active at a time), on touch, keyboard, and controller
 2. One creature scene with a state machine, clear visual states, and a Seeker / Shy One trait
 3. Three stages that flow into each other, using instanced creatures and tight room layouts for one new wrinkle per stage
-4. Run clock that starts on your first input, along with the creatures, and a whole-run restart on every input type
+4. Tap to start, then a run clock that starts with the creatures on your first move or call, and a whole-run restart on every input type
 5. The catch rule: shove, stun, and a catch count
-6. Best time saved, and a finish screen made to be screenshotted: big final time, `NEW BEST` tag, catch count, run number, go again, and the save wipe
+6. Best time saved, and a finish screen made to be screenshotted: big final time, `NEW BEST` tag, catch count, run number, input used, go again, and the save wipe
 7. **The twist (Phase 4):** a ghost of your best run. It's visual only, records position about 10 times a second, and never touches anything
 
 That's all seven. Anything new goes to the parking lot.
 
 ## Build order
 1. **Web test first,** before any game code. A throwaway page with a moving square, a sound, and one saved number, using the single-threaded export.
-   - **Put the same build in two places:** itch.io and a plain static page. A borrowed iPhone is hard to come by, so one 10-minute session should answer both. Saves inside itch.io's embedded page may not last on an iPhone. If they don't, the static page becomes the home for the game.
-   - **Try it on** an iPhone, Randall's Android, and his PC.
+   - **The game's home is a plain web page,** not itch.io. The page passed on Android, and itch.io's embedded page is where iPhone saves are reported to fail.
    - **Pass means** it runs smoothly for 10 minutes with sound, touch and controller work after the first tap or click, landscape fits the screen, and the saved number survives closing the browser.
+   - **Status:** passed on Randall's Android (2026-12-10). iPhone and a controller in the browser are still to test.
+   - **If the iPhone fails,** stop after step 2 and fix that before building more rooms.
 2. **One creature (the Seeker) in one room.** Include a bare run clock, because cutting it close only feels tense with a time to beat. Tune the call's reach and rhythm here. If baiting it and cutting past feels flat instead of tense, stop and rethink.
 3. **The Shy One, stage 3, then best time and the finish screen.** Test multiple instanced creatures and room layouts with plain shapes before polishing.
 4. **The ghost,** only after the Phase 3 gate.
 
+**How this fits the studio phases:** steps 1 to 3 are Phase 2 (core slice), and step 2 ends with a check-in on whether baiting is fun. Phase 3 tunes numbers and feel only. Step 4 is Phase 4, followed by the student playtest. Phase 5 finishes, with tap to start standing in for a title screen.
+
+**If time runs short, cut in this order:** the save wipe, then the second creature type in stage 3, then the ghost. Never cut the Seeker, the clock, or the best time.
+
 ## Still open, to settle by building
-- **Room shape and full screen:** settle this before drawing the first room. On Randall's Android, the browser's bars squeezed a 16:9 view into about a quarter of the screen. Proposal: rooms twice as wide as they are tall, the same on every device so races stay fair, plus full screen on the first tap where the browser allows it.
+- **Full screen on iPhone:** reports conflict on whether Safari allows it. Check it on the borrowed iPhone.
 - **Call reach and duration:** tuned in step 2 so calling feels strategic and creates a real gap between safe play and fast play.
 - **Why a creature is dangerous when you haven't called:** simplest version is guarding a doorway or lane, where touching it triggers the shove-and-stun catch. Try that in step 2.
 - **Stage 2 and 3 creature counts and room geometry:** test whether two Shy Ones in stage 2 and two-to-three overlapping creatures in stage 3 make routing sharper without feeling unfair, using plain shapes first.
@@ -114,7 +144,7 @@ What Randall loves as built, never changed without asking. Add the values behind
 
 ## Out of scope
 - Custom Resources, and menus built with Containers and Themes (prototype 3)
-- Title screen, level select, and hub room
+- Title screen (beyond tap to start), level select, and hub room
 - Online leaderboard
 - Portrait mode
 - Imported art, music, pickups, and custom transitions between stages
@@ -125,6 +155,7 @@ New ideas during a locked phase go here with a date. Reviewed only at the next B
 - 2026-12-09: **The liar**, a creature that looks like the others but reacts differently. If it's always the same one, one student spoils it. If it's random, some runs are luckier than others, which breaks a fair race.
 - 2026-12-09: **The fake in the crowd**, with a second player as the fake. Notes are in `studio/BRAINSTORM.md`.
 - 2026-12-09: **Hidden shortcuts** that curious players find. Easily spoiled.
+- 2026-12-10: **An itch.io page,** for sharing beyond the class. Saves would need their own iPhone test there.
 
 Carried over from Lantern Drift:
 - **Curiosity, competition, and difficulty order** are in this brief.

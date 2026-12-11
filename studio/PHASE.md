@@ -18,8 +18,8 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 | Where | Result |
 | --- | --- |
 | Randall's Android, plain site | **Pass** 2026-12-10: 10:09 running, 60 FPS, slowest frame 30 ms, saves lasted across 3 opens, sound worked, movement "smooth as butter" |
-| iPhone, plain site | Not tested yet |
-| iPhone, itch.io | Not tested yet |
+| Randall's Android, full screen and 2:1 view | **Pass** 2026-12-10: full screen on, the view fills nearly the whole screen, 72 FPS, slowest frame 16 ms, saves up to 7 opens |
+| iPhone, plain site | Randall plans to test 2026-12-11 |
 | Controller in a browser | Not tested yet |
 
 ## Tune rounds (2 per target, then keep / cut / park)
