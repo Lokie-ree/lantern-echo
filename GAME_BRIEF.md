@@ -29,7 +29,7 @@ Race through three dark rooms guarded by strange creatures. You can't fight them
 - **Quick and crisp:** you start and stop fast, unlike Lantern Drift's float. Tight gaps and thumbs on glass need control.
 - **One room, one screen:** the camera never scrolls, so you can always watch every creature.
 - **Every room is twice as wide as it is tall,** the same on every device, so races stay fair. It fills a phone nicely (checked on Randall's Android, 2026-12-10).
-- **Full screen on the first tap** where the browser allows it. Where it doesn't, the game still has to be fun with the browser's bars showing, so creatures are big and nothing important sits near the edges.
+- **Full screen on the first tap** where the browser allows it. The iPhone we tested doesn't offer it (2026-12-11), so the game still has to be fun with the browser's bars showing, so creatures are big and nothing important sits near the edges.
 - **Run length is an outcome, not a target.** Good feel decides it. Three single-screen rooms may land around 15 to 25 seconds for a practiced run, and nothing gets slowed down to stretch that.
 
 ## Starting a run
@@ -118,7 +118,7 @@ That's all seven. Anything new goes to the parking lot.
 1. **Web test first,** before any game code. A throwaway page with a moving square, a sound, and one saved number, using the single-threaded export.
    - **The game's home is a plain web page,** not itch.io. The page passed on Android, and itch.io's embedded page is where iPhone saves are reported to fail.
    - **Pass means** it runs smoothly for 10 minutes with sound, touch and controller work after the first tap or click, landscape fits the screen, and the saved number survives closing the browser.
-   - **Status:** passed on Randall's Android (2026-12-10). On an iPhone, touch, smooth movement, and saves passed (2026-12-11), but there was no sound, possibly because of silent mode. A controller in the browser is still to test.
+   - **Status:** passed on Randall's Android (2026-12-10). On an iPhone, touch, smooth movement, and saves passed (2026-12-11), but Godot's sounds didn't play. The browser's own sounds did, so a fix and a backup are being tested. A controller in the browser is still to test.
 2. **One creature (the Seeker) in one room.** Include a bare run clock, because cutting it close only feels tense with a time to beat. Tune the call's reach and rhythm here. If baiting it and cutting past feels flat instead of tense, stop and rethink.
 3. **The Shy One, stage 3, then best time and the finish screen.** Test multiple instanced creatures and room layouts with plain shapes before polishing.
 4. **The ghost,** only after the Phase 3 gate.
@@ -128,7 +128,6 @@ That's all seven. Anything new goes to the parking lot.
 **If time runs short, cut in this order:** the save wipe, then the second creature type in stage 3, then the ghost. Never cut the Seeker, the clock, or the best time.
 
 ## Still open, to settle by building
-- **Full screen on iPhone:** reports conflict on whether Safari allows it. Check it on the borrowed iPhone.
 - **Call reach and duration:** tuned in step 2 so calling feels strategic and creates a real gap between safe play and fast play.
 - **Why a creature is dangerous when you haven't called:** simplest version is guarding a doorway or lane, where touching it triggers the shove-and-stun catch. Try that in step 2.
 - **Stage 2 and 3 creature counts and room geometry:** test whether two Shy Ones in stage 2 and two-to-three overlapping creatures in stage 3 make routing sharper without feeling unfair, using plain shapes first.
