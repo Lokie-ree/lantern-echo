@@ -5,9 +5,11 @@
 **Gate to pass:** it runs, and Randall can say whether the core is fun.
 
 ## This phase's list
-- [ ] Step 2: one Seeker in one room, with a plain title screen and a bare run clock. Built 2026-12-11 and passes scripted runs on touch, keyboard, and controller input. Waiting on Randall to play it
+- [x] Step 2: one Seeker in one room, with a plain title screen and a bare run clock. Built 2026-12-11 and passes scripted runs on touch, keyboard, and controller input
   - Scripted runs of the room: 3.2 s calling in stride, 4.8 s playing it safe, caught when calling late
+  - Randall played it on his PC 2026-12-11: the controller works, and the sounds "feel really good"
 - [ ] Check-in: is baiting the Seeker fun? If it feels flat, stop and rethink
+  - Randall, 2026-12-11: "too simple right now to judge", but played at least 8 times on impulse and thinks that impulse may be safe to trust. Ask again once step 3 is playable
 - [ ] iPhone sound check on that first room
 - [ ] Step 3: the Shy One, stage 3, best time, and the end screen
 
