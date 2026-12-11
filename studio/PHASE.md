@@ -1,16 +1,17 @@
-# Prototype 2: current phase
+# Lantern Echo: current phase
 
-**Phase:** 1 of 5, Brief
-**Started:** 2026-12-09 · **Sittings used:** 1 of about 3
-**Gate to pass:** Randall approves `GAME_BRIEF.md`. The Features list is then locked.
+**Phase:** 2 of 5, Core slice
+**Started:** 2026-12-11 · **Sittings used:** 0 of about 3
+**Gate to pass:** it runs, and Randall can say whether the core is fun.
 
 ## This phase's list
-- [x] Learning goal: the Foundation four (Randall, 2026-12-09)
-- [ ] The Question
-- [ ] Pitch, core loop, win and lose
-- [ ] Design pillars
-- [ ] Features (7 or fewer) and Out of scope
-- [ ] Parking lot sorted: each carried-over idea is in, out, or still parked
+- [ ] Step 2: one Seeker in one room, with a plain title screen and a bare run clock
+- [ ] Check-in: is baiting the Seeker fun? If it feels flat, stop and rethink
+- [ ] iPhone sound check on that first room
+- [ ] Step 3: the Shy One, stage 3, best time, and the end screen
+
+## Passed gates
+- Phase 1, Brief: approved by Randall on 2026-12-11
 
 ## Web test (build step 1)
 The page is https://phone-web-test.vercel.app, built from the `feature/web-test` branch.

@@ -1,6 +1,8 @@
-# Prototype 2 (placeholder name): Game Brief
+# Lantern Echo: Game Brief
 
-**Phase 1 draft 5, 2026-12-10 (final pass before the build). Waiting for Randall's approval. Nothing is locked until he gives it.**
+**Approved by Randall on 2026-12-11. The Features list is locked.** New ideas go to the parking lot.
+
+A loose sequel to Lantern Drift, and Randall's second Godot prototype.
 
 ## Question this prototype answers
 Can learning how creatures think make a short run worth racing again and again?
