@@ -21,7 +21,8 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 | Randall's Android, full screen and 2:1 view | **Pass** 2026-12-10: full screen on, the view fills nearly the whole screen, 72 FPS, slowest frame 16 ms, saves up to 7 opens |
 | iPhone, plain site | **Pass, except sound** 2026-12-11 (Randall): touch works, movement is just as smooth, saves last after closing the browser. 60 FPS, slowest frame 23 ms. Full screen isn't offered by the browser, but the whole view fits. No sound, and the phone was not on silent. 10-minute run not reported yet |
 | iPhone, sound test 1 | **Fail** 2026-12-11: the browser's own beeps play, but Godot's two players (sample and stream) are silent even though the sound system reports "running". Both players wait on AudioWorklet files, and blocking those files on the PC gives the same result. Not confirmed as the cause |
-| iPhone, sound test 2 | Waiting on Randall. Fix: load the AudioWorklet files after the first tap, one at a time. Backup: play the game's sounds through the browser directly |
+| iPhone, sound test 2 | **Fail, but it found the cause** 2026-12-11: nothing was heard, yet the page measured all four sounds at full level and the AudioWorklet files loaded. So the phone mutes the page, and the AudioWorklet theory was wrong. Test 1 was only audible around its "play on silent" step (`navigator.audioSession.type = 'playback'`), which test 2 had removed |
+| iPhone, sound test 3 | Not tested yet. Always asks for `playback`. Check it with the first playable room, not by borrowing the phone again |
 | Randall's Android, sound test 1 | **Pass** 2026-12-11: all four sounds heard |
 | Controller in a browser | Not tested yet |
 

@@ -72,6 +72,7 @@ Touching a creature in any state is a catch.
 From Randall, 2026-12-09: school Chromebooks are likely locked down, and he can't ask for a game to be whitelisted. A handful of students have Windows laptops. Students may end up playing at home on mobile devices and bringing him feedback the next day. Most have iPhones, and Randall tests on Android.
 
 - **Phone first,** in the browser, **landscape only.** iPhone browsers won't let a web page force the rotation, so a phone held upright shows a "turn your phone" picture.
+- **Sound plays on iPhones even in silent mode,** the way a video does. The volume buttons still control it, and it may pause a player's music.
 - **Keyboard and controller** for Randall's PC and the Windows laptops.
 - **An Android pass doesn't prove it works on an iPhone,** so every build students get is checked on a borrowed iPhone first.
 - **Two kinds of feedback:** a few students watched in person, plus phone players showing him their finish screen the next day and saying where they got stuck.
@@ -89,7 +90,7 @@ The run clock sits at the top center.
 ## Design pillars
 1. **The mystery is in behavior, not the map.** Knowing the rooms should never be enough.
 2. **Safe is slow; fast is brave.** Every room has a cautious line to learn on run one, and a tighter, riskier line to master on run ten.
-3. **Every creature state is readable on a phone with the sound off.** Shape, color, posture, or a light ring carries it. Sound only backs it up.
+3. **Every creature state is readable on a phone with the sound off.** Shape, color, posture, or a light ring carries it. Sound is never the only clue, but it matters to the Director and gets real care.
 4. **Creatures play fair.** The same situation always gets the same reaction, so a fast run is skill and never luck.
 5. **Learn it from one safe encounter, with no text.**
 6. **One new wrinkle per stage, and each stage is harder than the last.**
@@ -104,8 +105,8 @@ The run clock sits at the top center.
 All creatures are **one creature scene** with one state machine, stamped out through scene instancing. An `@export` trait picks toward or away, and sets the shape and color.
 
 ## Features (7 or fewer, locked when the brief is approved)
-1. Quick, crisp movement and a limited-range pulse call (one active at a time), on touch, keyboard, and controller
-2. One creature scene with a state machine, clear visual states, and a Seeker / Shy One trait
+1. Quick, crisp movement and a limited-range pulse call (one active at a time) with its own sound, on touch, keyboard, and controller
+2. One creature scene with a state machine, clear visual states, a voice for each creature type, and a Seeker / Shy One trait
 3. Three stages that flow into each other, using instanced creatures and tight room layouts for one new wrinkle per stage
 4. Tap to start, then a run clock that starts with the creatures on your first move or call, and a whole-run restart on every input type
 5. The catch rule: shove, stun, and a catch count
@@ -118,7 +119,7 @@ That's all seven. Anything new goes to the parking lot.
 1. **Web test first,** before any game code. A throwaway page with a moving square, a sound, and one saved number, using the single-threaded export.
    - **The game's home is a plain web page,** not itch.io. The page passed on Android, and itch.io's embedded page is where iPhone saves are reported to fail.
    - **Pass means** it runs smoothly for 10 minutes with sound, touch and controller work after the first tap or click, landscape fits the screen, and the saved number survives closing the browser.
-   - **Status:** passed on Randall's Android (2026-12-10). On an iPhone, touch, smooth movement, and saves passed (2026-12-11), but Godot's sounds didn't play. The browser's own sounds did, so a fix and a backup are being tested. A controller in the browser is still to test.
+   - **Status:** passed on Randall's Android (2026-12-10). On an iPhone, touch, smooth movement, and saves passed (2026-12-11), but the sound couldn't be heard. The game was making it and the phone was muting it. The silent-mode fix is in, and gets checked on an iPhone with the first playable room. A controller in the browser is still to test.
 2. **One creature (the Seeker) in one room.** Include a bare run clock, because cutting it close only feels tense with a time to beat. Tune the call's reach and rhythm here. If baiting it and cutting past feels flat instead of tense, stop and rethink.
 3. **The Shy One, stage 3, then best time and the finish screen.** Test multiple instanced creatures and room layouts with plain shapes before polishing.
 4. **The ghost,** only after the Phase 3 gate.
