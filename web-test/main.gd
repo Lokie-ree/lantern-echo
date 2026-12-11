@@ -12,13 +12,15 @@ const HALF: float = 40.0
 
 ## Four ways to make a sound, played in turn, so one listen shows which part is broken.
 const SOUND_TESTS: Array[String] = [
-	"A: browser beep (low)",
-	"B: Godot sound, quick player",
-	"C: Godot sound, streaming player",
-	"D: browser beep, even on silent (high)",
+	"A: beep, browser",
+	"B: chime, Godot quick player",
+	"C: chime, Godot streaming player",
+	"D: chime, browser player",
 ]
 
 var sound_test: int = -1
+## The loudest sound the page measured during each test. -1 means not played yet.
+var measured: Array[float] = [-1.0, -1.0, -1.0, -1.0]
 
 var square: Vector2 = VIEW / 2.0
 var times_opened: int = 0
@@ -44,6 +46,8 @@ func _ready() -> void:
 	chime = AudioStreamPlayer.new()
 	chime.stream = _make_chime()
 	add_child(chime)
+	var wav := chime.stream as AudioStreamWAV
+	_page("window.loadPageSound('chime', '%s', %d)" % [Marshalls.raw_to_base64(wav.data), wav.mix_rate])
 	_load_and_count()
 
 
@@ -106,10 +110,13 @@ func _call() -> void:
 
 
 func _next_sound_test() -> void:
+	var peak: float = _page("window.takePeak()").to_float()
+	if sound_test != -1:
+		measured[sound_test] = peak
 	sound_test = (sound_test + 1) % SOUND_TESTS.size()
 	match sound_test:
 		0:
-			_page("window.pageBeep(false)")
+			_page("window.pageBeep()")
 		1:
 			chime.playback_type = AudioServer.PLAYBACK_TYPE_SAMPLE
 			chime.play()
@@ -117,7 +124,7 @@ func _next_sound_test() -> void:
 			chime.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 			chime.play()
 		3:
-			_page("window.pageBeep(true)")
+			_page("window.playPageSound('chime')")
 
 
 ## Runs a line of the page's own script (in export_presets.cfg) and returns the answer as text.
@@ -150,7 +157,7 @@ func _make_chime() -> AudioStreamWAV:
 	bytes.resize(count * 2)
 	for i: int in count:
 		var t: float = float(i) / rate
-		var level: float = sin(TAU * 660.0 * t) * exp(-7.0 * t) * 0.4
+		var level: float = sin(TAU * 660.0 * t) * exp(-5.0 * t) * 0.7
 		bytes.encode_s16(i * 2, int(level * 32767.0))
 	var wav: AudioStreamWAV = AudioStreamWAV.new()
 	wav.format = AudioStreamWAV.FORMAT_16_BITS
@@ -174,12 +181,15 @@ func _draw() -> void:
 		draw_circle(stick_home + (stick_now - stick_home).limit_length(stick_radius), 34.0, Color(1, 1, 1, 0.35))
 
 	_text("TIMES OPENED: %d" % times_opened, Vector2(40, 90), 56, Color(0.5, 1, 0.7))
-	_text("Sound test 1", Vector2(1200, 60), 30, Color(0.5, 1, 0.7))
+	_text("Sound test 2", Vector2(1200, 60), 30, Color(0.5, 1, 0.7))
 	_text("Save: %s" % save_status, Vector2(40, 135), 30, Color.WHITE)
 	_text("Full screen: %s" % _page("window.fullscreenNote"), Vector2(40, 175), 30, Color.WHITE)
 	_text("Audio: %s" % _page("window.audioNote()"), Vector2(40, 215), 30, Color.WHITE)
 	if started and sound_test != -1:
-		_text("Now playing  %s" % SOUND_TESTS[sound_test], Vector2(0, 500), 44, Color(0.5, 1, 0.7), VIEW.x)
+		for i: int in SOUND_TESTS.size():
+			var result: String = "" if measured[i] < 0.0 else "  = %.2f" % measured[i]
+			var color: Color = Color(0.5, 1, 0.7) if i == sound_test else Color(1, 1, 1, 0.6)
+			_text(SOUND_TESTS[i] + result, Vector2(660, 500 + i * 52), 34, color)
 	_text("Running: %d:%02d" % [int(run_time) / 60, int(run_time) % 60], Vector2(40, 580), 36, Color.WHITE)
 	_text("FPS: %d   Slowest frame: %d ms" % [Engine.get_frames_per_second(), int(worst_frame * 1000.0)], Vector2(40, 625), 30, Color.WHITE)
 	_text("Inputs seen: %s" % (", ".join(inputs_seen.keys()) if started else last_input), Vector2(40, 670), 30, Color.WHITE)
