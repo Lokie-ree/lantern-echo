@@ -4,6 +4,8 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-12 | Build all three stages as rough chain rooms in one PR, with per-stage split times, to judge the difficulty curve by playing it. This bends one-change-per-PR, because the one change is the three layouts | "Hard to tell without playing through the levels". Lantern Drift's level 2 ended up harder than level 3 because each level was tuned on its own | Randall |
+| 2026-12-12 | Design backwards from stage 3 (the skill ladder). Stage 1 is two doors and one call (two Seekers). Stage 2 is the herd (two Shy Ones, tempo). Stage 3 is the squeeze (pull and push in one call) | Educator's "end in mind". It's backward induction in game theory. Each stage adds one skill, and the boss's only new idea is pull and push | Randall |
 | 2026-12-12 | Pause building. Stages 1 and 2 don't pass, and they get a design pass before stage 3 is designed | "Not a tuning problem. It's a foundational issue." A third or fourth grader could reason through both rooms, so stage 3 would be a cliff | Randall |
 | 2026-12-12 | Design for high school hardcore gamers. Family stays welcome but doesn't set the difficulty | "I'm all about accessibility but the core users would be high school aged students" | Randall |
 | 2026-12-12 | A strong full run should last a bit over 30 seconds. This replaces "no run-length target" (2026-12-10) | His best students would finish today's rooms in under 30 s, and their attention lasts a little longer than that | Randall |

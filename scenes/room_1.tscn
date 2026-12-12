@@ -26,19 +26,30 @@ size = Vector2(20, 720)
 position = Vector2(1430, 360)
 size = Vector2(20, 720)
 
-[node name="DoorTop" parent="." instance=ExtResource("2")]
-position = Vector2(800, 152.5)
-size = Vector2(40, 265)
+[node name="Door1Top" parent="." instance=ExtResource("2")]
+position = Vector2(760, 245)
+size = Vector2(40, 450)
 
-[node name="DoorBottom" parent="." instance=ExtResource("2")]
-position = Vector2(800, 567.5)
-size = Vector2(40, 265)
+[node name="Door1Bottom" parent="." instance=ExtResource("2")]
+position = Vector2(760, 660)
+size = Vector2(40, 80)
+
+[node name="Door2Stub" parent="." instance=ExtResource("2")]
+position = Vector2(790, 360)
+size = Vector2(20, 40)
+
+[node name="Door2Shelf" parent="." instance=ExtResource("2")]
+position = Vector2(1185, 360)
+size = Vector2(470, 40)
 
 [node name="Exit" parent="." instance=ExtResource("5")]
-position = Vector2(1385, 360)
+position = Vector2(1385, 180)
 
-[node name="Seeker" parent="." instance=ExtResource("3")]
-position = Vector2(800, 360)
+[node name="SeekerA" parent="." instance=ExtResource("3")]
+position = Vector2(730, 545)
+
+[node name="SeekerB" parent="." instance=ExtResource("3")]
+position = Vector2(875, 360)
 
 [node name="Player" parent="." instance=ExtResource("4")]
 position = Vector2(140, 360)

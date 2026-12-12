@@ -17,6 +17,8 @@ var catches: int = 0
 ## Your fastest run since opening the game. -1 means none yet. (Saving it to disk is step 3.)
 var best_ticks: int = -1
 var is_new_best: bool = false
+## The clock reading when the current stage began, for per-stage split times.
+var stage_start_ticks: int = 0
 
 
 func _physics_process(_delta: float) -> void:

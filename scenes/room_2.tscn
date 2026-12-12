@@ -8,6 +8,7 @@
 
 [node name="Room2" type="Node2D"]
 script = ExtResource("1")
+next_room = "res://scenes/room_3.tscn"
 
 [node name="Top" parent="." instance=ExtResource("2")]
 position = Vector2(720, 10)
@@ -33,19 +34,31 @@ size = Vector2(290, 280)
 position = Vector2(565, 500)
 size = Vector2(290, 160)
 
-[node name="AboveEastTunnel" parent="." instance=ExtResource("2")]
-position = Vector2(1025, 160)
-size = Vector2(430, 280)
+[node name="AboveEastTunnelA" parent="." instance=ExtResource("2")]
+position = Vector2(925, 160)
+size = Vector2(230, 280)
+
+[node name="AboveEastTunnelB" parent="." instance=ExtResource("2")]
+position = Vector2(1200, 160)
+size = Vector2(80, 280)
+
+[node name="EastTunnelFloor" parent="." instance=ExtResource("2")]
+position = Vector2(1025, 430)
+size = Vector2(430, 20)
 
 [node name="BelowEastTunnel" parent="." instance=ExtResource("2")]
-position = Vector2(1025, 560)
-size = Vector2(430, 280)
+position = Vector2(1100, 570)
+size = Vector2(280, 260)
 
 [node name="Exit" parent="." instance=ExtResource("5")]
 position = Vector2(1385, 360)
 
-[node name="ShyOne" parent="." instance=ExtResource("3")]
+[node name="ShyA" parent="." instance=ExtResource("3")]
 position = Vector2(760, 360)
+kind = 1
+
+[node name="ShyB" parent="." instance=ExtResource("3")]
+position = Vector2(1070, 360)
 kind = 1
 
 [node name="Player" parent="." instance=ExtResource("4")]

@@ -29,6 +29,7 @@ func _ready() -> void:
 	# Only the first stage is a start line. Later stages pick up the run already going.
 	if scene_file_path == FIRST_ROOM:
 		Run.reset()
+	Run.stage_start_ticks = Run.ticks
 	$Exit.reached.connect(_on_exit_reached)
 	Touch.tap_anywhere = false
 	Touch.show_hints = true
@@ -63,6 +64,8 @@ func _restart() -> void:
 func _on_exit_reached() -> void:
 	if not Run.is_running():
 		return
+	# A playtest aid: each stage's own time shows in Godot's Output panel, so we can see which stage costs the most.
+	print("%s split: %s s (run %s s, catches %d)" % [name, Run.format_ticks(Run.ticks - Run.stage_start_ticks), Run.format_ticks(Run.ticks), Run.catches])
 	if next_room == "":
 		Run.finish()
 	else:
