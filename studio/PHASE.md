@@ -1,7 +1,7 @@
 # Lantern Echo: current phase
 
 **Phase:** 2 of 5, Core slice
-**Started:** 2026-12-11 · **Sittings used:** 0 of about 3
+**Started:** 2026-12-11 · **Sittings used:** 2 of about 3 (2026-12-11: the Seeker room, the Shy One, the corridor. 2026-12-12: the design pass and the chain rooms). Randall wants all 3 spent on the core loop before moving on
 **Gate to pass:** it runs, and Randall can say whether the core is fun.
 
 ## This phase's list
