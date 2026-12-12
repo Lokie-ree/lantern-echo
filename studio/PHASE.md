@@ -16,8 +16,13 @@
     - First layout, 2026-12-11: Randall played it. The feel is right, but it was too easy: walking up and calling worked, so it was "all about the race and little about strategy"
     - Corridor layout, 2026-12-11: the Shy One guards a T-junction. Calling from behind pushes it down the tunnel ahead of you. Calling from the side pocket below pushes it up into a dead-end alcove. Scripted stage 2 times: pocket route 4.42 s with no catches, walking up and calling 5.55 s with 2 catches. Waiting on Randall's playtest
     - Family playtest of stage 1, 2026-12-11: a friend and Randall's mom (not gamers) both took 30+ seconds. The first time the Seeker opened its eye, it startled them
-  - [ ] 3b: stage 3 (both kinds overlapping) and the full three-stage run
-  - [ ] 3c: best time saved to disk, and the end screen
+    - PR 3 merged 2026-12-12 (Randall wanted to test on his phone). On 2026-12-12 Randall didn't pass stages 1 and 2: "a third or fourth grader could easily reason through" them. That called for a design pass
+  - [ ] Chain rooms, all three stages rough, built 2026-12-12 from the skill ladder (see DECISIONS.md). Bot times for each stage, with no catches unless noted:
+    - Stage 1, two doors and one call: brave clever line 4.55 s. Cautious clever line loses the race home and gets blocked. Safe two-call line 7.93 s (1 catch, bot dodge). Naive call in front of A 4.95 s with 1 catch, because a catch is cheap
+    - Stage 2, the herd: clever deep-pocket call 4.43 s. The pocket-mouth call, calling from behind, and the bot's two-call try all ended up blocked
+    - Stage 3, the squeeze: clever pocket call (reaches all three creatures) 4.28 s. Straight at the gap and calling from up-left both ended up blocked
+    - Finding: an expert run is about 13 to 14 s, under the 30+ s target, and expert seconds are flat across stages. Difficulty shows in tries and catches more than in seconds. Waiting on Randall's playtest
+  - [ ] Best time saved to disk, and the end screen
 
 ## Passed gates
 - Phase 1, Brief: approved by Randall on 2026-12-11
