@@ -4,6 +4,8 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-12 | A catch sends you back through the puzzle: shove 170 to 320 px (over 0.3 s), stun 0.7 to 1.0 s | A wrong call plus a catch was only 0.4 s slower than the smart call in stage 1, so racers could bully through. Picked over a longer stun, which is dead time | Randall |
+| 2026-12-12 | Spend the third core-loop sitting on catch cost, then best time and the end screen. The student playtest comes after, about two days out | "I want to exhaust all 3 sittings before moving on" | Randall |
 | 2026-12-12 | Build all three stages as rough chain rooms in one PR, with per-stage split times, to judge the difficulty curve by playing it. This bends one-change-per-PR, because the one change is the three layouts | "Hard to tell without playing through the levels". Lantern Drift's level 2 ended up harder than level 3 because each level was tuned on its own | Randall |
 | 2026-12-12 | Design backwards from stage 3 (the skill ladder). Stage 1 is two doors and one call (two Seekers). Stage 2 is the herd (two Shy Ones, tempo). Stage 3 is the squeeze (pull and push in one call) | Educator's "end in mind". It's backward induction in game theory. Each stage adds one skill, and the boss's only new idea is pull and push | Randall |
 | 2026-12-12 | Pause building. Stages 1 and 2 don't pass, and they get a design pass before stage 3 is designed | "Not a tuning problem. It's a foundational issue." A third or fourth grader could reason through both rooms, so stage 3 would be a cliff | Randall |

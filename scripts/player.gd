@@ -14,12 +14,13 @@ const CRUMB_GAP: float = 8.0
 @export var braking: float = 5200.0
 
 @export_group("Getting caught")
-## How far a catch shoves you back along your own path (pixels).
-@export var shove_distance: float = 170.0
+## How far a catch shoves you back along your own path (pixels). Far enough to undo the
+## door you just forced, so a wrong call costs you the puzzle, not just a pause.
+@export var shove_distance: float = 320.0
 ## Seconds the shove takes.
-@export var shove_time: float = 0.2
+@export var shove_time: float = 0.3
 ## Seconds you can't move, counted from the catch.
-@export var stun_time: float = 0.7
+@export var stun_time: float = 1.0
 ## Seconds after the stun when you can't be caught again. Creatures still block you.
 @export var grace_time: float = 0.8
 
