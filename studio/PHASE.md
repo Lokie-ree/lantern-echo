@@ -12,7 +12,10 @@
   - Randall, 2026-12-11: "too simple right now to judge", but played at least 8 times on impulse and thinks that impulse may be safe to trust. Ask again once step 3 is playable
 - [ ] iPhone sound check on that first room
 - [ ] Step 3, split into three PRs (Randall, 2026-12-11):
-  - [ ] 3a: the Shy One and stage 2. Built 2026-12-11. Scripted runs: herding it down from up-left 6.78 s clean, calling straight on 6.50 s clean, calling from down-left pushes it into your path and gets you caught (7.92 s). Waiting on Randall's playtest
+  - [ ] 3a: the Shy One and stage 2
+    - First layout, 2026-12-11: Randall played it. The feel is right, but it was too easy: walking up and calling worked, so it was "all about the race and little about strategy"
+    - Corridor layout, 2026-12-11: the Shy One guards a T-junction. Calling from behind pushes it down the tunnel ahead of you. Calling from the side pocket below pushes it up into a dead-end alcove. Scripted stage 2 times: pocket route 4.42 s with no catches, walking up and calling 5.55 s with 2 catches. Waiting on Randall's playtest
+    - Family playtest of stage 1, 2026-12-11: a friend and Randall's mom (not gamers) both took 30+ seconds. The first time the Seeker opened its eye, it startled them
   - [ ] 3b: stage 3 (both kinds overlapping) and the full three-stage run
   - [ ] 3c: best time saved to disk, and the end screen
 

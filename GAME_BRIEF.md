@@ -163,6 +163,7 @@ New ideas during a locked phase go here with a date. Reviewed only at the next B
 - 2026-12-09: **The fake in the crowd**, with a second player as the fake. Notes are in `studio/BRAINSTORM.md`.
 - 2026-12-09: **Hidden shortcuts** that curious players find. Easily spoiled.
 - 2026-12-10: **An itch.io page,** for sharing beyond the class. Saves would need their own iPhone test there.
+- 2026-12-11: **Stage 1 tuning.** Randall finds it too easy, but two non-gamers took 30+ seconds. Any change has to keep it gentle for first-timers (for example, a narrower doorway so the safe call costs a racer more time).
 
 Carried over from Lantern Drift:
 - **Curiosity, competition, and difficulty order** are in this brief.
