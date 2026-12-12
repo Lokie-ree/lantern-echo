@@ -1,5 +1,12 @@
 extends Node2D
-## Runs one room: resets the race, shows the clock, and handles restart and "go again".
+## Runs one stage: shows the clock, sends you on to the next stage, and handles restart and "go again".
+## Stages are separate scenes. The Run autoload outlives them, so the clock keeps going between rooms.
+
+const FIRST_ROOM: String = "res://scenes/room_1.tscn"
+
+@export_group("Stage")
+## The stage that comes after this one. Leave it empty on the last stage, where the exit ends the run.
+@export_file("*.tscn") var next_room: String = ""
 
 @export_group("Clock")
 @export var clock_size: int = 40
@@ -19,7 +26,10 @@ var _prompt: Label
 
 
 func _ready() -> void:
-	Run.reset()
+	# Only the first stage is a start line. Later stages pick up the run already going.
+	if scene_file_path == FIRST_ROOM:
+		Run.reset()
+	$Exit.reached.connect(_on_exit_reached)
 	Touch.tap_anywhere = false
 	Touch.show_hints = true
 	_hud = CanvasLayer.new()
@@ -45,8 +55,20 @@ func _physics_process(delta: float) -> void:
 			_restart()
 
 
+## Restart is always the whole run, from stage 1.
 func _restart() -> void:
-	get_tree().reload_current_scene()
+	get_tree().change_scene_to_file(FIRST_ROOM)
+
+
+func _on_exit_reached() -> void:
+	if not Run.is_running():
+		return
+	if next_room == "":
+		Run.finish()
+	else:
+		Sfx.play("stage")
+		# Deferred: swap rooms after this physics step ends, not in the middle of it.
+		get_tree().change_scene_to_file.call_deferred(next_room)
 
 
 ## A plain stand-in. The real end screen is step 3.

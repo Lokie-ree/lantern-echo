@@ -1,5 +1,9 @@
 extends Area2D
-## The way out. Touching it ends the run.
+## The way out of a room. It only reports that you got here; the room decides what happens next.
+## A signal is Godot's event: the exit emits it, and whoever connected to it gets called.
+## (React: an onReached prop the parent passes in. Python: a list of callbacks.)
+
+signal reached
 
 @export var size: Vector2 = Vector2(50, 180)
 @export var color: Color = Color(0.4, 1.0, 0.65)
@@ -20,7 +24,7 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(_body: Node2D) -> void:
-	Run.finish()
+	reached.emit()
 
 
 func _draw() -> void:
