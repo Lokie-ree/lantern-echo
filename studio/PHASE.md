@@ -1,7 +1,7 @@
 # Lantern Echo: current phase
 
 **Phase:** 2 of 5, Core slice
-**Started:** 2026-12-11 · **Sittings used:** 0 of about 3
+**Started:** 2026-12-11 · **Sittings used:** 2 of about 3 (2026-12-11: the Seeker room, the Shy One, the corridor. 2026-12-12: the design pass and the chain rooms). Randall wants all 3 spent on the core loop before moving on
 **Gate to pass:** it runs, and Randall can say whether the core is fun.
 
 ## This phase's list
@@ -21,7 +21,8 @@
     - Stage 1, two doors and one call: brave clever line 4.55 s. Cautious clever line loses the race home and gets blocked. Safe two-call line 7.93 s (1 catch, bot dodge). Naive call in front of A 4.95 s with 1 catch, because a catch is cheap
     - Stage 2, the herd: clever deep-pocket call 4.43 s. The pocket-mouth call, calling from behind, and the bot's two-call try all ended up blocked
     - Stage 3, the squeeze: clever pocket call (reaches all three creatures) 4.28 s. Straight at the gap and calling from up-left both ended up blocked
-    - Finding: an expert run is about 13 to 14 s, under the 30+ s target, and expert seconds are flat across stages. Difficulty shows in tries and catches more than in seconds. Waiting on Randall's playtest
+    - Finding: an expert run is about 13 to 14 s, under the 30+ s target, and expert seconds are flat across stages. Difficulty shows in tries and catches more than in seconds
+    - Randall played it on mobile 2026-12-12 (merged as PR 4): first run 36 s, second run 24 s. "It feels a lot better"
   - [ ] Best time saved to disk, and the end screen
 
 ## Passed gates
