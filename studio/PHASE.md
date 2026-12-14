@@ -8,9 +8,9 @@
 - [x] Step 2: one Seeker in one room, with a plain title screen and a bare run clock. Built 2026-12-11 and passes scripted runs on touch, keyboard, and controller input
   - Scripted runs of the room: 3.2 s calling in stride, 4.8 s playing it safe, caught when calling late
   - Randall played it on his PC 2026-12-11: the controller works, and the sounds "feel really good"
-- [ ] Check-in: is baiting the Seeker fun? If it feels flat, stop and rethink
+- [x] Check-in: is baiting the Seeker fun? If it feels flat, stop and rethink. Answered by the baseline playtest below
   - Randall, 2026-12-11: "too simple right now to judge", but played at least 8 times on impulse and thinks that impulse may be safe to trust. Ask again once step 3 is playable
-- [ ] iPhone sound check on that first room
+- [x] iPhone sound check: **pass** in the student playtest, 2026-12-14 (sound worked on an iPhone)
 - [ ] Step 3, split into three PRs (Randall, 2026-12-11):
   - [ ] 3a: the Shy One and stage 2
     - First layout, 2026-12-11: Randall played it. The feel is right, but it was too easy: walking up and calling worked, so it was "all about the race and little about strategy"
@@ -26,10 +26,16 @@
   - [x] Catches send you back through the puzzle (PR 5, merged by Randall 2026-12-12). Bot: the smart lines didn't change, and mashing through no longer clears any stage
   - [ ] Best time saved to disk, and the end screen. Built 2026-12-14: the save holds best time, run count, and layout version. The end screen shows time, NEW BEST or best, catches, run number, and input used. The title shows your best. Two bot launches in a row read the save back correctly, and an old-layout best was cleared while the run count was kept. Waiting on Randall's playtest
   - [ ] Save wipe, built 2026-12-14: hold the best time (touch or mouse), Y / Triangle, or Backspace for 3 seconds. It clears the best and keeps the run count. Scripted holds: a touch or click on the best time wipes it, a touch or click elsewhere doesn't, and a controller hold wipes it. Waiting on Randall's playtest
-- [ ] Baseline student playtest before Phase 3 (Randall, 2026-12-14): students on their own phones (touch feedback), plus Randall's PC with a controller. Capture first-run time, best after a few runs, catches, and whether each student started another run unasked. It's also the iPhone sound check
+- [x] Baseline student playtest before Phase 3, 2026-12-14 (students' own phones, plus Randall's PC with a controller)
+  - At least 10 students tried it. Most played more than 3 runs, and Randall stopped them at **run #250** on his PC. The Brief's Question (3 of 5 start another run unasked) is a clear yes for this build
+  - They worked it out over time, and then it became a race to shave fractions of a second. Heavy players took tighter turns and noticed that their path mattered even after the creatures were cleared
+  - Students kept their own leaderboard on the whiteboard. Three of them traded the record 23 times, from 15.12 down to **11.80**. For comparison, my bot's clever-line run is 13.33
+  - Some "couldn't handle their personal best being beat" and kept going, so the best wasn't wiped between students
+  - Sound worked on an iPhone
 
 ## Passed gates
 - Phase 1, Brief: approved by Randall on 2026-12-11
+- **Phase 2, Core slice: passed by Randall on 2026-12-14**, after the baseline student playtest. "A mix of fun, competitiveness, and addictiveness... the most convincing 'pass' we could've imagined." Next: Phase 3, tune and juice, with this playtest as the baseline
 
 ## Web test (build step 1)
 The page is https://phone-web-test.vercel.app, built from the `feature/web-test` branch.
