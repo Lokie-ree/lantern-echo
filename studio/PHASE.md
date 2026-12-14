@@ -23,7 +23,9 @@
     - Stage 3, the squeeze: clever pocket call (reaches all three creatures) 4.28 s. Straight at the gap and calling from up-left both ended up blocked
     - Finding: an expert run is about 13 to 14 s, under the 30+ s target, and expert seconds are flat across stages. Difficulty shows in tries and catches more than in seconds
     - Randall played it on mobile 2026-12-12 (merged as PR 4): first run 36 s, second run 24 s. "It feels a lot better"
-  - [ ] Best time saved to disk, and the end screen
+  - [x] Catches send you back through the puzzle (PR 5, merged by Randall 2026-12-12). Bot: the smart lines didn't change, and mashing through no longer clears any stage
+  - [ ] Best time saved to disk, and the end screen. Built 2026-12-14: the save holds best time, run count, and layout version. The end screen shows time, NEW BEST or best, catches, run number, and input used. The title shows your best. Two bot launches in a row read the save back correctly, and an old-layout best was cleared while the run count was kept. Waiting on Randall's playtest
+  - [ ] Save wipe (hold for 3 seconds on the end screen). First on the Brief's cut list, so it's its own small PR
 
 ## Passed gates
 - Phase 1, Brief: approved by Randall on 2026-12-11

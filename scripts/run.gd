@@ -3,6 +3,10 @@ extends Node
 ## An autoload is one script Godot keeps alive the whole time the game is open. Rooms get
 ## thrown away and reloaded on every restart, and this stays. (Roblox: a ModuleScript that
 ## everyone requires. React: context at the top of the app.)
+##
+## It also keeps the save file: your best time and how many runs you've ever started.
+## Saving is writing a small JSON file and reading it back, much like json.dump / json.load
+## in Python. "user://" is a folder Godot gives each game. On the web it lives in the browser.
 
 enum Phase {
 	WAITING,  ## The room is frozen until your first move or call.
@@ -10,20 +14,51 @@ enum Phase {
 	FINISHED,  ## You reached the exit.
 }
 
+const SAVE_PATH: String = "user://lantern_echo_save.json"
+## Bump this whenever a room changes in a way that makes it easier or harder. Old best times
+## from a different layout are thrown away, so nobody's best is unfair. The run count stays.
+## 1 = first Seeker room, 2 = the chain rooms (2026-12-12), 3 = catches send you back (2026-12-12).
+const LAYOUT_VERSION: int = 3
+
 var phase: Phase = Phase.WAITING
 ## The clock counts fixed game steps, not screen frames, so every phone runs the same race.
 var ticks: int = 0
 var catches: int = 0
-## Your fastest run since opening the game. -1 means none yet. (Saving it to disk is step 3.)
+## Your fastest run, saved to disk. -1 means none yet.
 var best_ticks: int = -1
 var is_new_best: bool = false
+## Every run ever started on this device, saved to disk. Shows who came back the next day.
+var run_count: int = 0
 ## The clock reading when the current stage began, for per-stage split times.
 var stage_start_ticks: int = 0
+## Which ways in were used this run: "touch", "keyboard", "controller".
+var inputs_used: Array[String] = []
+
+
+func _ready() -> void:
+	_load()
 
 
 func _physics_process(_delta: float) -> void:
 	if phase == Phase.RUNNING:
 		ticks += 1
+
+
+## Notes which kind of device is playing, so the finish screen can compare like with like.
+func _input(event: InputEvent) -> void:
+	if phase == Phase.FINISHED:
+		return
+	var kind: String = ""
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		kind = "touch"
+	elif event is InputEventKey:
+		kind = "keyboard"
+	elif event is InputEventJoypadButton:
+		kind = "controller"
+	elif event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.2:
+		kind = "controller"
+	if kind != "" and not inputs_used.has(kind):
+		inputs_used.append(kind)
 
 
 func is_running() -> bool:
@@ -36,11 +71,14 @@ func reset() -> void:
 	ticks = 0
 	catches = 0
 	is_new_best = false
+	inputs_used.clear()
 
 
 func begin() -> void:
 	if phase == Phase.WAITING:
 		phase = Phase.RUNNING
+		run_count += 1
+		_save()
 
 
 func finish() -> void:
@@ -50,8 +88,43 @@ func finish() -> void:
 	is_new_best = best_ticks == -1 or ticks < best_ticks
 	if is_new_best:
 		best_ticks = ticks
+		_save()
+
+
+## "Touch", "Keyboard + controller", and so on.
+func inputs_label() -> String:
+	var names: PackedStringArray = []
+	for kind: String in inputs_used:
+		names.append(kind.capitalize())
+	return " + ".join(names)
 
 
 ## Steps as seconds with two decimals, e.g. 742 steps -> "12.37".
 static func format_ticks(count: int) -> String:
 	return "%.2f" % (float(count) / Engine.physics_ticks_per_second)
+
+
+func _save() -> void:
+	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		push_warning("Couldn't write the save file (error %d)" % FileAccess.get_open_error())
+		return
+	file.store_string(JSON.stringify({
+		"best_ticks": best_ticks,
+		"run_count": run_count,
+		"layout_version": LAYOUT_VERSION,
+	}))
+	file.close()
+
+
+func _load() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if not data is Dictionary:
+		return
+	var save: Dictionary = data
+	run_count = int(save.get("run_count", 0))
+	# A best from another version of the rooms doesn't count against this one.
+	if int(save.get("layout_version", 0)) == LAYOUT_VERSION:
+		best_ticks = int(save.get("best_ticks", -1))

@@ -18,6 +18,10 @@ const FIRST_ROOM: String = "res://scenes/room_1.tscn"
 @export var finish_time_size: int = 130
 ## How dark the room gets behind the message (0..1).
 @export var finish_dim: float = 0.8
+## The NEW BEST tag's color: warm lantern light against the dark.
+@export var new_best_color: Color = Color(1.0, 0.75, 0.35)
+## Color for the smaller lines (best, catches, run number, input).
+@export var detail_color: Color = Color(0.6, 0.64, 0.72)
 
 var _clock: Label
 var _hud: CanvasLayer
@@ -74,7 +78,9 @@ func _on_exit_reached() -> void:
 		get_tree().change_scene_to_file.call_deferred(next_room)
 
 
-## A plain stand-in. The real end screen is step 3.
+## The end screen, built to be screenshotted: the time big, then how it compares, then the details
+## a classmate would ask about (catches, which run this was, and what you played with).
+## Plain on purpose. Phase 5 dresses it up.
 func _show_finish() -> void:
 	Sfx.play("finish")
 	Touch.tap_anywhere = true
@@ -83,20 +89,25 @@ func _show_finish() -> void:
 	dim.color = Color(0, 0, 0, finish_dim)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_hud.add_child(dim)
-	_add_label(Run.format_ticks(Run.ticks), finish_time_size, 170.0)
-	var best: String = "NEW BEST" if Run.is_new_best else "Best  %s" % Run.format_ticks(Run.best_ticks)
-	_add_label(best, 44, 350.0)
-	_add_label("Caught  %d" % Run.catches, 32, 425.0)
+	_add_label(Run.format_ticks(Run.ticks), finish_time_size, 150.0)
+	if Run.is_new_best:
+		_add_label("NEW BEST", 48, 330.0, new_best_color)
+	else:
+		_add_label("Best  %s" % Run.format_ticks(Run.best_ticks), 44, 330.0)
+	var details: PackedStringArray = ["Caught  %d" % Run.catches, "Run #%d" % Run.run_count]
+	if Run.inputs_label() != "":
+		details.append(Run.inputs_label())
+	_add_label("    ·    ".join(details), 30, 415.0, detail_color)
 	_prompt = _add_label("Go again", 36, 560.0)
 	_prompt.visible = false
 
 
-func _add_label(words: String, font_size: int, top: float) -> Label:
+func _add_label(words: String, font_size: int, top: float, color: Color = text_color) -> Label:
 	var label := Label.new()
 	label.text = words
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", text_color)
+	label.add_theme_color_override("font_color", color)
 	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	label.offset_top = top
 	_hud.add_child(label)

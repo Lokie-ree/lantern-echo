@@ -50,6 +50,9 @@ func _ready() -> void:
 
 	_add_text("Lantern Echo", title_size, 130.0)
 	_add_text("Tap to begin" if DisplayServer.is_touchscreen_available() else "Enter or A to begin", 30, 510.0)
+	# Your best shows once you have one. It was loaded from the save file when the game opened.
+	if Run.best_ticks >= 0:
+		_add_text("Best  %s" % Run.format_ticks(Run.best_ticks), 30, 570.0)
 
 	var layer := CanvasLayer.new()
 	add_child(layer)
