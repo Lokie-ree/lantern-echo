@@ -37,7 +37,10 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
 - **Touch:** none of them has played much on a phone yet, so touch tuning waits for touch feedback
 
 ## This phase's list
-Targets are proposed, waiting on Randall's pick. Each gets 2 tune rounds, then keep, cut, or park.
+Each target gets 2 tune rounds, then keep, cut, or park.
+- [ ] **The new-record beat** (juice, no change to run times). Built 2026-12-14: on a new best, the final time pops in at 1.25x and settles over 0.35 s, a warm flash fades over 0.6 s, a longer six-note rising tune plays instead of the finish tune, the tag reads "NEW BEST  -0.20" with the margin, and the old best shows below, struck through ("was 12.03"). Scripted checks: beating 12.03 with 11.83, a first-ever run (no margin, no struck line), and a slower run (plain "Best"). Waiting on Randall's playtest
+- Left alone, from the playtest answers: corners and collision (snags felt fair) and gap timing (no stage stalled anyone)
+- Waiting on touch feedback: the touch stick
 
 ## Phase 2 list (passed 2026-12-14)
 - [x] Step 2: one Seeker in one room, with a plain title screen and a bare run clock. Built 2026-12-11 and passes scripted runs on touch, keyboard, and controller input
@@ -89,6 +92,7 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
 | --- | --- | --- |
+| New-record beat (pop 1.25 over 0.35 s, flash 0.35 over 0.6 s, new-best tune -6 dB, struck best 30 px) | 1 of 2 | Built 2026-12-14, waiting on Randall's playtest |
 
 ## Done checklist (whole prototype, checked in Finish)
 - [ ] The Question has a written answer, even if it's "no"
