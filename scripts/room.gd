@@ -23,10 +23,20 @@ const FIRST_ROOM: String = "res://scenes/room_1.tscn"
 ## Color for the smaller lines (best, catches, run number, input).
 @export var detail_color: Color = Color(0.6, 0.64, 0.72)
 
+@export_group("Save wipe")
+## Seconds you hold the best time (or Y / Triangle, or Backspace) to clear it.
+@export var wipe_hold: float = 3.0
+## The box around the best time that a finger or the mouse holds.
+@export var wipe_zone: Rect2 = Rect2(470, 315, 500, 85)
+
 var _clock: Label
 var _hud: CanvasLayer
 var _finished_for: float = -1.0
 var _prompt: Label
+var _best_label: Label
+var _wipe_hint: Label
+var _wipe_bar: ColorRect
+var _wipe_held: float = 0.0
 
 
 func _ready() -> void:
@@ -37,6 +47,7 @@ func _ready() -> void:
 	$Exit.reached.connect(_on_exit_reached)
 	Touch.tap_anywhere = false
 	Touch.show_hints = true
+	Touch.hold_zone = Rect2()
 	_hud = CanvasLayer.new()
 	add_child(_hud)
 	_clock = _add_label("", clock_size, 34.0)
@@ -54,10 +65,30 @@ func _physics_process(delta: float) -> void:
 		_show_finish()
 		return
 	_finished_for += delta
+	_update_wipe(delta)
 	if _finished_for >= finish_hold:
 		_prompt.visible = true
 		if Input.is_action_just_pressed("confirm"):
 			_restart()
+
+
+## Holding the best time for wipe_hold seconds forgets it. Letting go early cancels.
+func _update_wipe(delta: float) -> void:
+	if _wipe_bar == null or Run.best_ticks < 0:
+		return
+	if not Input.is_action_pressed("wipe_save"):
+		_wipe_held = 0.0
+	else:
+		_wipe_held += delta
+		if _wipe_held >= wipe_hold:
+			Run.wipe_best()
+			Sfx.play("wipe")
+			_best_label.text = "Best cleared"
+			_best_label.add_theme_color_override("font_color", detail_color)
+			_wipe_hint.visible = false
+			Touch.hold_zone = Rect2()
+			_wipe_held = 0.0
+	_wipe_bar.size.x = wipe_zone.size.x * clampf(_wipe_held / wipe_hold, 0.0, 1.0)
 
 
 ## Restart is always the whole run, from stage 1.
@@ -91,9 +122,17 @@ func _show_finish() -> void:
 	_hud.add_child(dim)
 	_add_label(Run.format_ticks(Run.ticks), finish_time_size, 150.0)
 	if Run.is_new_best:
-		_add_label("NEW BEST", 48, 330.0, new_best_color)
+		_best_label = _add_label("NEW BEST", 48, 330.0, new_best_color)
 	else:
-		_add_label("Best  %s" % Run.format_ticks(Run.best_ticks), 44, 330.0)
+		_best_label = _add_label("Best  %s" % Run.format_ticks(Run.best_ticks), 44, 330.0)
+	# The save wipe: a thin line under the best time fills while you hold it.
+	Touch.hold_zone = wipe_zone
+	_wipe_bar = ColorRect.new()
+	_wipe_bar.color = detail_color
+	_wipe_bar.position = Vector2(wipe_zone.position.x, wipe_zone.end.y - 6.0)
+	_wipe_bar.size = Vector2(0.0, 3.0)
+	_hud.add_child(_wipe_bar)
+	_wipe_hint = _add_label("hold to clear", 18, wipe_zone.end.y + 2.0, Color(detail_color, 0.35))
 	var details: PackedStringArray = ["Caught  %d" % Run.catches, "Run #%d" % Run.run_count]
 	if Run.inputs_label() != "":
 		details.append(Run.inputs_label())

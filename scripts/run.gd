@@ -91,6 +91,14 @@ func finish() -> void:
 		_save()
 
 
+## Forget the best time, so the next player on a shared device starts fresh. The run count stays:
+## it's how the playtest answers "did they come back for another run?"
+func wipe_best() -> void:
+	best_ticks = -1
+	is_new_best = false
+	_save()
+
+
 ## "Touch", "Keyboard + controller", and so on.
 func inputs_label() -> String:
 	var names: PackedStringArray = []

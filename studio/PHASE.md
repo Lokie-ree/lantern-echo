@@ -25,7 +25,8 @@
     - Randall played it on mobile 2026-12-12 (merged as PR 4): first run 36 s, second run 24 s. "It feels a lot better"
   - [x] Catches send you back through the puzzle (PR 5, merged by Randall 2026-12-12). Bot: the smart lines didn't change, and mashing through no longer clears any stage
   - [ ] Best time saved to disk, and the end screen. Built 2026-12-14: the save holds best time, run count, and layout version. The end screen shows time, NEW BEST or best, catches, run number, and input used. The title shows your best. Two bot launches in a row read the save back correctly, and an old-layout best was cleared while the run count was kept. Waiting on Randall's playtest
-  - [ ] Save wipe (hold for 3 seconds on the end screen). First on the Brief's cut list, so it's its own small PR
+  - [ ] Save wipe, built 2026-12-14: hold the best time (touch or mouse), Y / Triangle, or Backspace for 3 seconds. It clears the best and keeps the run count. Scripted holds: a touch or click on the best time wipes it, a touch or click elsewhere doesn't, and a controller hold wipes it. Waiting on Randall's playtest
+- [ ] Baseline student playtest before Phase 3 (Randall, 2026-12-14): students on their own phones (touch feedback), plus Randall's PC with a controller. Capture first-run time, best after a few runs, catches, and whether each student started another run unasked. It's also the iPhone sound check
 
 ## Passed gates
 - Phase 1, Brief: approved by Randall on 2026-12-11

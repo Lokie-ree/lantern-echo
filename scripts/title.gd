@@ -36,6 +36,7 @@ func _ready() -> void:
 	Run.reset()
 	Touch.tap_anywhere = true
 	Touch.show_hints = false
+	Touch.hold_zone = Rect2()
 	var dark := CanvasModulate.new()
 	dark.color = darkness
 	add_child(dark)
