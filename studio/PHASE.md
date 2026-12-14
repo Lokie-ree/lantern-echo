@@ -1,10 +1,28 @@
 # Lantern Echo: current phase
 
-**Phase:** 2 of 5, Core slice
-**Started:** 2026-12-11 · **Sittings used:** 2 of about 3 (2026-12-11: the Seeker room, the Shy One, the corridor. 2026-12-12: the design pass and the chain rooms). Randall wants all 3 spent on the core loop before moving on
-**Gate to pass:** it runs, and Randall can say whether the core is fun.
+**Phase:** 3 of 5, Tune and juice
+**Started:** 2026-12-14 · **Sittings used:** 1 of about 3 (2026-12-14: opened the phase, proposed targets)
+**Gate to pass:** the tuning budget is spent, or Randall says "good enough".
+**Rule:** numbers and feel only. No new features. New ideas go to the parking lot in `GAME_BRIEF.md`.
+
+## Baseline to measure against (from the Phase 2 student playtest, 2026-12-14)
+| Measure | Value |
+| --- | --- |
+| Student record (whiteboard) | **11.80 s**, traded 23 times from 15.12 |
+| Bot clever-line full run | 13.33 s |
+| Bot clever line per stage (2026-12-12) | 4.55 s / 4.43 s / 4.28 s |
+| Runs on Randall's PC | 250, stopped there |
+| Movement | speed 420, acceleration 4200, braking 5200 |
+| Call | reach 320, lasts 1.8 s |
+| Creatures | notice 0.35 s, react 320, return 220, Shy One flees 260 |
+| Save layout version | 3 |
+
+Main finding: once students solved the puzzles, **movement lines** (tight turns, path choice) became the skill ceiling. The ~12 s run is fine, because rematches carry the session.
 
 ## This phase's list
+Targets are proposed, waiting on Randall's pick. Each gets 2 tune rounds, then keep, cut, or park.
+
+## Phase 2 list (passed 2026-12-14)
 - [x] Step 2: one Seeker in one room, with a plain title screen and a bare run clock. Built 2026-12-11 and passes scripted runs on touch, keyboard, and controller input
   - Scripted runs of the room: 3.2 s calling in stride, 4.8 s playing it safe, caught when calling late
   - Randall played it on his PC 2026-12-11: the controller works, and the sounds "feel really good"
