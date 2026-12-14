@@ -91,7 +91,7 @@ From Randall, 2026-12-09: school Chromebooks are likely locked down, and he can'
 | Move | Drag anywhere on the left half (the stick appears under your thumb) | WASD, arrow keys | Left stick, D-pad |
 | Call / go again | Tap the right half | Enter, Space | A / Cross |
 | Restart the run | Small target in a top corner, away from both thumbs | R | Start / Options |
-| Wipe the save (finish screen only) | Hold the best time for 3 seconds | Hold it with the mouse | Hold Y / Triangle for 3 seconds |
+| Wipe the best time (finish screen only; the run count stays) | Hold the best time for 3 seconds | Hold it with the mouse, or hold Backspace | Hold Y / Triangle for 3 seconds |
 
 The run clock sits at the top center.
 

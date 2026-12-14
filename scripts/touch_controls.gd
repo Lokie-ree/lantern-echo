@@ -22,11 +22,15 @@ extends CanvasLayer
 ## True on the title and end screens, where a tap anywhere means "go".
 var tap_anywhere: bool = true
 var show_hints: bool = false
+## On the end screen, the box around your best time. Holding a finger or the mouse there holds
+## "wipe_save" instead of meaning "go". Empty means there's nothing to hold.
+var hold_zone: Rect2 = Rect2()
 
 var _stick_finger: int = -1
 var _stick_home: Vector2 = Vector2.ZERO
 var _stick_now: Vector2 = Vector2.ZERO
 var _confirm_finger: int = -1
+var _hold_finger: int = -1
 var _move_hint: float = 1.0
 var _call_hint: float = 1.0
 var _canvas: Node2D
@@ -65,6 +69,13 @@ func _input(event: InputEvent) -> void:
 			_finger_down(touch.index, touch.position)
 		else:
 			_finger_up(touch.index)
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		# The mouse only matters for one thing: holding the best time to wipe it.
+		var click := event as InputEventMouseButton
+		if click.pressed and _in_hold_zone(click.position):
+			Input.action_press("wipe_save")
+		elif not click.pressed:
+			Input.action_release("wipe_save")
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
 		if drag.index == _stick_finger:
@@ -73,7 +84,10 @@ func _input(event: InputEvent) -> void:
 
 
 func _finger_down(finger: int, at: Vector2) -> void:
-	if tap_anywhere:
+	if _in_hold_zone(at):
+		_hold_finger = finger
+		Input.action_press("wipe_save")
+	elif tap_anywhere:
 		_press_confirm(finger)
 	elif at.distance_to(restart_at) < restart_touch_radius:
 		Input.action_press("restart")
@@ -94,6 +108,13 @@ func _finger_up(finger: int) -> void:
 	if finger == _confirm_finger:
 		_confirm_finger = -1
 		Input.action_release("confirm")
+	if finger == _hold_finger:
+		_hold_finger = -1
+		Input.action_release("wipe_save")
+
+
+func _in_hold_zone(at: Vector2) -> bool:
+	return tap_anywhere and hold_zone.has_area() and hold_zone.has_point(at)
 
 
 func _press_confirm(finger: int) -> void:

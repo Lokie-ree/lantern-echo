@@ -27,6 +27,8 @@ func _ready() -> void:
 	_add("shy_return", Tone.blip(659.0, 494.0, 0.28), shy_db - 6.0)
 	# Through a doorway into the next stage: a short rising echo, so you know the clock is still going.
 	_add("stage", Tone.echo(440.0, 587.0, 0.22, 2, 0.16, 0.4), stage_db)
+	# The save wipe: a slow falling tone, like a light going out.
+	_add("wipe", Tone.blip(523.0, 131.0, 0.6), stage_db)
 	_add("caught", Tone.blip(160.0, 50.0, 0.3), caught_db)
 	_add("finish", Tone.tune([523.0, 659.0, 784.0, 1047.0] as Array[float], 0.5, 0.11), finish_db)
 	_add("begin", Tone.echo(330.0, 440.0, 0.5, 2, 0.28, 0.4), begin_db)
