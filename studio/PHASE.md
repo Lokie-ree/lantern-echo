@@ -35,6 +35,7 @@
 
 ## Passed gates
 - Phase 1, Brief: approved by Randall on 2026-12-11
+- **Phase 2, Core slice: passed by Randall on 2026-12-14**, after the baseline student playtest. "A mix of fun, competitiveness, and addictiveness... the most convincing 'pass' we could've imagined." Next: Phase 3, tune and juice, with this playtest as the baseline
 
 ## Web test (build step 1)
 The page is https://phone-web-test.vercel.app, built from the `feature/web-test` branch.
