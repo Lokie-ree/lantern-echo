@@ -159,7 +159,6 @@ What Randall loves as built, never changed without asking. Add the values behind
 
 ## Parking lot
 New ideas during a locked phase go here with a date. Reviewed only at the next Brief phase.
-- 2026-12-14: **Phase 3, parked until the prototype is complete.** Open items: the new-record beat (PR 8, built and verified, not yet played or merged, tune round 1 of 2), and the touch stick (waiting on touch feedback). Corners and gap timing were left alone on purpose, because the playtest said they feel fair.
 - 2026-12-14: **A speed burst or dash.** One student in the baseline playtest hunted for an exploit or a burst of speed. A new movement ability is a feature, so it waits.
 - 2026-12-14: **A shared-device leaderboard** (initials plus times). Students built one by hand on the whiteboard during the first playtest. "Online leaderboard" is out of scope, but a local one on one device isn't ruled out.
 - 2026-12-09: **The liar**, a creature that looks like the others but reacts differently. If it's always the same one, one student spoils it. If it's random, some runs are luckier than others, which breaks a fair race.
