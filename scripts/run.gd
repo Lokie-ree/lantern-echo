@@ -27,6 +27,8 @@ var catches: int = 0
 ## Your fastest run, saved to disk. -1 means none yet.
 var best_ticks: int = -1
 var is_new_best: bool = false
+## The best this run just beat, so the finish screen can show the margin. -1 means there wasn't one.
+var beaten_best_ticks: int = -1
 ## Every run ever started on this device, saved to disk. Shows who came back the next day.
 var run_count: int = 0
 ## The clock reading when the current stage began, for per-stage split times.
@@ -71,6 +73,7 @@ func reset() -> void:
 	ticks = 0
 	catches = 0
 	is_new_best = false
+	beaten_best_ticks = -1
 	inputs_used.clear()
 
 
@@ -86,6 +89,7 @@ func finish() -> void:
 		return
 	phase = Phase.FINISHED
 	is_new_best = best_ticks == -1 or ticks < best_ticks
+	beaten_best_ticks = best_ticks if is_new_best else -1
 	if is_new_best:
 		best_ticks = ticks
 		_save()
