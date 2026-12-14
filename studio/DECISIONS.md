@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-14 | Students playtest the core before Phase 3, as a baseline to compare against after the ghost (Phase 4) | Lantern Drift had no baseline before its twists, so nobody could tell how much they changed the difficulty | Randall |
 | 2026-12-12 | A catch sends you back through the puzzle: shove 170 to 320 px (over 0.3 s), stun 0.7 to 1.0 s | A wrong call plus a catch was only 0.4 s slower than the smart call in stage 1, so racers could bully through. Picked over a longer stun, which is dead time | Randall |
 | 2026-12-12 | Spend the third core-loop sitting on catch cost, then best time and the end screen. The student playtest comes after, about two days out | "I want to exhaust all 3 sittings before moving on" | Randall |
 | 2026-12-12 | Build all three stages as rough chain rooms in one PR, with per-stage split times, to judge the difficulty curve by playing it. This bends one-change-per-PR, because the one change is the three layouts | "Hard to tell without playing through the levels". Lantern Drift's level 2 ended up harder than level 3 because each level was tuned on its own | Randall |
