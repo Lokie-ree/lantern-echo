@@ -19,6 +19,18 @@
 
 Main finding: once students solved the puzzles, **movement lines** (tight turns, path choice) became the skill ceiling. The ~12 s run is fine, because rematches carry the session.
 
+## Randall's answers about the 250-run playtest (2026-12-14, Phase 3 sitting 1)
+- **Where time came from:** cutting corners, calling earlier, and calling from new spots to catch more creatures in one call
+- **Corners:** players clipped corners "quite a few times". One student called the game "rage-baiting". One wanted an exploit or a speed burst
+- **Devices:** almost all controller. Touch looked harder to control
+- **Nobody** asked for momentum or said steering was too easy
+- **Gaps:** fast players found all kinds of clever tricks, and no stage stalled them
+- **Catches:** top players got caught less, but they rushed as the record dropped, and then got caught more by creatures and corners
+- **A catch** got a lip smack and a "Maaaaannn"
+- **Attention** went to the finish screen and new records. Watching each other's runs gave "aha" moments. The hype came mostly from the students and the whiteboard
+- **Sound:** nobody was annoyed by it
+- **Turn-taking:** it started at 5 tries each, then became "play until you beat the record, then hand it over", for about 90 minutes
+
 ## This phase's list
 Targets are proposed, waiting on Randall's pick. Each gets 2 tune rounds, then keep, cut, or park.
 
