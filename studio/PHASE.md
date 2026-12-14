@@ -31,6 +31,11 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
 - **Sound:** nobody was annoyed by it
 - **Turn-taking:** it started at 5 tries each, then became "play until you beat the record, then hand it over", for about 90 minutes
 
+### Follow-up from the three record traders (2026-12-14)
+- **Snags:** "overwhelmingly" their own fault, not the wall's or the creature's. So corners and catches read as fair, and corner forgiveness isn't needed
+- **New record:** they looked at the screen first, then the whiteboard. So the new-record moment on screen is worth juicing
+- **Touch:** none of them has played much on a phone yet, so touch tuning waits for touch feedback
+
 ## This phase's list
 Targets are proposed, waiting on Randall's pick. Each gets 2 tune rounds, then keep, cut, or park.
 
