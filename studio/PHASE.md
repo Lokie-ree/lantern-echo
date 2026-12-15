@@ -2,7 +2,7 @@
 
 **Phase:** 4 of 5, One twist: the ghost of your best run (Feature 7 in `GAME_BRIEF.md`). Started 2026-12-15
 **Sittings used:** 0 of about 3
-**Gate to pass:** one student playtest.
+**Gate to pass:** one student playtest, planned for 2026-12-16.
 **Rule:** only the twist the brief names. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
 ## Baseline to measure against (from the Phase 2 student playtest, 2026-12-14)
@@ -42,7 +42,7 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
   - Scripted runs with the creatures cleared out of the way (they only test the ghost, so their times don't compare with the baseline): an 11.58 s run with one catch, then 9.83 s racing it, then 10.67 s racing the 9.83. The ghost walked in late when the bot was ahead and left early when it was behind, and the slower run didn't replace it. Clearing the best time also cleared the ghost
   - The ghost stayed within about 5 px of the real run while moving, and within 37 px during a catch's fast shove
   - Randall played it 2026-12-15. Does chasing it make him want another run? "I'm honestly not sure yet". It's visible and "not distracting". He suspects that falling behind it "will push them competitively" (students). Not a pass yet
-  - Suggested next: 2 or 3 students take turns on one PC with the game left open, so they chase each other's runs, before step 2 is built
+  - Next: a couple of students take turns on one PC on 2026-12-16 with the game left open, so they chase each other's runs. This is the gate playtest, and it decides whether step 2 gets built or the ghost gets cut (see DECISIONS.md)
 - [ ] **Step 2: save the ghost with the best time.** To settle first: bests saved before this phase have no recording. Randall's PC holds the 11.80, so what does it race until someone beats that?
 - [ ] Student playtest (the gate)
 
