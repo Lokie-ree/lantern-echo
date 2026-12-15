@@ -46,7 +46,8 @@ Each target gets 2 tune rounds, then keep, cut, or park.
 - [ ] **The touch stick** (PR 9). Randall on his Android, 2026-12-14: it stops fine and can creep, but he loses the knob with his eyes on the room, turning around is slow, and it's "a little loose" next to the controller's fine precision. Built a follow stick: past the edge, the center slides along behind the thumb. Scripted drag: 200 px right, then back 100 px reads -0.06 (starting left) instead of full right. Diagonals already reach full speed
   - Round 1 playtest, 2026-12-15: students noticed the same thing as Randall. Touch movement "feels slower and less precise" than a controller. Randall thinks touch may just have these disadvantages
   - Measured 2026-12-15 (scripted): at a full push, touch is about as quick as a key (turn-around 0.22 s against 0.20 s, with an assumed thumb speed of 800 px/s). A half push (40 of 80 px) gives only 38% speed, and glass has no rim to tell you you're short of full. That may be the "slower"
-  - Round 2 proposed: full speed at half the drag. Waiting on Randall's sign-off
+  - Round 2 (the last), built 2026-12-15 after Randall's yes: `full_speed_at` 0.5, so full speed comes at half the drag (40 px). Scripted drags, old against new: a 40 px push gives 100% speed instead of 38%, a 20 px push 38% instead of 6%, and a full reverse takes 120 px of thumb travel instead of 160. Setting it to 1.0 brings the round 1 stick back
+  - The question for Randall's playtest: does it feel faster without feeling twitchy? Yes = keep. No = back to 1.0, and accept touch as it is
 - Left alone, from the playtest answers: corners and collision (snags felt fair) and gap timing (no stage stalled anyone)
 
 ## Phase 2 list (passed 2026-12-14)
@@ -100,7 +101,7 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 | Target | Rounds used | Status |
 | --- | --- | --- |
 | New-record beat (pop 1.25 over 0.35 s, flash 0.35 over 0.6 s, new-best tune -6 dB, struck best 30 px) | 2 of 2 | Round 1 played 2026-12-14: "a little more". Round 2 (countdown, 1.5x pop, sparkle tune) built and played 2026-12-15. **Keep** |
-| Touch stick: follows the thumb past its edge (radius 80) | 1 of 2 | Built 2026-12-14 (PR 9). Students, 2026-12-15: still "slower and less precise". Round 2 proposed |
+| Touch stick: follows the thumb past its edge (radius 80), full speed at half the drag | 2 of 2 | Round 1 (PR 9), students 2026-12-15: still "slower and less precise". Round 2 built 2026-12-15, waiting on Randall's playtest |
 
 ## Done checklist (whole prototype, checked in Finish)
 - [ ] The Question has a written answer, even if it's "no"
