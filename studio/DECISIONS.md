@@ -4,6 +4,8 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-15 | Phase 3 (tune and juice) passes | Both targets are settled, and the tuning budget is spent | Randall |
+| 2026-12-15 | Keep the touch stick: it follows the thumb, and full speed comes at half the drag | "It feels much better to both me and other students who felt the same thing" | Randall |
 | 2026-12-15 | One last touch round: full speed at half the drag. If it feels twitchy, go back to the round 1 stick and accept touch as it is | Students also found touch "slower and less precise". A half push gave only 38% speed, and glass has no rim to feel | Randall |
 | 2026-12-15 | Keep the new-record beat as built in round 2 | Students barely noticed it because they were rushing back to their next run, but "it's a nice to have that it is already there" | Randall |
 | 2026-12-15 | Keep committing `web/`, and keep only one game PR open at a time. Building the export in GitHub Actions is parked | Two open PRs each carry their own built `web/` files, and Git can't merge them (PRs 8 to 10) | Randall |
