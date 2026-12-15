@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-15 | The ghost runs on one clock for the whole run. If you fall behind, it leaves the room before you, and if you're ahead, it walks in after you. Build it first without saving, then save it in a second PR | An honest race: beat the ghost to the last exit and you've beaten that run. Picked over restarting the ghost in each room, where you could finish level with it in stage 3 and still lose. "Let's go with your pick" | Randall |
 | 2026-12-15 | Phase 3 (tune and juice) passes | Both targets are settled, and the tuning budget is spent | Randall |
 | 2026-12-15 | Keep the touch stick: it follows the thumb, and full speed comes at half the drag | "It feels much better to both me and other students who felt the same thing" | Randall |
 | 2026-12-15 | One last touch round: full speed at half the drag. If it feels twitchy, go back to the round 1 stick and accept touch as it is | Students also found touch "slower and less precise". A half push gave only 38% speed, and glass has no rim to feel | Randall |

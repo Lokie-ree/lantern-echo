@@ -1,6 +1,6 @@
 # Lantern Echo: current phase
 
-**Phase:** 4 of 5, One twist: the ghost of your best run (Feature 7 in `GAME_BRIEF.md`). Not started. It gets its own thread
+**Phase:** 4 of 5, One twist: the ghost of your best run (Feature 7 in `GAME_BRIEF.md`). Started 2026-12-15
 **Sittings used:** 0 of about 3
 **Gate to pass:** one student playtest.
 **Rule:** only the twist the brief names. New ideas go to the parking lot in `GAME_BRIEF.md`.
@@ -9,6 +9,7 @@
 | Measure | Value |
 | --- | --- |
 | Student record (whiteboard) | **11.80 s**, traded 23 times from 15.12 |
+| Touch, before the ghost (Randall, 2026-12-15) | "A little slower but not by much... all within 2 seconds total time". No exact times written down |
 | Bot clever-line full run | 13.33 s |
 | Bot clever line per stage (2026-12-12) | 4.55 s / 4.43 s / 4.28 s |
 | Runs on Randall's PC | 250, stopped there |
@@ -37,7 +38,11 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
 - **Touch:** none of them has played much on a phone yet, so touch tuning waits for touch feedback
 
 ## This phase's list
-To be proposed when Phase 4 opens.
+- [ ] **Step 1: race a ghost, without saving it.** Your fastest run since the game was opened replays as a faint violet light, on one clock for the whole run. Approved and built 2026-12-15. Waiting on Randall's playtest: is racing it fun?
+  - Scripted runs with the creatures cleared out of the way (they only test the ghost, so their times don't compare with the baseline): an 11.58 s run with one catch, then 9.83 s racing it, then 10.67 s racing the 9.83. The ghost walked in late when the bot was ahead and left early when it was behind, and the slower run didn't replace it. Clearing the best time also cleared the ghost
+  - The ghost stayed within about 5 px of the real run while moving, and within 37 px during a catch's fast shove
+- [ ] **Step 2: save the ghost with the best time.** To settle first: bests saved before this phase have no recording. Randall's PC holds the 11.80, so what does it race until someone beats that?
+- [ ] Student playtest (the gate)
 
 ## Phase 3 list (passed 2026-12-15)
 Each target gets 2 tune rounds, then keep, cut, or park.
