@@ -39,6 +39,22 @@ static func tune(notes_hz: Array[float], seconds: float, gap: float) -> AudioStr
 	return _pack(_mix(notes, times, levels))
 
 
+## A quick run of notes that then echoes, each echo quieter, like light glinting off the walls.
+static func sparkle(notes_hz: Array[float], seconds: float, gap: float, repeats: int, echo_gap: float, fade: float) -> AudioStreamWAV:
+	var notes: Array[PackedFloat32Array] = []
+	for hz: float in notes_hz:
+		notes.append(_note(hz, hz, seconds))
+	var all_notes: Array[PackedFloat32Array] = []
+	var times: Array[float] = []
+	var levels: Array[float] = []
+	for r: int in repeats + 1:
+		for i: int in notes.size():
+			all_notes.append(notes[i])
+			times.append(gap * i + echo_gap * r)
+			levels.append(0.4 * pow(fade, r))
+	return _pack(_mix(all_notes, times, levels))
+
+
 static func _note(freq_start: float, freq_end: float, seconds: float) -> PackedFloat32Array:
 	var count: int = int(seconds * MIX_RATE)
 	var wave := PackedFloat32Array()

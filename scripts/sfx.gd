@@ -13,6 +13,8 @@ const Tone = preload("res://scripts/tone.gd")
 @export var finish_db: float = -8.0
 ## The new-best tune, which plays instead of the finish tune.
 @export var new_best_db: float = -6.0
+## Each tick of the countdown onto a new best.
+@export var tick_db: float = -16.0
 @export var begin_db: float = -10.0
 
 var _players: Dictionary[String, AudioStreamPlayer] = {}
@@ -33,8 +35,10 @@ func _ready() -> void:
 	_add("wipe", Tone.blip(523.0, 131.0, 0.6), stage_db)
 	_add("caught", Tone.blip(160.0, 50.0, 0.3), caught_db)
 	_add("finish", Tone.tune([523.0, 659.0, 784.0, 1047.0] as Array[float], 0.5, 0.11), finish_db)
-	# A new best: the finish tune climbs one step higher and rings longer, so the room hears it too.
-	_add("new_best", Tone.tune([523.0, 659.0, 784.0, 1047.0, 1319.0, 1568.0] as Array[float], 0.8, 0.09), new_best_db)
+	# A new best: the finish tune an octave up, quick and bright, with a ringing echo tail. Sparkly, not heavy.
+	_add("new_best", Tone.sparkle([1047.0, 1319.0, 1568.0, 2093.0, 2637.0, 3136.0] as Array[float], 0.6, 0.06, 2, 0.18, 0.45), new_best_db)
+	# The countdown onto a new best: a tiny high click, like a reel spinning.
+	_add("tick", Tone.blip(2349.0, 2794.0, 0.03), tick_db)
 	_add("begin", Tone.echo(330.0, 440.0, 0.5, 2, 0.28, 0.4), begin_db)
 
 
