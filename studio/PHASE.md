@@ -1,9 +1,9 @@
 # Lantern Echo: current phase
 
-**Phase:** 3 of 5, Tune and juice
-**Started:** 2026-12-14 · **Sittings used:** 2 of about 3 (2026-12-14: opened the phase, built the new-record beat and the follow stick. 2026-12-15: students tried both)
-**Gate to pass:** the tuning budget is spent, or Randall says "good enough".
-**Rule:** numbers and feel only. No new features. New ideas go to the parking lot in `GAME_BRIEF.md`.
+**Phase:** 4 of 5, One twist: the ghost of your best run (Feature 7 in `GAME_BRIEF.md`). Not started. It gets its own thread
+**Sittings used:** 0 of about 3
+**Gate to pass:** one student playtest.
+**Rule:** only the twist the brief names. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
 ## Baseline to measure against (from the Phase 2 student playtest, 2026-12-14)
 | Measure | Value |
@@ -37,17 +37,20 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
 - **Touch:** none of them has played much on a phone yet, so touch tuning waits for touch feedback
 
 ## This phase's list
+To be proposed when Phase 4 opens.
+
+## Phase 3 list (passed 2026-12-15)
 Each target gets 2 tune rounds, then keep, cut, or park.
 - [x] **The new-record beat** (juice, no change to run times). Built 2026-12-14: on a new best, the final time pops in at 1.25x and settles over 0.35 s, a warm flash fades over 0.6 s, a longer six-note rising tune plays instead of the finish tune, the tag reads "NEW BEST  -0.20" with the margin, and the old best shows below, struck through ("was 12.03"). Scripted checks: beating 12.03 with 11.83, a first-ever run (no margin, no struck line), and a slower run (plain "Best")
   - Round 1, Randall played it 2026-12-14: "a brief flash and a different tune". He wants "a little more". He didn't notice the pop. Yes to a longer moment, maybe to watching it happen step by step, a sparklier tune (not heavier), no need to scale with the margin, and no favorite reference game
   - Round 2 proposed: a ~1.5 s sequence (old best shows, the clock counts down to the new time with sparkly ticks, a 1.5x pop and flash, then NEW BEST, the margin, and the strike), and "Go again" waits for it. Randall said go, 2026-12-15
   - Round 2 built 2026-12-15: the old best shows for 0.15 s, the clock counts down to the new time over 0.7 s (easing out) with a high tick every 0.05 s, then the time lands with a 1.5x pop over 0.45 s, the flash, and a new tune an octave higher with an echo tail. After 0.25 s, NEW BEST and the margin pop in, and the struck old best appears. "Go again" shows after about 1.4 s. A first-ever run skips the countdown. Scripted with screenshots at 0.1, 0.45, 0.95, 1.2 and 1.8 s
   - **Keep** (Randall, 2026-12-15). Students "barely noticed it and were rushing to get back to their next run", so it's a nice-to-have
-- [ ] **The touch stick** (PR 9). Randall on his Android, 2026-12-14: it stops fine and can creep, but he loses the knob with his eyes on the room, turning around is slow, and it's "a little loose" next to the controller's fine precision. Built a follow stick: past the edge, the center slides along behind the thumb. Scripted drag: 200 px right, then back 100 px reads -0.06 (starting left) instead of full right. Diagonals already reach full speed
+- [x] **The touch stick** (PRs 9 and 11). Randall on his Android, 2026-12-14: it stops fine and can creep, but he loses the knob with his eyes on the room, turning around is slow, and it's "a little loose" next to the controller's fine precision. Built a follow stick: past the edge, the center slides along behind the thumb. Scripted drag: 200 px right, then back 100 px reads -0.06 (starting left) instead of full right. Diagonals already reach full speed
   - Round 1 playtest, 2026-12-15: students noticed the same thing as Randall. Touch movement "feels slower and less precise" than a controller. Randall thinks touch may just have these disadvantages
   - Measured 2026-12-15 (scripted): at a full push, touch is about as quick as a key (turn-around 0.22 s against 0.20 s, with an assumed thumb speed of 800 px/s). A half push (40 of 80 px) gives only 38% speed, and glass has no rim to tell you you're short of full. That may be the "slower"
   - Round 2 (the last), built 2026-12-15 after Randall's yes: `full_speed_at` 0.5, so full speed comes at half the drag (40 px). Scripted drags, old against new: a 40 px push gives 100% speed instead of 38%, a 20 px push 38% instead of 6%, and a full reverse takes 120 px of thumb travel instead of 160. Setting it to 1.0 brings the round 1 stick back
-  - The question for Randall's playtest: does it feel faster without feeling twitchy? Yes = keep. No = back to 1.0, and accept touch as it is
+  - **Keep** (Randall, 2026-12-15). Asked whether it feels faster without feeling twitchy: "Yes, it feels much better to both me and other students who felt the same thing"
 - Left alone, from the playtest answers: corners and collision (snags felt fair) and gap timing (no stage stalled anyone)
 
 ## Phase 2 list (passed 2026-12-14)
@@ -82,6 +85,7 @@ Each target gets 2 tune rounds, then keep, cut, or park.
 ## Passed gates
 - Phase 1, Brief: approved by Randall on 2026-12-11
 - **Phase 2, Core slice: passed by Randall on 2026-12-14**, after the baseline student playtest. "A mix of fun, competitiveness, and addictiveness... the most convincing 'pass' we could've imagined." Next: Phase 3, tune and juice, with this playtest as the baseline
+- **Phase 3, Tune and juice: passed by Randall on 2026-12-15**, in 2 sittings. Both targets used their 2 rounds and were kept: the new-record beat and the touch stick. Next: Phase 4, the ghost. Controller and keyboard movement, the rooms, and the creatures didn't change, so the baseline above (11.80 s) still holds for comparing. It was almost all controller play, so touch times have no baseline yet
 
 ## Web test (build step 1)
 The page is https://phone-web-test.vercel.app, built from the `feature/web-test` branch.
@@ -101,7 +105,7 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 | Target | Rounds used | Status |
 | --- | --- | --- |
 | New-record beat (pop 1.25 over 0.35 s, flash 0.35 over 0.6 s, new-best tune -6 dB, struck best 30 px) | 2 of 2 | Round 1 played 2026-12-14: "a little more". Round 2 (countdown, 1.5x pop, sparkle tune) built and played 2026-12-15. **Keep** |
-| Touch stick: follows the thumb past its edge (radius 80), full speed at half the drag | 2 of 2 | Round 1 (PR 9), students 2026-12-15: still "slower and less precise". Round 2 built 2026-12-15, waiting on Randall's playtest |
+| Touch stick: follows the thumb past its edge (radius 80), full speed at half the drag | 2 of 2 | Round 1 (PR 9), students 2026-12-15: still "slower and less precise". Round 2 (PR 11) played 2026-12-15: "much better". **Keep** |
 
 ## Done checklist (whole prototype, checked in Finish)
 - [ ] The Question has a written answer, even if it's "no"
