@@ -3,10 +3,15 @@ extends Node2D
 ## Stages are separate scenes. The Run autoload outlives them, so the clock keeps going between rooms.
 
 const FIRST_ROOM: String = "res://scenes/room_1.tscn"
+const GhostScene: PackedScene = preload("res://scenes/ghost.tscn")
 
 @export_group("Stage")
 ## The stage that comes after this one. Leave it empty on the last stage, where the exit ends the run.
 @export_file("*.tscn") var next_room: String = ""
+
+@export_group("Ghost")
+## How many times a second your position is recorded for the ghost. Higher follows tight corners more exactly.
+@export_range(1, 60) var ghost_records_per_second: int = 10
 
 @export_group("Clock")
 @export var clock_size: int = 40
@@ -70,7 +75,9 @@ func _ready() -> void:
 	# Only the first stage is a start line. Later stages pick up the run already going.
 	if scene_file_path == FIRST_ROOM:
 		Run.reset()
-	Run.stage_start_ticks = Run.ticks
+	Run.begin_stage(scene_file_path, ($Player as Node2D).position, ghost_records_per_second)
+	# Added last, so it moves after the player each step and both show the same moment.
+	add_child(GhostScene.instantiate())
 	$Exit.reached.connect(_on_exit_reached)
 	Touch.tap_anywhere = false
 	Touch.show_hints = true
@@ -128,6 +135,7 @@ func _restart() -> void:
 func _on_exit_reached() -> void:
 	if not Run.is_running():
 		return
+	Run.end_stage(($Player as Node2D).position)
 	# A playtest aid: each stage's own time shows in Godot's Output panel, so we can see which stage costs the most.
 	print("%s split: %s s (run %s s, catches %d)" % [name, Run.format_ticks(Run.ticks - Run.stage_start_ticks), Run.format_ticks(Run.ticks), Run.catches])
 	if next_room == "":

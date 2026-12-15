@@ -19,6 +19,7 @@ const SAVE_PATH: String = "user://lantern_echo_save.json"
 ## from a different layout are thrown away, so nobody's best is unfair. The run count stays.
 ## 1 = first Seeker room, 2 = the chain rooms (2026-12-12), 3 = catches send you back (2026-12-12).
 const LAYOUT_VERSION: int = 3
+const StagePath = preload("res://scripts/stage_path.gd")
 
 var phase: Phase = Phase.WAITING
 ## The clock counts fixed game steps, not screen frames, so every phone runs the same race.
@@ -35,6 +36,14 @@ var run_count: int = 0
 var stage_start_ticks: int = 0
 ## Which ways in were used this run: "touch", "keyboard", "controller".
 var inputs_used: Array[String] = []
+## The fastest finished run since the game was opened: one StagePath per room, by scene file.
+## Not saved to disk yet, so closing the game forgets it.
+var ghost_paths: Dictionary = {}
+## That run's time. -1 means there's no ghost yet.
+var ghost_ticks: int = -1
+## The run being recorded right now. It becomes the ghost if it's the fastest.
+var _recording: Dictionary = {}
+var _stage_path: StagePath
 
 
 func _ready() -> void:
@@ -75,6 +84,7 @@ func reset() -> void:
 	is_new_best = false
 	beaten_best_ticks = -1
 	inputs_used.clear()
+	_recording = {}
 
 
 func begin() -> void:
@@ -82,6 +92,24 @@ func begin() -> void:
 		phase = Phase.RUNNING
 		run_count += 1
 		_save()
+
+
+## A room is starting: note the time for its split, and start a fresh path for it.
+func begin_stage(room: String, place: Vector2, records_per_second: int) -> void:
+	stage_start_ticks = ticks
+	var gap: int = maxi(roundi(float(Engine.physics_ticks_per_second) / records_per_second), 1)
+	_stage_path = StagePath.new(ticks, gap, place)
+	_recording[room] = _stage_path
+
+
+## The player reports where it is after every step.
+func record(place: Vector2) -> void:
+	if phase == Phase.RUNNING:
+		_stage_path.record(ticks, place)
+
+
+func end_stage(place: Vector2) -> void:
+	_stage_path.finish(ticks, place)
 
 
 func finish() -> void:
@@ -93,13 +121,18 @@ func finish() -> void:
 	if is_new_best:
 		best_ticks = ticks
 		_save()
+	if ghost_ticks == -1 or ticks < ghost_ticks:
+		ghost_ticks = ticks
+		ghost_paths = _recording
 
 
-## Forget the best time, so the next player on a shared device starts fresh. The run count stays:
-## it's how the playtest answers "did they come back for another run?"
+## Forget the best time and the ghost, so the next player on a shared device starts fresh. The run
+## count stays: it's how the playtest answers "did they come back for another run?"
 func wipe_best() -> void:
 	best_ticks = -1
 	is_new_best = false
+	ghost_ticks = -1
+	ghost_paths = {}
 	_save()
 
 

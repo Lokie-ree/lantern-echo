@@ -41,6 +41,11 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_step(delta)
+	Run.record(position)  # for the ghost, even while stunned
+
+
+func _step(delta: float) -> void:
 	queue_redraw()
 	if Run.phase == Run.Phase.FINISHED:
 		return
