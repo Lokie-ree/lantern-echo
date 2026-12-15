@@ -38,9 +38,11 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
 
 ## This phase's list
 Each target gets 2 tune rounds, then keep, cut, or park.
-- [ ] **The new-record beat** (juice, no change to run times). Built 2026-12-14: on a new best, the final time pops in at 1.25x and settles over 0.35 s, a warm flash fades over 0.6 s, a longer six-note rising tune plays instead of the finish tune, the tag reads "NEW BEST  -0.20" with the margin, and the old best shows below, struck through ("was 12.03"). Scripted checks: beating 12.03 with 11.83, a first-ever run (no margin, no struck line), and a slower run (plain "Best"). Waiting on Randall's playtest
+- [ ] **The new-record beat** (juice, no change to run times). Built 2026-12-14: on a new best, the final time pops in at 1.25x and settles over 0.35 s, a warm flash fades over 0.6 s, a longer six-note rising tune plays instead of the finish tune, the tag reads "NEW BEST  -0.20" with the margin, and the old best shows below, struck through ("was 12.03"). Scripted checks: beating 12.03 with 11.83, a first-ever run (no margin, no struck line), and a slower run (plain "Best")
+  - Round 1, Randall played it 2026-12-14: "a brief flash and a different tune". He wants "a little more". He didn't notice the pop. Yes to a longer moment, maybe to watching it happen step by step, a sparklier tune (not heavier), no need to scale with the margin, and no favorite reference game
+  - Round 2 proposed: a ~1.5 s sequence (old best shows, the clock counts down to the new time with sparkly ticks, a 1.5x pop and flash, then NEW BEST, the margin, and the strike), and "Go again" waits for it. Waiting on Randall's sign-off
+- [ ] **The touch stick** (PR 9). Randall on his Android, 2026-12-14: it stops fine and can creep, but he loses the knob with his eyes on the room, turning around is slow, and it's "a little loose" next to the controller's fine precision. Built a follow stick: past the edge, the center slides along behind the thumb. Scripted drag: 200 px right, then back 100 px reads -0.06 (starting left) instead of full right. Diagonals already reach full speed. Waiting on Randall's playtest
 - Left alone, from the playtest answers: corners and collision (snags felt fair) and gap timing (no stage stalled anyone)
-- Waiting on touch feedback: the touch stick
 
 ## Phase 2 list (passed 2026-12-14)
 - [x] Step 2: one Seeker in one room, with a plain title screen and a bare run clock. Built 2026-12-11 and passes scripted runs on touch, keyboard, and controller input
@@ -92,7 +94,8 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
 | --- | --- | --- |
-| New-record beat (pop 1.25 over 0.35 s, flash 0.35 over 0.6 s, new-best tune -6 dB, struck best 30 px) | 1 of 2 | Built 2026-12-14, waiting on Randall's playtest |
+| New-record beat (pop 1.25 over 0.35 s, flash 0.35 over 0.6 s, new-best tune -6 dB, struck best 30 px) | 1 of 2 | Played 2026-12-14: "a little more". Round 2 proposed |
+| Touch stick: follows the thumb past its edge (radius 80) | 1 of 2 | Built 2026-12-14 (PR 9), waiting on Randall's playtest |
 
 ## Done checklist (whole prototype, checked in Finish)
 - [ ] The Question has a written answer, even if it's "no"
