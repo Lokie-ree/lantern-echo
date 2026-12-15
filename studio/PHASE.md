@@ -1,10 +1,48 @@
 # Lantern Echo: current phase
 
-**Phase:** 2 of 5, Core slice
-**Started:** 2026-12-11 · **Sittings used:** 2 of about 3 (2026-12-11: the Seeker room, the Shy One, the corridor. 2026-12-12: the design pass and the chain rooms). Randall wants all 3 spent on the core loop before moving on
-**Gate to pass:** it runs, and Randall can say whether the core is fun.
+**Phase:** 3 of 5, Tune and juice
+**Started:** 2026-12-14 · **Sittings used:** 1 of about 3 (2026-12-14: opened the phase, proposed targets)
+**Gate to pass:** the tuning budget is spent, or Randall says "good enough".
+**Rule:** numbers and feel only. No new features. New ideas go to the parking lot in `GAME_BRIEF.md`.
+
+## Baseline to measure against (from the Phase 2 student playtest, 2026-12-14)
+| Measure | Value |
+| --- | --- |
+| Student record (whiteboard) | **11.80 s**, traded 23 times from 15.12 |
+| Bot clever-line full run | 13.33 s |
+| Bot clever line per stage (2026-12-12) | 4.55 s / 4.43 s / 4.28 s |
+| Runs on Randall's PC | 250, stopped there |
+| Movement | speed 420, acceleration 4200, braking 5200 |
+| Call | reach 320, lasts 1.8 s |
+| Creatures | notice 0.35 s, react 320, return 220, Shy One flees 260 |
+| Save layout version | 3 |
+
+Main finding: once students solved the puzzles, **movement lines** (tight turns, path choice) became the skill ceiling. The ~12 s run is fine, because rematches carry the session.
+
+## Randall's answers about the 250-run playtest (2026-12-14, Phase 3 sitting 1)
+- **Where time came from:** cutting corners, calling earlier, and calling from new spots to catch more creatures in one call
+- **Corners:** players clipped corners "quite a few times". One student called the game "rage-baiting". One wanted an exploit or a speed burst
+- **Devices:** almost all controller. Touch looked harder to control
+- **Nobody** asked for momentum or said steering was too easy
+- **Gaps:** fast players found all kinds of clever tricks, and no stage stalled them
+- **Catches:** top players got caught less, but they rushed as the record dropped, and then got caught more by creatures and corners
+- **A catch** got a lip smack and a "Maaaaannn"
+- **Attention** went to the finish screen and new records. Watching each other's runs gave "aha" moments. The hype came mostly from the students and the whiteboard
+- **Sound:** nobody was annoyed by it
+- **Turn-taking:** it started at 5 tries each, then became "play until you beat the record, then hand it over", for about 90 minutes
+
+### Follow-up from the three record traders (2026-12-14)
+- **Snags:** "overwhelmingly" their own fault, not the wall's or the creature's. So corners and catches read as fair, and corner forgiveness isn't needed
+- **New record:** they looked at the screen first, then the whiteboard. So the new-record moment on screen is worth juicing
+- **Touch:** none of them has played much on a phone yet, so touch tuning waits for touch feedback
 
 ## This phase's list
+Each target gets 2 tune rounds, then keep, cut, or park.
+- [ ] **The new-record beat** (juice, no change to run times). Built 2026-12-14: on a new best, the final time pops in at 1.25x and settles over 0.35 s, a warm flash fades over 0.6 s, a longer six-note rising tune plays instead of the finish tune, the tag reads "NEW BEST  -0.20" with the margin, and the old best shows below, struck through ("was 12.03"). Scripted checks: beating 12.03 with 11.83, a first-ever run (no margin, no struck line), and a slower run (plain "Best"). Waiting on Randall's playtest
+- Left alone, from the playtest answers: corners and collision (snags felt fair) and gap timing (no stage stalled anyone)
+- Waiting on touch feedback: the touch stick
+
+## Phase 2 list (passed 2026-12-14)
 - [x] Step 2: one Seeker in one room, with a plain title screen and a bare run clock. Built 2026-12-11 and passes scripted runs on touch, keyboard, and controller input
   - Scripted runs of the room: 3.2 s calling in stride, 4.8 s playing it safe, caught when calling late
   - Randall played it on his PC 2026-12-11: the controller works, and the sounds "feel really good"
@@ -54,6 +92,7 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
 | --- | --- | --- |
+| New-record beat (pop 1.25 over 0.35 s, flash 0.35 over 0.6 s, new-best tune -6 dB, struck best 30 px) | 1 of 2 | Built 2026-12-14, waiting on Randall's playtest |
 
 ## Done checklist (whole prototype, checked in Finish)
 - [ ] The Question has a written answer, even if it's "no"

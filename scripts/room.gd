@@ -23,6 +23,20 @@ const FIRST_ROOM: String = "res://scenes/room_1.tscn"
 ## Color for the smaller lines (best, catches, run number, input).
 @export var detail_color: Color = Color(0.6, 0.64, 0.72)
 
+@export_group("New best")
+## How big the final time starts before it settles to normal size (1 = no pop).
+@export var pop_scale: float = 1.25
+## Seconds the pop takes to settle.
+@export var pop_time: float = 0.35
+## How strong the warm flash behind the time is (0..1).
+@export var flash_strength: float = 0.35
+## Seconds the flash takes to fade.
+@export var flash_time: float = 0.6
+## Size of the line that shows the beaten best, struck through.
+@export var beaten_size: int = 30
+## Where that line sits, from the top of the screen.
+@export var beaten_top: float = 470.0
+
 @export_group("Save wipe")
 ## Seconds you hold the best time (or Y / Triangle, or Backspace) to clear it.
 @export var wipe_hold: float = 3.0
@@ -37,6 +51,7 @@ var _best_label: Label
 var _wipe_hint: Label
 var _wipe_bar: ColorRect
 var _wipe_held: float = 0.0
+var _beaten_label: RichTextLabel
 
 
 func _ready() -> void:
@@ -86,6 +101,8 @@ func _update_wipe(delta: float) -> void:
 			_best_label.text = "Best cleared"
 			_best_label.add_theme_color_override("font_color", detail_color)
 			_wipe_hint.visible = false
+			if _beaten_label != null:
+				_beaten_label.visible = false
 			Touch.hold_zone = Rect2()
 			_wipe_held = 0.0
 	_wipe_bar.size.x = wipe_zone.size.x * clampf(_wipe_held / wipe_hold, 0.0, 1.0)
@@ -113,16 +130,23 @@ func _on_exit_reached() -> void:
 ## a classmate would ask about (catches, which run this was, and what you played with).
 ## Plain on purpose. Phase 5 dresses it up.
 func _show_finish() -> void:
-	Sfx.play("finish")
+	Sfx.play("new_best" if Run.is_new_best else "finish")
 	Touch.tap_anywhere = true
 	_clock.visible = false
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, finish_dim)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_hud.add_child(dim)
-	_add_label(Run.format_ticks(Run.ticks), finish_time_size, 150.0)
 	if Run.is_new_best:
-		_best_label = _add_label("NEW BEST", 48, 330.0, new_best_color)
+		_flash()
+	var time_label: Label = _add_label(Run.format_ticks(Run.ticks), finish_time_size, 150.0)
+	if Run.is_new_best:
+		_pop(time_label)
+		var tag: String = "NEW BEST"
+		if Run.beaten_best_ticks >= 0:
+			tag += "   -%s" % Run.format_ticks(Run.beaten_best_ticks - Run.ticks)
+			_show_beaten_best()
+		_best_label = _add_label(tag, 48, 330.0, new_best_color)
 	else:
 		_best_label = _add_label("Best  %s" % Run.format_ticks(Run.best_ticks), 44, 330.0)
 	# The save wipe: a thin line under the best time fills while you hold it.
@@ -139,6 +163,45 @@ func _show_finish() -> void:
 	_add_label("    ·    ".join(details), 30, 415.0, detail_color)
 	_prompt = _add_label("Go again", 36, 560.0)
 	_prompt.visible = false
+
+
+## A warm wash of lantern light over the dark that fades on its own.
+## A Tween animates a property over time, like a CSS transition or Framer Motion's animate():
+## you say where it should end up and how long to take, and Godot fills in every frame.
+func _flash() -> void:
+	var flash := ColorRect.new()
+	flash.color = Color(new_best_color, flash_strength)
+	flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hud.add_child(flash)
+	var tween: Tween = create_tween()
+	tween.tween_property(flash, "color:a", 0.0, flash_time).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(flash.queue_free)
+
+
+## The final time lands big and settles, with a slight overshoot (TRANS_BACK) so it feels stamped.
+func _pop(label: Label) -> void:
+	var width: float = get_viewport().get_visible_rect().size.x
+	label.pivot_offset = Vector2(width / 2.0, label.get_combined_minimum_size().y / 2.0)
+	label.scale = Vector2.ONE * pop_scale
+	var tween: Tween = create_tween()
+	tween.tween_property(label, "scale", Vector2.ONE, pop_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## The best you just beat, struck through. RichTextLabel reads BBCode, a tag language like
+## simple HTML: [s] is strikethrough, the same idea as <s> on a web page.
+func _show_beaten_best() -> void:
+	_beaten_label = RichTextLabel.new()
+	_beaten_label.bbcode_enabled = true
+	_beaten_label.fit_content = true
+	_beaten_label.scroll_active = false
+	_beaten_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_beaten_label.add_theme_font_size_override("normal_font_size", beaten_size)
+	_beaten_label.add_theme_color_override("default_color", detail_color)
+	_beaten_label.text = "[center]was  [s]%s[/s][/center]" % Run.format_ticks(Run.beaten_best_ticks)
+	_beaten_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_beaten_label.offset_top = beaten_top
+	_hud.add_child(_beaten_label)
 
 
 func _add_label(words: String, font_size: int, top: float, color: Color = text_color) -> Label:
