@@ -3,8 +3,11 @@ extends CanvasLayer
 ## so no other script ever has to ask which one you're playing with.
 
 @export_group("Thumbstick")
-## How far the thumb drags for full speed (pixels).
+## Size of the stick's ring (pixels): how far your thumb can drag before the center starts to follow.
 @export var stick_radius: float = 80.0
+## How much of that drag already counts as full speed (0.5 = halfway out, 1 = only at the ring).
+## Glass has no rim to feel, so a thumb that rests a little short should still run flat out.
+@export_range(0.1, 1.0, 0.05) var full_speed_at: float = 0.5
 ## When your thumb drags past the edge, the stick's center slides along behind it, so a turn-around
 ## is never more than one stick-width away. Off = the center stays where your thumb first landed.
 @export var stick_follows: bool = true
@@ -130,7 +133,7 @@ func _steer() -> void:
 	if stick_follows and offset.length() > stick_radius:
 		# Drag the center along, the way a mouse drags a window: it keeps its distance from your thumb.
 		_stick_home = _stick_now - offset.limit_length(stick_radius)
-	var push: Vector2 = ((_stick_now - _stick_home) / stick_radius).limit_length(1.0)
+	var push: Vector2 = ((_stick_now - _stick_home) / (stick_radius * full_speed_at)).limit_length(1.0)
 	_set_strength("move_left", -push.x)
 	_set_strength("move_right", push.x)
 	_set_strength("move_up", -push.y)
