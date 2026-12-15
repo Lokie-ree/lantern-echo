@@ -5,6 +5,9 @@ extends CanvasLayer
 @export_group("Thumbstick")
 ## How far the thumb drags for full speed (pixels).
 @export var stick_radius: float = 80.0
+## When your thumb drags past the edge, the stick's center slides along behind it, so a turn-around
+## is never more than one stick-width away. Off = the center stays where your thumb first landed.
+@export var stick_follows: bool = true
 @export var stick_color: Color = Color(1, 1, 1, 0.3)
 
 @export_group("Restart target")
@@ -123,6 +126,10 @@ func _press_confirm(finger: int) -> void:
 
 
 func _steer() -> void:
+	var offset: Vector2 = _stick_now - _stick_home
+	if stick_follows and offset.length() > stick_radius:
+		# Drag the center along, the way a mouse drags a window: it keeps its distance from your thumb.
+		_stick_home = _stick_now - offset.limit_length(stick_radius)
 	var push: Vector2 = ((_stick_now - _stick_home) / stick_radius).limit_length(1.0)
 	_set_strength("move_left", -push.x)
 	_set_strength("move_right", push.x)
