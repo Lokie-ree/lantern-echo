@@ -24,10 +24,18 @@ const FIRST_ROOM: String = "res://scenes/room_1.tscn"
 @export var detail_color: Color = Color(0.6, 0.64, 0.72)
 
 @export_group("New best")
+## Seconds the old best sits on screen before the countdown starts.
+@export var count_delay: float = 0.15
+## Seconds the clock takes to count down from the old best to the new time.
+@export var count_time: float = 0.7
+## Seconds between countdown ticks.
+@export var tick_gap: float = 0.05
+## Seconds between the time landing and NEW BEST appearing.
+@export var reveal_delay: float = 0.25
 ## How big the final time starts before it settles to normal size (1 = no pop).
-@export var pop_scale: float = 1.25
+@export var pop_scale: float = 1.5
 ## Seconds the pop takes to settle.
-@export var pop_time: float = 0.35
+@export var pop_time: float = 0.45
 ## How strong the warm flash behind the time is (0..1).
 @export var flash_strength: float = 0.35
 ## Seconds the flash takes to fade.
@@ -52,6 +60,10 @@ var _wipe_hint: Label
 var _wipe_bar: ColorRect
 var _wipe_held: float = 0.0
 var _beaten_label: RichTextLabel
+var _time_label: Label
+## Seconds the finish screen ignores "go again". Longer on a new best, so nobody skips the moment.
+var _hold_for: float = 0.0
+var _since_tick: float = 0.0
 
 
 func _ready() -> void:
@@ -81,7 +93,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_finished_for += delta
 	_update_wipe(delta)
-	if _finished_for >= finish_hold:
+	if _finished_for >= _hold_for:
 		_prompt.visible = true
 		if Input.is_action_just_pressed("confirm"):
 			_restart()
@@ -130,24 +142,19 @@ func _on_exit_reached() -> void:
 ## a classmate would ask about (catches, which run this was, and what you played with).
 ## Plain on purpose. Phase 5 dresses it up.
 func _show_finish() -> void:
-	Sfx.play("new_best" if Run.is_new_best else "finish")
 	Touch.tap_anywhere = true
 	_clock.visible = false
+	_hold_for = finish_hold
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, finish_dim)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_hud.add_child(dim)
+	_time_label = _add_label(Run.format_ticks(Run.ticks), finish_time_size, 150.0)
 	if Run.is_new_best:
-		_flash()
-	var time_label: Label = _add_label(Run.format_ticks(Run.ticks), finish_time_size, 150.0)
-	if Run.is_new_best:
-		_pop(time_label)
-		var tag: String = "NEW BEST"
-		if Run.beaten_best_ticks >= 0:
-			tag += "   -%s" % Run.format_ticks(Run.beaten_best_ticks - Run.ticks)
-			_show_beaten_best()
-		_best_label = _add_label(tag, 48, 330.0, new_best_color)
+		_best_label = _add_label("", 48, 330.0, new_best_color)
+		_play_new_best()
 	else:
+		Sfx.play("finish")
 		_best_label = _add_label("Best  %s" % Run.format_ticks(Run.best_ticks), 44, 330.0)
 	# The save wipe: a thin line under the best time fills while you hold it.
 	Touch.hold_zone = wipe_zone
@@ -165,6 +172,56 @@ func _show_finish() -> void:
 	_prompt.visible = false
 
 
+## The new-best moment as a short scene you watch: the old best, the clock counting down to the
+## new time, the time landing with a pop and a flash, then NEW BEST and the margin.
+## One Tween runs the steps in order, like a chain of awaits in an async function
+## (await delay; await countDown; land(); await delay; reveal()).
+func _play_new_best() -> void:
+	var sequence: Tween = create_tween()
+	if Run.beaten_best_ticks >= 0:
+		_time_label.text = Run.format_ticks(Run.beaten_best_ticks)
+		_time_label.add_theme_color_override("font_color", detail_color)
+		sequence.tween_interval(count_delay)
+		# Ease out: fast at first, then slowing as it settles, like a slot machine reel.
+		sequence.tween_method(_show_count, float(Run.beaten_best_ticks), float(Run.ticks), count_time) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	sequence.tween_callback(_land)
+	sequence.tween_interval(reveal_delay)
+	sequence.tween_callback(_reveal)
+	var length: float = reveal_delay
+	if Run.beaten_best_ticks >= 0:
+		length += count_delay + count_time
+	_hold_for = maxf(finish_hold, length + 0.3)
+
+
+## One frame of the countdown: show the clock at this many steps, and tick now and then.
+func _show_count(at_ticks: float) -> void:
+	_time_label.text = Run.format_ticks(roundi(at_ticks))
+	_since_tick += get_process_delta_time()
+	if _since_tick >= tick_gap:
+		_since_tick = 0.0
+		Sfx.play("tick")
+
+
+func _land() -> void:
+	_time_label.text = Run.format_ticks(Run.ticks)
+	_time_label.add_theme_color_override("font_color", text_color)
+	Sfx.play("new_best")
+	_flash()
+	_pop(_time_label)
+
+
+func _reveal() -> void:
+	if Run.best_ticks != Run.ticks:
+		return  # the best was wiped mid-moment
+	var tag: String = "NEW BEST"
+	if Run.beaten_best_ticks >= 0:
+		tag += "   -%s" % Run.format_ticks(Run.beaten_best_ticks - Run.ticks)
+		_show_beaten_best()
+	_best_label.text = tag
+	_pop(_best_label, 1.2)
+
+
 ## A warm wash of lantern light over the dark that fades on its own.
 ## A Tween animates a property over time, like a CSS transition or Framer Motion's animate():
 ## you say where it should end up and how long to take, and Godot fills in every frame.
@@ -180,10 +237,10 @@ func _flash() -> void:
 
 
 ## The final time lands big and settles, with a slight overshoot (TRANS_BACK) so it feels stamped.
-func _pop(label: Label) -> void:
+func _pop(label: Label, from_scale: float = pop_scale) -> void:
 	var width: float = get_viewport().get_visible_rect().size.x
 	label.pivot_offset = Vector2(width / 2.0, label.get_combined_minimum_size().y / 2.0)
-	label.scale = Vector2.ONE * pop_scale
+	label.scale = Vector2.ONE * from_scale
 	var tween: Tween = create_tween()
 	tween.tween_property(label, "scale", Vector2.ONE, pop_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
