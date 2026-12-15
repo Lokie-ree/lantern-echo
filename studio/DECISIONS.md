@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-14 | Build a follow stick for touch: past the edge, the center slides along behind the thumb | On his Android he loses the knob with his eyes on the room, and turning around is slow. "If other comparable games use a follow stick, I guess that would work fine" | Randall |
 | 2026-12-14 | Phase 3 starts with the new-record beat: a pop, a flash, its own tune, and the beaten best struck through with the margin. Corners and gap timing stay as they are, and the touch stick waits for touch feedback | The three record traders said snags were their own fault and looked at the screen first on a new record. None had played much on touch. Run times don't change, so 11.80 stays valid | Randall |
 | 2026-12-14 | Phase 2 (core slice) passes | 10+ students, about 250 runs, and a whiteboard leaderboard. "A mix of fun, competitiveness, and addictiveness" | Randall |
 | 2026-12-14 | Build the save wipe. It clears only the best time and keeps the run count. Backspace is the keyboard way in | Students will share Randall's PC with a controller. The run count is the playtest's evidence for the Brief's Question | Randall |
