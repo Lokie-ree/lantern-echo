@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-15 | Keep the new-record beat as built in round 2 | Students barely noticed it because they were rushing back to their next run, but "it's a nice to have that it is already there" | Randall |
 | 2026-12-15 | Keep committing `web/`, and keep only one game PR open at a time. Building the export in GitHub Actions is parked | Two open PRs each carry their own built `web/` files, and Git can't merge them (PRs 8 to 10) | Randall |
 | 2026-12-14 | Build a follow stick for touch: past the edge, the center slides along behind the thumb | On his Android he loses the knob with his eyes on the room, and turning around is slow. "If other comparable games use a follow stick, I guess that would work fine" | Randall |
 | 2026-12-14 | Phase 3 starts with the new-record beat: a pop, a flash, its own tune, and the beaten best struck through with the margin. Corners and gap timing stay as they are, and the touch stick waits for touch feedback | The three record traders said snags were their own fault and looked at the screen first on a new record. None had played much on touch. Run times don't change, so 11.80 stays valid | Randall |
