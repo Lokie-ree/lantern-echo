@@ -1,8 +1,8 @@
 # Lantern Echo: current phase
 
 **Phase:** 4 of 5, One twist: the ghost of your best run (Feature 7 in `GAME_BRIEF.md`). Started 2026-12-15
-**Sittings used:** 0 of about 3
-**Gate to pass:** one student playtest, planned for 2026-12-16.
+**Sittings used:** 2 of about 3 (2026-12-15 and 2026-12-16)
+**Gate to pass:** one student playtest. The 2026-12-16 session didn't happen, so how to close the phase gets settled in the meeting below.
 **Rule:** only the twist the brief names. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
 ## Baseline to measure against (from the Phase 2 student playtest, 2026-12-14)
@@ -42,8 +42,11 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
   - Scripted runs with the creatures cleared out of the way (they only test the ghost, so their times don't compare with the baseline): an 11.58 s run with one catch, then 9.83 s racing it, then 10.67 s racing the 9.83. The ghost walked in late when the bot was ahead and left early when it was behind, and the slower run didn't replace it. Clearing the best time also cleared the ghost
   - The ghost stayed within about 5 px of the real run while moving, and within 37 px during a catch's fast shove
   - Randall played it 2026-12-15. Does chasing it make him want another run? "I'm honestly not sure yet". It's visible and "not distracting". He suspects that falling behind it "will push them competitively" (students). Not a pass yet
-  - Next: a couple of students take turns on one PC on 2026-12-16 with the game left open, so they chase each other's runs. This is the gate playtest, and it decides whether step 2 gets built or the ghost gets cut (see DECISIONS.md)
-- [ ] **Step 2: save the ghost with the best time.** To settle first: bests saved before this phase have no recording. Randall's PC holds the 11.80, so what does it race until someone beats that?
+  - The student session planned for 2026-12-16 didn't happen: the day was too busy, and the holiday break is close
+- [ ] **Step 2: save the ghost.** Approved and built 2026-12-16, because saving a ghost is part of the Brief's learning goal. Waiting on Randall's playtest: finish a run, close the game, reopen it, and race the ghost
+  - Old bests like the 11.80 stay, but they were never recorded. Until one is beaten, the ghost is the fastest run that was recorded
+  - Scripted launches in a throwaway copy: the ghost came back after reopening and stayed within about 5 px of an identical run. A slower run didn't replace it, and a faster one did. An old save kept its best and run count. Damaged ghost data and another room layout gave no ghost and no errors. The wipe cleared it for good. The save file is about 1.5 KB
+- [ ] A short Designer, Producer, and Builder meeting before closing the phase (Randall, 2026-12-16)
 - [ ] Student playtest (the gate)
 
 ## Phase 3 list (passed 2026-12-15)

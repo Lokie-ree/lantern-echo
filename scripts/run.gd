@@ -4,7 +4,7 @@ extends Node
 ## thrown away and reloaded on every restart, and this stays. (Roblox: a ModuleScript that
 ## everyone requires. React: context at the top of the app.)
 ##
-## It also keeps the save file: your best time and how many runs you've ever started.
+## It also keeps the save file: your best time, its ghost, and how many runs you've ever started.
 ## Saving is writing a small JSON file and reading it back, much like json.dump / json.load
 ## in Python. "user://" is a folder Godot gives each game. On the web it lives in the browser.
 
@@ -36,10 +36,10 @@ var run_count: int = 0
 var stage_start_ticks: int = 0
 ## Which ways in were used this run: "touch", "keyboard", "controller".
 var inputs_used: Array[String] = []
-## The fastest finished run since the game was opened: one StagePath per room, by scene file.
-## Not saved to disk yet, so closing the game forgets it.
+## The fastest run ever recorded, saved to disk: one StagePath per room, by scene file.
 var ghost_paths: Dictionary = {}
-## That run's time. -1 means there's no ghost yet.
+## That run's time. -1 means there's no ghost yet. It can be slower than best_ticks, because bests
+## from before 2026-12-15 were never recorded. Beating the best brings the two together.
 var ghost_ticks: int = -1
 ## The run being recorded right now. It becomes the ghost if it's the fastest.
 var _recording: Dictionary = {}
@@ -120,10 +120,12 @@ func finish() -> void:
 	beaten_best_ticks = best_ticks if is_new_best else -1
 	if is_new_best:
 		best_ticks = ticks
-		_save()
-	if ghost_ticks == -1 or ticks < ghost_ticks:
+	var is_new_ghost: bool = ghost_ticks == -1 or ticks < ghost_ticks
+	if is_new_ghost:
 		ghost_ticks = ticks
 		ghost_paths = _recording
+	if is_new_best or is_new_ghost:
+		_save()
 
 
 ## Forget the best time and the ghost, so the next player on a shared device starts fresh. The run
@@ -150,6 +152,9 @@ static func format_ticks(count: int) -> String:
 
 
 func _save() -> void:
+	var ghost: Dictionary = {}
+	for room: String in ghost_paths:
+		ghost[room] = ghost_paths[room].to_data()
 	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		push_warning("Couldn't write the save file (error %d)" % FileAccess.get_open_error())
@@ -158,6 +163,8 @@ func _save() -> void:
 		"best_ticks": best_ticks,
 		"run_count": run_count,
 		"layout_version": LAYOUT_VERSION,
+		"ghost_ticks": ghost_ticks,
+		"ghost": ghost,
 	}))
 	file.close()
 
@@ -170,6 +177,24 @@ func _load() -> void:
 		return
 	var save: Dictionary = data
 	run_count = int(save.get("run_count", 0))
-	# A best from another version of the rooms doesn't count against this one.
+	# A best or a ghost from another version of the rooms doesn't count against this one.
 	if int(save.get("layout_version", 0)) == LAYOUT_VERSION:
 		best_ticks = int(save.get("best_ticks", -1))
+		_load_ghost(save)
+
+
+## All or nothing: if the save is older than the ghost, or any room's path is damaged, there's
+## simply no ghost until the next finished run.
+func _load_ghost(save: Dictionary) -> void:
+	var saved_ticks: int = int(save.get("ghost_ticks", -1))
+	var saved_rooms: Variant = save.get("ghost")
+	if saved_ticks < 0 or not saved_rooms is Dictionary or saved_rooms.is_empty():
+		return
+	var paths: Dictionary = {}
+	for room: String in saved_rooms:
+		var path: StagePath = StagePath.from_data(saved_rooms[room])
+		if path == null:
+			return
+		paths[room] = path
+	ghost_ticks = saved_ticks
+	ghost_paths = paths
