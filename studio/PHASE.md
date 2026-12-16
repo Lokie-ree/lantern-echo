@@ -1,9 +1,9 @@
 # Lantern Echo: current phase
 
-**Phase:** 4 of 5, One twist: the ghost of your best run (Feature 7 in `GAME_BRIEF.md`). Started 2026-12-15
-**Sittings used:** 2 of about 3 (2026-12-15 and 2026-12-16)
-**Gate to pass:** one student playtest. The 2026-12-16 session didn't happen, so how to close the phase gets settled in the meeting below.
-**Rule:** only the twist the brief names. New ideas go to the parking lot in `GAME_BRIEF.md`.
+**Phase:** 5 of 5, Finish. Not started
+**Sittings used:** 0 of about 3
+**Gate to pass:** the done checklist at the bottom of this page.
+**Rule:** wrap up, don't add. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
 ## Baseline to measure against (from the Phase 2 student playtest, 2026-12-14)
 | Measure | Value |
@@ -38,16 +38,23 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
 - **Touch:** none of them has played much on a phone yet, so touch tuning waits for touch feedback
 
 ## This phase's list
-- [ ] **Step 1: race a ghost, without saving it.** Your fastest run since the game was opened replays as a faint violet light, on one clock for the whole run. Approved and built 2026-12-15. Waiting on Randall's playtest: is racing it fun?
+Proposed in the Phase 4 closing meeting, 2026-12-16. The title and end screens stay as they are: Randall counts the end screen among the things this prototype improved.
+- [ ] Check the game against the Brief on touch, keyboard, and controller, including whether leaving the page pauses a run. Fix only what's broken
+- [ ] Fill in the done checklist: the Question's answer, the Keep list, and Randall's "what I learned" note
+- [ ] Tag v1.0
+
+## Phase 4 list (passed 2026-12-16)
+- [x] **Step 1: race a ghost, without saving it.** Your fastest run since the game was opened replays as a faint violet light, on one clock for the whole run. Approved and built 2026-12-15 (PR 13)
   - Scripted runs with the creatures cleared out of the way (they only test the ghost, so their times don't compare with the baseline): an 11.58 s run with one catch, then 9.83 s racing it, then 10.67 s racing the 9.83. The ghost walked in late when the bot was ahead and left early when it was behind, and the slower run didn't replace it. Clearing the best time also cleared the ghost
   - The ghost stayed within about 5 px of the real run while moving, and within 37 px during a catch's fast shove
   - Randall played it 2026-12-15. Does chasing it make him want another run? "I'm honestly not sure yet". It's visible and "not distracting". He suspects that falling behind it "will push them competitively" (students). Not a pass yet
   - The student session planned for 2026-12-16 didn't happen: the day was too busy, and the holiday break is close
-- [ ] **Step 2: save the ghost.** Approved and built 2026-12-16, because saving a ghost is part of the Brief's learning goal. Waiting on Randall's playtest: finish a run, close the game, reopen it, and race the ghost
+- [x] **Step 2: save the ghost.** Approved and built 2026-12-16 (PR 14), because saving a ghost is part of the Brief's learning goal
+  - Randall tested it 2026-12-16 in Godot and on his phone. The ghost came back after he closed and reopened the game in the browser. It's "a nice touch that may be a strategic tool for those trying to beat their own scores", and the touch controls "feel really nice compared to where we were"
   - Old bests like the 11.80 stay, but they were never recorded. Until one is beaten, the ghost is the fastest run that was recorded
   - Scripted launches in a throwaway copy: the ghost came back after reopening and stayed within about 5 px of an identical run. A slower run didn't replace it, and a faster one did. An old save kept its best and run count. Damaged ghost data and another room layout gave no ghost and no errors. The wipe cleared it for good. The save file is about 1.5 KB
-- [ ] A short Designer, Producer, and Builder meeting before closing the phase (Randall, 2026-12-16)
-- [ ] Student playtest (the gate)
+- [x] A short Designer, Producer, and Builder meeting before closing the phase, 2026-12-16. Randall: nothing more is needed to get students to start a run ("most of them couldn't put it down"), and "the disciplined move would be to wrap this one up"
+- [ ] Student playtest with the ghost: **not done** before the holiday break. Randall will have students try the ghost when they return. It won't reopen this build
 
 ## Phase 3 list (passed 2026-12-15)
 Each target gets 2 tune rounds, then keep, cut, or park.
@@ -96,6 +103,7 @@ Each target gets 2 tune rounds, then keep, cut, or park.
 - Phase 1, Brief: approved by Randall on 2026-12-11
 - **Phase 2, Core slice: passed by Randall on 2026-12-14**, after the baseline student playtest. "A mix of fun, competitiveness, and addictiveness... the most convincing 'pass' we could've imagined." Next: Phase 3, tune and juice, with this playtest as the baseline
 - **Phase 3, Tune and juice: passed by Randall on 2026-12-15**, in 2 sittings. Both targets used their 2 rounds and were kept: the new-record beat and the touch stick. Next: Phase 4, the ghost. Controller and keyboard movement, the rooms, and the creatures didn't change, so the baseline above (11.80 s) still holds for comparing. It was almost all controller play, so touch times have no baseline yet
+- **Phase 4, One twist: closed by Randall on 2026-12-16**, in 2 sittings, on his own playtest and without the student playtest the gate asks for. The ghost is kept and saved to disk. Still unproven: whether the ghost itself makes anyone start another run. Next: Phase 5, Finish
 
 ## Web test (build step 1)
 The page is https://phone-web-test.vercel.app, built from the `feature/web-test` branch.
