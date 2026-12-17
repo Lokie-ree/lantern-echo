@@ -10,7 +10,7 @@ Race a small light through three dark rooms guarded by strange creatures. You ca
 - **Stage 2:** Shy Ones dart **away** from it.
 - **Stage 3:** both at once.
 
-**The challenge:** the class record is **11.80 seconds**.
+**The challenge:** beat **11.80 seconds**, the class record from the first playtest.
 
 ## Controls
 | Action | Touch | Keyboard | Controller |
