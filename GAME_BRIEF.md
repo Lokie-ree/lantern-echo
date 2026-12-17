@@ -77,7 +77,7 @@ Touching a creature in any state is a catch.
 - **The finish screen ignores taps for its first second,** so nobody skips their time by accident.
 
 ## Who plays, and on what
-From Randall, 2026-12-09: school Chromebooks are likely locked down, and he can't ask for a game to be whitelisted. A handful of students have Windows laptops. Students may end up playing at home on mobile devices and bringing him feedback the next day. Most have iPhones, and Randall tests on Android.
+From Randall, 2026-12-09: the game may not open on school Chromebooks. A handful of students have Windows laptops. Students may end up playing at home on mobile devices and bringing him feedback the next day. Most have iPhones, and Randall tests on Android.
 
 - **Phone first,** in the browser, **landscape only.** iPhone browsers won't let a web page force the rotation, so a phone held upright shows a "turn your phone" picture.
 - **Sound plays on iPhones even in silent mode,** the way a video does. The volume buttons still control it, and it may pause a player's music.
@@ -176,7 +176,7 @@ New ideas during a locked phase go here with a date. Reviewed only at the next B
 - 2026-12-09: **The fake in the crowd**, with a second player as the fake. Notes are in `studio/BRAINSTORM.md`.
 - 2026-12-09: **Hidden shortcuts** that curious players find. Easily spoiled.
 - 2026-12-10: **An itch.io page,** for sharing beyond the class. Saves would need their own iPhone test there.
-- 2026-12-11: **Stage 1 tuning.** Randall finds it too easy, but two non-gamers took 30+ seconds. Any change has to keep it gentle for first-timers (for example, a narrower doorway so the safe call costs a racer more time).
+- 2026-12-11: **Stage 1 tuning.** Randall finds it too easy, but two first-time players took 30+ seconds. Any change has to keep it gentle for first-timers (for example, a narrower doorway so the safe call costs a racer more time).
 
 Carried over from Lantern Drift:
 - **Curiosity, competition, and difficulty order** are in this brief.

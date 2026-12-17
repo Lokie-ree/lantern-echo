@@ -16,7 +16,7 @@ Lantern Echo is a tiny 2D race made in Godot 4.7.2 over eight days (2026-12-09 t
 
 ## What went right
 - **Lantern Drift's lessons got used.** This time there was a baseline playtest before the twist, every tune round was counted and capped at 2, the Brief was approved before the game was built, and all three rooms were designed together.
-- **I stopped a weak design early.** On 2026-12-12 I didn't pass stages 1 and 2, because "a third or fourth grader could easily reason through" them. Designing backwards from stage 3 fixed it: "It feels a lot better."
+- **I stopped a weak design early.** On 2026-12-12 I didn't pass stages 1 and 2, because they were too easy to reason through. Designing backwards from stage 3 fixed it: "It feels a lot better."
 - **Making a catch cost more kept the puzzle honest.** Players could bully through until a catch sent them back the way they came.
 - **Measuring beat guessing on touch.** Touch felt "slower and less precise". A half push gave only 38% speed, so full speed now comes at half the drag: "much better to both me and other students."
 - **The ghost landed.** On 2026-12-15 I was "honestly not sure yet". A day later I was chasing it until beating my own run got "very cognitively demanding". On 2026-12-17 students loved it, and one said he would've requested it to keep things fresh and competitive. That mirrors what I want out of these games: each run is a race against a better version of yourself and your path.

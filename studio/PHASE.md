@@ -27,7 +27,7 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
 - **Nobody** asked for momentum or said steering was too easy
 - **Gaps:** fast players found all kinds of clever tricks, and no stage stalled them
 - **Catches:** top players got caught less, but they rushed as the record dropped, and then got caught more by creatures and corners
-- **A catch** got a lip smack and a "Maaaaannn"
+- **A catch** got a groan, and then another try
 - **Attention** went to the finish screen and new records. Watching each other's runs gave "aha" moments. The hype came mostly from the students and the whiteboard
 - **Sound:** nobody was annoyed by it
 - **Turn-taking:** it started at 5 tries each, then became "play until you beat the record, then hand it over", for about 90 minutes
@@ -89,8 +89,8 @@ Each target gets 2 tune rounds, then keep, cut, or park.
   - [ ] 3a: the Shy One and stage 2
     - First layout, 2026-12-11: Randall played it. The feel is right, but it was too easy: walking up and calling worked, so it was "all about the race and little about strategy"
     - Corridor layout, 2026-12-11: the Shy One guards a T-junction. Calling from behind pushes it down the tunnel ahead of you. Calling from the side pocket below pushes it up into a dead-end alcove. Scripted stage 2 times: pocket route 4.42 s with no catches, walking up and calling 5.55 s with 2 catches. Waiting on Randall's playtest
-    - Family playtest of stage 1, 2026-12-11: a friend and Randall's mom (not gamers) both took 30+ seconds. The first time the Seeker opened its eye, it startled them
-    - PR 3 merged 2026-12-12 (Randall wanted to test on his phone). On 2026-12-12 Randall didn't pass stages 1 and 2: "a third or fourth grader could easily reason through" them. That called for a design pass
+    - Playtest of stage 1, 2026-12-11: two first-time players both took 30+ seconds. The first time the Seeker opened its eye, it startled them
+    - PR 3 merged 2026-12-12 (Randall wanted to test on his phone). On 2026-12-12 Randall didn't pass stages 1 and 2: they were too easy to reason through. That called for a design pass
   - [ ] Chain rooms, all three stages rough, built 2026-12-12 from the skill ladder (see DECISIONS.md). Bot times for each stage, with no catches unless noted:
     - Stage 1, two doors and one call: brave clever line 4.55 s. Cautious clever line loses the race home and gets blocked. Safe two-call line 7.93 s (1 catch, bot dodge). Naive call in front of A 4.95 s with 1 catch, because a catch is cheap
     - Stage 2, the herd: clever deep-pocket call 4.43 s. The pocket-mouth call, calling from behind, and the bot's two-call try all ended up blocked
@@ -102,9 +102,9 @@ Each target gets 2 tune rounds, then keep, cut, or park.
   - [ ] Save wipe, built 2026-12-14: hold the best time (touch or mouse), Y / Triangle, or Backspace for 3 seconds. It clears the best and keeps the run count. Scripted holds: a touch or click on the best time wipes it, a touch or click elsewhere doesn't, and a controller hold wipes it. Waiting on Randall's playtest
 - [x] Baseline student playtest before Phase 3, 2026-12-14 (students' own phones, plus Randall's PC with a controller)
   - At least 10 students tried it. Most played more than 3 runs, and Randall stopped them at **run #250** on his PC. The Brief's Question (3 of 5 start another run unasked) is a clear yes for this build
-  - They worked it out over time, and then it became a race to shave fractions of a second. Heavy players took tighter turns and noticed that their path mattered even after the creatures were cleared
+  - They worked it out over time, and then it became a race to shave fractions of a second. The most frequent players took tighter turns and noticed that their path mattered even after the creatures were cleared
   - Students kept their own leaderboard on the whiteboard. Three of them traded the record 23 times, from 15.12 down to **11.80**. For comparison, my bot's clever-line run is 13.33
-  - Some "couldn't handle their personal best being beat" and kept going, so the best wasn't wiped between students
+  - Some kept going to win back a beaten best, so the best wasn't wiped between students
   - Sound worked on an iPhone
 
 ## Passed gates
