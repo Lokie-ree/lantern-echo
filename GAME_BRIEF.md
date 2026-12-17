@@ -143,6 +143,16 @@ That's all seven. Anything new goes to the parking lot.
 
 ## Keep
 What Randall loves as built, never changed without asking. Add the values behind each line.
+- The ghost *(Randall and students, 2026-12-17)* · one clock for the whole run, 10 records per second, faint violet at 0.4 strength, saved with the best time
+- The race loop *(250-run playtest, 2026-12-14)* · frozen until your first move or call, restart is always the whole run, "go again" skips the title
+- Movement *(Randall, 2026-12-11: "the feel is right")* · speed 420, acceleration 4200, braking 5200
+- The touch stick *(Randall and students, 2026-12-15: "much better")* · the center follows the thumb, radius 80, full speed at half the drag
+- The call and the creatures *(250-run playtest, 2026-12-14)* · reach 320, lasts 1.8 s · notice 0.35 s, react 320, return 220, Shy One flees 260
+- A catch sends you back through the puzzle *(Randall, 2026-12-12)* · shove 320 px over 0.3 s, stun 1.0 s, grace 0.8 s
+- The three chain rooms *(Randall, 2026-12-12: "a lot better")* · layout version 3
+- The code-made sounds *(Randall, 2026-12-11: "feel really good")* · values in `scripts/sfx.gd`
+- The end screen and the new-record moment *(Randall, 2026-12-15 and 12-16)* · countdown 0.7 s, pop 1.5x over 0.45 s, flash 0.35 over 0.6 s
+- Leaving the page freezes the run until you move or call *(Randall, 2026-12-16)*
 
 ## Avoid
 - Guessing: a creature whose reaction looks random
