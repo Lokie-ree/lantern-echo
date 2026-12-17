@@ -52,7 +52,7 @@ func _step(delta: float) -> void:
 	var steer: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var wants_call: bool = Input.is_action_just_pressed("confirm")
 	if steer != Vector2.ZERO or wants_call:
-		Run.begin()  # does nothing if the run is already going
+		Run.begin()  # starts the run or picks up a held one; does nothing if it's already going
 	if not Run.is_running():
 		return
 

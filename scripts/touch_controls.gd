@@ -37,6 +37,8 @@ var _stick_home: Vector2 = Vector2.ZERO
 var _stick_now: Vector2 = Vector2.ZERO
 var _confirm_finger: int = -1
 var _hold_finger: int = -1
+## True after you leave a run: the first tap back may only be there to bring back full screen.
+var _just_returned: bool = false
 var _move_hint: float = 1.0
 var _call_hint: float = 1.0
 var _canvas: Node2D
@@ -89,7 +91,27 @@ func _input(event: InputEvent) -> void:
 			_steer()
 
 
+## You left mid-run: forget every finger and button, because the page may never hear them lift.
+func let_go() -> void:
+	_stick_finger = -1
+	_confirm_finger = -1
+	for action: String in ["move_left", "move_right", "move_up", "move_down", "confirm"]:
+		Input.action_release(action)
+	_just_returned = true
+
+
+## Locking a phone drops the page out of full screen, and the page asks for it back on the next
+## tap. iPhones can't do full screen, so there the first tap plays as normal.
+func _tap_restores_full_screen() -> bool:
+	return OS.has_feature("web") and JavaScriptBridge.eval(
+		"!document.fullscreenElement && !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)", true)
+
+
 func _finger_down(finger: int, at: Vector2) -> void:
+	if _just_returned:
+		_just_returned = false  # only ever one tap, even if the browser says no to full screen
+		if Run.phase == Run.Phase.HELD and _tap_restores_full_screen():
+			return
 	if _in_hold_zone(at):
 		_hold_finger = finger
 		Input.action_press("wipe_save")
@@ -164,8 +186,10 @@ func _draw_controls() -> void:
 		var knob: Vector2 = _stick_home + (_stick_now - _stick_home).limit_length(stick_radius)
 		_canvas.draw_arc(_stick_home, stick_radius, 0.0, TAU, 48, stick_color, 3.0, true)
 		_canvas.draw_circle(knob, 30.0, stick_color)
-	if show_hints:
-		_draw_hints()
+	if Run.phase == Run.Phase.HELD:
+		_draw_hints(1.0, 1.0)  # the start line's pictures again: move or call to go on
+	elif show_hints:
+		_draw_hints(_move_hint, _call_hint)
 
 
 func _draw_restart() -> void:
@@ -174,21 +198,21 @@ func _draw_restart() -> void:
 	_canvas.draw_colored_polygon([tip + Vector2(-13, 0), tip + Vector2(9, 5), tip + Vector2(3, -16)], stick_color)
 
 
-func _draw_hints() -> void:
+func _draw_hints(move_strength: float, call_strength: float) -> void:
 	var move_at := Vector2(200, 560)
 	var call_at := Vector2(1240, 560)
-	var ink := Color(hint_color, hint_color.a * _move_hint)
+	var ink := Color(hint_color, hint_color.a * move_strength)
 	if DisplayServer.is_touchscreen_available():
 		# A thumb circling on the left, and a thumb tapping on the right.
 		_canvas.draw_arc(move_at, 70.0, 0.0, TAU, 48, ink, 3.0, true)
 		_canvas.draw_circle(move_at + Vector2.from_angle(_time * 2.0) * 36.0, 30.0, ink)
-		ink.a = hint_color.a * _call_hint
+		ink.a = hint_color.a * call_strength
 		var tap: float = fposmod(_time, 1.2) / 1.2
 		_canvas.draw_circle(call_at, 30.0, ink)
 		_canvas.draw_arc(call_at, 30.0 + 50.0 * tap, 0.0, TAU, 48, Color(ink, ink.a * (1.0 - tap)), 4.0, true)
 	else:
 		_draw_label("WASD or left stick", move_at, ink)
-		ink.a = hint_color.a * _call_hint
+		ink.a = hint_color.a * call_strength
 		_draw_label("Space or A", call_at, ink)
 
 

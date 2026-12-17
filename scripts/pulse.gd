@@ -21,6 +21,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if Run.phase == Run.Phase.HELD:
+		return
 	_age += delta
 	if _age >= duration:
 		queue_free()

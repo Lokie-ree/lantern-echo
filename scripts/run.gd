@@ -11,6 +11,7 @@ extends Node
 enum Phase {
 	WAITING,  ## The room is frozen until your first move or call.
 	RUNNING,  ## The clock and the creatures are going.
+	HELD,  ## You left the page mid-run. Frozen until your next move or call.
 	FINISHED,  ## You reached the exit.
 }
 
@@ -44,10 +45,30 @@ var ghost_ticks: int = -1
 ## The run being recorded right now. It becomes the ghost if it's the fastest.
 var _recording: Dictionary = {}
 var _stage_path: StagePath
+## The browser's link back to _on_visibility_change. It stops working if nothing holds on to it.
+var _visibility_callback: JavaScriptObject
 
 
 func _ready() -> void:
 	_load()
+	if OS.has_feature("web"):
+		# JavaScriptBridge lets GDScript use the page's own objects. This is the same
+		# document.addEventListener("visibilitychange", ...) you'd put in a React useEffect.
+		_visibility_callback = JavaScriptBridge.create_callback(_on_visibility_change)
+		JavaScriptBridge.get_interface("document").addEventListener("visibilitychange", _visibility_callback)
+
+
+## The page was hidden (locked phone, another tab or app) or came back.
+func _on_visibility_change(_args: Array) -> void:
+	if JavaScriptBridge.get_interface("document").hidden:
+		hold()
+
+
+## Freeze a run in progress. begin() picks it up again, so coming back works like the start line.
+func hold() -> void:
+	if phase == Phase.RUNNING:
+		phase = Phase.HELD
+		Touch.let_go()
 
 
 func _physics_process(_delta: float) -> void:
@@ -57,7 +78,8 @@ func _physics_process(_delta: float) -> void:
 
 ## Notes which kind of device is playing, so the finish screen can compare like with like.
 func _input(event: InputEvent) -> void:
-	if phase == Phase.FINISHED:
+	# While held, a tap may only be bringing back full screen, so it doesn't count as playing.
+	if phase == Phase.FINISHED or phase == Phase.HELD:
 		return
 	var kind: String = ""
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:
@@ -87,8 +109,11 @@ func reset() -> void:
 	_recording = {}
 
 
+## Your first move or call starts the run, or picks up a held one.
 func begin() -> void:
-	if phase == Phase.WAITING:
+	if phase == Phase.HELD:
+		phase = Phase.RUNNING
+	elif phase == Phase.WAITING:
 		phase = Phase.RUNNING
 		run_count += 1
 		_save()

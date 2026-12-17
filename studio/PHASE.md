@@ -44,7 +44,8 @@ Proposed in the Phase 4 closing meeting, 2026-12-16. The title and end screens s
   - Leaving the page pauses the run. Switching tabs for 8 s mid-run added about 0.6 s to the clock, from the moments around the switch. Turning the phone upright pauses it too
   - The run keeps going if the page is still visible behind another window, and it resumes at once when you come back, with no countdown
   - The live site serves the same `index.pck` as this repo
-  - Randall on his phone, 2026-12-16, locking it mid-run: the clock "picks up at about where it stopped but not exactly", and the browser drops out of full screen, so "clicking back in wastes some time". That breaks the Brief's rule that a locked screen doesn't ruin a time. Fix proposed: stay frozen on return until the next move or call. Waiting on his go
+  - Randall on his phone, 2026-12-16, locking it mid-run: the clock "picks up at about where it stopped but not exactly", and the browser drops out of full screen, so "clicking back in wastes some time". That breaks the Brief's rule that a locked screen doesn't ruin a time. Approved and built 2026-12-16: the run stays frozen on return until the next move or call, and a tap that brings back full screen does nothing else
+    - Scripted in desktop Chrome with simulated devices: the clock and creatures stayed frozen on return with a key held down, and a key, the stick, or a drag picked the run up. The first tap brought back full screen without calling. With full screen unavailable (as on an iPhone), the first drag moved. Restart works while frozen. Waiting on Randall's phone test
   - A real controller works in the browser (Randall, on his phone, 2026-12-16)
   - The ghost, same session: he "found myself chasing the ghost and eventually it got very cognitively demanding to beat my own run, which is what I think we were going for"
 - [ ] Fill in the done checklist: the Question's answer, the Keep list, and Randall's "what I learned" note
