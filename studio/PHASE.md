@@ -1,7 +1,7 @@
 # Lantern Echo: current phase
 
-**Phase:** 5 of 5, Finish. Not started
-**Sittings used:** 0 of about 3
+**Phase:** 5 of 5, Finish. Started 2026-12-16
+**Sittings used:** 1 of about 3
 **Gate to pass:** the done checklist at the bottom of this page.
 **Rule:** wrap up, don't add. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
@@ -40,6 +40,11 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
 ## This phase's list
 Proposed in the Phase 4 closing meeting, 2026-12-16. The title and end screens stay as they are: Randall counts the end screen among the things this prototype improved.
 - [ ] Check the game against the Brief on touch, keyboard, and controller, including whether leaving the page pauses a run. Fix only what's broken
+  - Scripted 2026-12-16 in desktop Chrome with simulated devices: nothing broken, so no fix PR. Title, frozen start, move, call, restart, finish, save wipe, and go again worked on touch and controller. Keyboard did the same, except the wipe, which wasn't run. The finishes used a throwaway copy with the creatures removed and the player placed by each exit
+  - Leaving the page pauses the run. Switching tabs for 8 s mid-run added about 0.6 s to the clock, from the moments around the switch. Turning the phone upright pauses it too
+  - The run keeps going if the page is still visible behind another window, and it resumes at once when you come back, with no countdown
+  - The live site serves the same `index.pck` as this repo
+  - Still to do by hand: a real controller in the browser, and locking a real phone mid-run
 - [ ] Fill in the done checklist: the Question's answer, the Keep list, and Randall's "what I learned" note
 - [ ] Tag v1.0
 
