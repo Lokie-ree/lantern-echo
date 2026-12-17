@@ -2,7 +2,7 @@
 
 **Phase:** 5 of 5, Finish. Started 2026-12-16
 **Sittings used:** 2 of about 3
-**Gate to pass:** the done checklist at the bottom of this page.
+**Gate to pass:** the done checklist at the bottom of this page. **Every box checked 2026-12-17: prototype complete.**
 **Rule:** wrap up, don't add. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
 ## Baseline to measure against (from the Phase 2 student playtest, 2026-12-14)
@@ -49,7 +49,7 @@ Proposed in the Phase 4 closing meeting, 2026-12-16. The title and end screens s
   - A real controller works in the browser (Randall, on his phone, 2026-12-16)
   - The ghost, same session: he "found myself chasing the ghost and eventually it got very cognitively demanding to beat my own run, which is what I think we were going for"
 - [x] Fill in the done checklist: the Question's answer, the Keep list, and Randall's "what I learned" note
-- [ ] Tag v1.0
+- [x] Tag v1.0
 
 ## Phase 4 list (passed 2026-12-16)
 - [x] **Step 1: race a ghost, without saving it.** Your fastest run since the game was opened replays as a faint violet light, on one clock for the whole run. Approved and built 2026-12-15 (PR 13)
@@ -141,4 +141,4 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 - [x] At least one round of student playtests, with notes (2026-12-14, and the ghost on 2026-12-17)
 - [x] Keep list written, with the values behind it (`GAME_BRIEF.md` → Keep)
 - [x] "What I learned" note: Godot concepts used, what to do differently (`WHAT_I_LEARNED.md`, with Randall's answers)
-- [ ] Merged to main and tagged v1.0
+- [x] Merged to main and tagged v1.0 (2026-12-17, tag `v1.0` on PR 17's merge)
