@@ -6,7 +6,7 @@ Open ideas, not decisions. Randall's calls go in `DECISIONS.md`.
 
 **What Randall said**
 - First lean: direction A (can a small place stay curious after you've explored it?), with the strange creature from C moved into it.
-- Students rarely pick up a pencil in math unless the incentive is something they care about.
+- Students put in the most effort when the goal is something they care about.
 - The creature-trust idea seems "a little too simple and stagnant" for his students. They're very competitive, mostly play competitive sports games, and bonded over Among Us, so they like a good mystery.
 - They mostly play on separate devices, but partner up on one console for competitive sports games.
 
@@ -15,7 +15,7 @@ Open ideas, not decisions. Randall's calls go in `DECISIONS.md`.
 2. *The fake in the crowd (current front-runner, not approved):* about 20 identical creatures, one of them a fake that removes the others over time. Walk among them, ring a bell to test reactions (limited uses), then accuse. Score is a streak of fakes caught. Solo first, with a second player taking over the fake as the Phase 4 twist.
 
 **Where we stopped**
-- Randall could see his most competitive student checking out of idea 2, though he said that might be him playing the worst case in his head.
+- Randall worried that idea 2 might not hold a competitive player's interest, though he said that might be him playing the worst case in his head.
 - Claude's proposed fix, not yet answered: accusing the fake makes it run, and you chase it through the crowd before it blends back in. The mystery finds it, and skill finishes it. The evidence for skill is the student who beat Randall's 3:01 Lantern Drift run with a 1:44.
 - Optional tests before any code: play it live in class (everyone freezes on a clap, the fake freezes a beat late), or ask a competitive student, "What's a game you lost and instantly wanted to play again, and why?"
 - **Pick up here:** does the chase fix it, or do we go a different way?

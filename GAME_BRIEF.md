@@ -77,7 +77,7 @@ Touching a creature in any state is a catch.
 - **The finish screen ignores taps for its first second,** so nobody skips their time by accident.
 
 ## Who plays, and on what
-From Randall, 2026-12-09: school Chromebooks are likely locked down, and he can't ask for a game to be whitelisted. A handful of students have Windows laptops. Students may end up playing at home on mobile devices and bringing him feedback the next day. Most have iPhones, and Randall tests on Android.
+From Randall, 2026-12-09: the game may not open on school Chromebooks. A handful of students have Windows laptops. Students may end up playing at home on mobile devices and bringing him feedback the next day. Most have iPhones, and Randall tests on Android.
 
 - **Phone first,** in the browser, **landscape only.** iPhone browsers won't let a web page force the rotation, so a phone held upright shows a "turn your phone" picture.
 - **Sound plays on iPhones even in silent mode,** the way a video does. The volume buttons still control it, and it may pause a player's music.
@@ -143,6 +143,16 @@ That's all seven. Anything new goes to the parking lot.
 
 ## Keep
 What Randall loves as built, never changed without asking. Add the values behind each line.
+- The ghost *(Randall and students, 2026-12-17)* · one clock for the whole run, 10 records per second, faint violet at 0.4 strength, saved with the best time
+- The race loop *(250-run playtest, 2026-12-14)* · frozen until your first move or call, restart is always the whole run, "go again" skips the title
+- Movement *(Randall, 2026-12-11: "the feel is right")* · speed 420, acceleration 4200, braking 5200
+- The touch stick *(Randall and students, 2026-12-15: "much better")* · the center follows the thumb, radius 80, full speed at half the drag
+- The call and the creatures *(250-run playtest, 2026-12-14)* · reach 320, lasts 1.8 s · notice 0.35 s, react 320, return 220, Shy One flees 260
+- A catch sends you back through the puzzle *(Randall, 2026-12-12)* · shove 320 px over 0.3 s, stun 1.0 s, grace 0.8 s
+- The three chain rooms *(Randall, 2026-12-12: "a lot better")* · layout version 3
+- The code-made sounds *(Randall, 2026-12-11: "feel really good")* · values in `scripts/sfx.gd`
+- The end screen and the new-record moment *(Randall, 2026-12-15 and 12-16)* · countdown 0.7 s, pop 1.5x over 0.45 s, flash 0.35 over 0.6 s
+- Leaving the page freezes the run until you move or call *(Randall, 2026-12-16)*
 
 ## Avoid
 - Guessing: a creature whose reaction looks random
@@ -166,7 +176,7 @@ New ideas during a locked phase go here with a date. Reviewed only at the next B
 - 2026-12-09: **The fake in the crowd**, with a second player as the fake. Notes are in `studio/BRAINSTORM.md`.
 - 2026-12-09: **Hidden shortcuts** that curious players find. Easily spoiled.
 - 2026-12-10: **An itch.io page,** for sharing beyond the class. Saves would need their own iPhone test there.
-- 2026-12-11: **Stage 1 tuning.** Randall finds it too easy, but two non-gamers took 30+ seconds. Any change has to keep it gentle for first-timers (for example, a narrower doorway so the safe call costs a racer more time).
+- 2026-12-11: **Stage 1 tuning.** Randall finds it too easy, but two first-time players took 30+ seconds. Any change has to keep it gentle for first-timers (for example, a narrower doorway so the safe call costs a racer more time).
 
 Carried over from Lantern Drift:
 - **Curiosity, competition, and difficulty order** are in this brief.

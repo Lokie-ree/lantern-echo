@@ -1,7 +1,7 @@
 # Lantern Echo: current phase
 
 **Phase:** 5 of 5, Finish. Started 2026-12-16
-**Sittings used:** 1 of about 3
+**Sittings used:** 2 of about 3
 **Gate to pass:** the done checklist at the bottom of this page.
 **Rule:** wrap up, don't add. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
@@ -27,7 +27,7 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
 - **Nobody** asked for momentum or said steering was too easy
 - **Gaps:** fast players found all kinds of clever tricks, and no stage stalled them
 - **Catches:** top players got caught less, but they rushed as the record dropped, and then got caught more by creatures and corners
-- **A catch** got a lip smack and a "Maaaaannn"
+- **A catch** got a groan, and then another try
 - **Attention** went to the finish screen and new records. Watching each other's runs gave "aha" moments. The hype came mostly from the students and the whiteboard
 - **Sound:** nobody was annoyed by it
 - **Turn-taking:** it started at 5 tries each, then became "play until you beat the record, then hand it over", for about 90 minutes
@@ -39,16 +39,16 @@ Main finding: once students solved the puzzles, **movement lines** (tight turns,
 
 ## This phase's list
 Proposed in the Phase 4 closing meeting, 2026-12-16. The title and end screens stay as they are: Randall counts the end screen among the things this prototype improved.
-- [ ] Check the game against the Brief on touch, keyboard, and controller, including whether leaving the page pauses a run. Fix only what's broken
-  - Scripted 2026-12-16 in desktop Chrome with simulated devices: nothing broken, so no fix PR. Title, frozen start, move, call, restart, finish, save wipe, and go again worked on touch and controller. Keyboard did the same, except the wipe, which wasn't run. The finishes used a throwaway copy with the creatures removed and the player placed by each exit
+- [x] Check the game against the Brief on touch, keyboard, and controller, including whether leaving the page pauses a run. Fix only what's broken
+  - Scripted 2026-12-16 in desktop Chrome with simulated devices: nothing broken, so no fix PR. Title, frozen start, move, call, restart, finish, save wipe, and go again worked on touch and controller. Keyboard did the same, and its wipe (holding Backspace) was run on 2026-12-17. The finishes used a throwaway copy with the creatures removed and the player placed by each exit
   - Leaving the page pauses the run. Switching tabs for 8 s mid-run added about 0.6 s to the clock, from the moments around the switch. Turning the phone upright pauses it too
   - The run keeps going if the page is still visible behind another window, and it resumes at once when you come back, with no countdown
   - The live site serves the same `index.pck` as this repo
   - Randall on his phone, 2026-12-16, locking it mid-run: the clock "picks up at about where it stopped but not exactly", and the browser drops out of full screen, so "clicking back in wastes some time". That breaks the Brief's rule that a locked screen doesn't ruin a time. Approved and built 2026-12-16: the run stays frozen on return until the next move or call, and a tap that brings back full screen does nothing else
-    - Scripted in desktop Chrome with simulated devices: the clock and creatures stayed frozen on return with a key held down, and a key, the stick, or a drag picked the run up. The first tap brought back full screen without calling. With full screen unavailable (as on an iPhone), the first drag moved. Restart works while frozen. Waiting on Randall's phone test
+    - Scripted in desktop Chrome with simulated devices: the clock and creatures stayed frozen on return with a key held down, and a key, the stick, or a drag picked the run up. The first tap brought back full screen without calling. With full screen unavailable (as on an iPhone), the first drag moved. Restart works while frozen. Merged by Randall 2026-12-16 (PR 16): "Smooth work!"
   - A real controller works in the browser (Randall, on his phone, 2026-12-16)
   - The ghost, same session: he "found myself chasing the ghost and eventually it got very cognitively demanding to beat my own run, which is what I think we were going for"
-- [ ] Fill in the done checklist: the Question's answer, the Keep list, and Randall's "what I learned" note
+- [x] Fill in the done checklist: the Question's answer, the Keep list, and Randall's "what I learned" note
 - [ ] Tag v1.0
 
 ## Phase 4 list (passed 2026-12-16)
@@ -62,7 +62,7 @@ Proposed in the Phase 4 closing meeting, 2026-12-16. The title and end screens s
   - Old bests like the 11.80 stay, but they were never recorded. Until one is beaten, the ghost is the fastest run that was recorded
   - Scripted launches in a throwaway copy: the ghost came back after reopening and stayed within about 5 px of an identical run. A slower run didn't replace it, and a faster one did. An old save kept its best and run count. Damaged ghost data and another room layout gave no ghost and no errors. The wipe cleared it for good. The save file is about 1.5 KB
 - [x] A short Designer, Producer, and Builder meeting before closing the phase, 2026-12-16. Randall: nothing more is needed to get students to start a run ("most of them couldn't put it down"), and "the disciplined move would be to wrap this one up"
-- [ ] Student playtest with the ghost: **not done** before the holiday break. Randall will have students try the ghost when they return. It won't reopen this build
+- [x] Student playtest with the ghost, 2026-12-17, after the phase closed: "students loved the ghost". One said he would've requested it to keep things fresh and competitive. They also played more Lantern Drift
 
 ## Phase 3 list (passed 2026-12-15)
 Each target gets 2 tune rounds, then keep, cut, or park.
@@ -89,8 +89,8 @@ Each target gets 2 tune rounds, then keep, cut, or park.
   - [ ] 3a: the Shy One and stage 2
     - First layout, 2026-12-11: Randall played it. The feel is right, but it was too easy: walking up and calling worked, so it was "all about the race and little about strategy"
     - Corridor layout, 2026-12-11: the Shy One guards a T-junction. Calling from behind pushes it down the tunnel ahead of you. Calling from the side pocket below pushes it up into a dead-end alcove. Scripted stage 2 times: pocket route 4.42 s with no catches, walking up and calling 5.55 s with 2 catches. Waiting on Randall's playtest
-    - Family playtest of stage 1, 2026-12-11: a friend and Randall's mom (not gamers) both took 30+ seconds. The first time the Seeker opened its eye, it startled them
-    - PR 3 merged 2026-12-12 (Randall wanted to test on his phone). On 2026-12-12 Randall didn't pass stages 1 and 2: "a third or fourth grader could easily reason through" them. That called for a design pass
+    - Playtest of stage 1, 2026-12-11: two first-time players both took 30+ seconds. The first time the Seeker opened its eye, it startled them
+    - PR 3 merged 2026-12-12 (Randall wanted to test on his phone). On 2026-12-12 Randall didn't pass stages 1 and 2: they were too easy to reason through. That called for a design pass
   - [ ] Chain rooms, all three stages rough, built 2026-12-12 from the skill ladder (see DECISIONS.md). Bot times for each stage, with no catches unless noted:
     - Stage 1, two doors and one call: brave clever line 4.55 s. Cautious clever line loses the race home and gets blocked. Safe two-call line 7.93 s (1 catch, bot dodge). Naive call in front of A 4.95 s with 1 catch, because a catch is cheap
     - Stage 2, the herd: clever deep-pocket call 4.43 s. The pocket-mouth call, calling from behind, and the bot's two-call try all ended up blocked
@@ -102,9 +102,9 @@ Each target gets 2 tune rounds, then keep, cut, or park.
   - [ ] Save wipe, built 2026-12-14: hold the best time (touch or mouse), Y / Triangle, or Backspace for 3 seconds. It clears the best and keeps the run count. Scripted holds: a touch or click on the best time wipes it, a touch or click elsewhere doesn't, and a controller hold wipes it. Waiting on Randall's playtest
 - [x] Baseline student playtest before Phase 3, 2026-12-14 (students' own phones, plus Randall's PC with a controller)
   - At least 10 students tried it. Most played more than 3 runs, and Randall stopped them at **run #250** on his PC. The Brief's Question (3 of 5 start another run unasked) is a clear yes for this build
-  - They worked it out over time, and then it became a race to shave fractions of a second. Heavy players took tighter turns and noticed that their path mattered even after the creatures were cleared
+  - They worked it out over time, and then it became a race to shave fractions of a second. The most frequent players took tighter turns and noticed that their path mattered even after the creatures were cleared
   - Students kept their own leaderboard on the whiteboard. Three of them traded the record 23 times, from 15.12 down to **11.80**. For comparison, my bot's clever-line run is 13.33
-  - Some "couldn't handle their personal best being beat" and kept going, so the best wasn't wiped between students
+  - Some kept going to win back a beaten best, so the best wasn't wiped between students
   - Sound worked on an iPhone
 
 ## Passed gates
@@ -125,7 +125,7 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 | iPhone, sound test 2 | **Fail, but it found the cause** 2026-12-11: nothing was heard, yet the page measured all four sounds at full level and the AudioWorklet files loaded. So the phone mutes the page, and the AudioWorklet theory was wrong. Test 1 was only audible around its "play on silent" step (`navigator.audioSession.type = 'playback'`), which test 2 had removed |
 | iPhone, sound test 3 | Not tested yet. Always asks for `playback`. Check it with the first playable room, not by borrowing the phone again |
 | Randall's Android, sound test 1 | **Pass** 2026-12-11: all four sounds heard |
-| Controller in a browser | Not tested yet |
+| Controller in a browser | **Pass** 2026-12-16 (Randall, on his phone) |
 
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
@@ -134,11 +134,11 @@ The page is https://phone-web-test.vercel.app, built from the `feature/web-test`
 | Touch stick: follows the thumb past its edge (radius 80), full speed at half the drag | 2 of 2 | Round 1 (PR 9), students 2026-12-15: still "slower and less precise". Round 2 (PR 11) played 2026-12-15: "much better". **Keep** |
 
 ## Done checklist (whole prototype, checked in Finish)
-- [ ] The Question has a written answer, even if it's "no"
-- [ ] Every Feature is built, or cut with a reason
-- [ ] Godot headless check passes with no errors
-- [ ] Everything works on keyboard and controller
-- [ ] At least one round of student playtests, with notes
-- [ ] Keep list written, with the values behind it
-- [ ] "What I learned" note: Godot concepts used, what to do differently
+- [x] The Question has a written answer, even if it's "no" (half yes: worth racing again, but not because of how creatures think. See `WHAT_I_LEARNED.md`)
+- [x] Every Feature is built, or cut with a reason (all 7 built)
+- [x] Godot headless check passes with no errors (2026-12-17, main after PR 16)
+- [x] Everything works on keyboard and controller (and touch)
+- [x] At least one round of student playtests, with notes (2026-12-14, and the ghost on 2026-12-17)
+- [x] Keep list written, with the values behind it (`GAME_BRIEF.md` → Keep)
+- [x] "What I learned" note: Godot concepts used, what to do differently (`WHAT_I_LEARNED.md`, with Randall's answers)
 - [ ] Merged to main and tagged v1.0

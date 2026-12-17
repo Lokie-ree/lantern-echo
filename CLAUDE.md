@@ -76,3 +76,4 @@ A gate passes only when Randall plays it and says "pass". Never start the next p
 - One change per branch and PR. Propose → Randall signs off → build → verify headless → Randall playtests.
 - Every call Randall makes goes in `studio/DECISIONS.md` the same day (date, decision, why). Don't re-open a logged decision unless Randall asks.
 - Update `studio/PHASE.md` at the end of each sitting.
+- Players can read this repo. Before logging a playtest, paraphrase anything that judges or singles out a person. No names, initials, or relatives.
