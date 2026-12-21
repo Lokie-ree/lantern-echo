@@ -4,6 +4,7 @@
 **Sittings used:** 2 of about 3
 **Gate to pass:** the done checklist at the bottom of this page. **Every box checked 2026-12-17: prototype complete.**
 **Rule:** wrap up, don't add. New ideas go to the parking lot in `GAME_BRIEF.md`.
+**PC remote setup:** works, checked 2026-12-21 (work on the PC, started from a Claude project).
 
 ## Baseline to measure against (from the Phase 2 student playtest, 2026-12-14)
 | Measure | Value |
