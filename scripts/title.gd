@@ -10,6 +10,8 @@ const FIRST_ROOM: String = "res://scenes/room_1.tscn"
 @export var orb_color: Color = Color(1.0, 0.95, 0.8)
 @export var orb_radius: float = 18.0
 @export var text_color: Color = Color(0.85, 0.88, 0.95)
+## Color of the line that tells iPhone players how to get full screen.
+@export var note_color: Color = Color(0.4, 0.44, 0.52)
 @export var title_size: int = 96
 
 @export_group("Breathing")
@@ -54,6 +56,8 @@ func _ready() -> void:
 	# Your best shows once you have one. It was loaded from the save file when the game opened.
 	if Run.best_ticks >= 0:
 		_add_text("Best  %s" % Run.format_ticks(Run.best_ticks), 30, 570.0)
+	if _in_iphone_browser():
+		_add_note("For full screen: Share, then Add to Home Screen", 24, 640.0)
 
 	var layer := CanvasLayer.new()
 	add_child(layer)
@@ -62,6 +66,12 @@ func _ready() -> void:
 	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(_fade)
 	create_tween().tween_property(_fade, "color:a", 0.0, fade_in_time)
+
+
+## True on an iPhone, unless the game was opened from the home screen. No web page can go full screen in an
+## iPhone's browser, but a copy on the home screen opens without the address bar.
+func _in_iphone_browser() -> bool:
+	return OS.has_feature("web") and bool(JavaScriptBridge.eval("/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone", true))
 
 
 func _process(delta: float) -> void:
@@ -85,7 +95,7 @@ func _leave() -> void:
 	get_tree().change_scene_to_file(FIRST_ROOM)
 
 
-func _add_text(words: String, font_size: int, top: float) -> void:
+func _add_text(words: String, font_size: int, top: float) -> Label:
 	var label := Label.new()
 	label.text = words
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -94,6 +104,16 @@ func _add_text(words: String, font_size: int, top: float) -> void:
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", text_color)
 	add_child(label)
+	return label
+
+
+## A quiet line that doesn't need the light. It's an instruction, so it has to stay readable between breaths.
+func _add_note(words: String, font_size: int, top: float) -> void:
+	var note: Label = _add_text(words, font_size, top)
+	var unshaded := CanvasItemMaterial.new()
+	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	note.material = unshaded
+	note.add_theme_color_override("font_color", note_color)
 
 
 func _make_light_texture() -> GradientTexture2D:
