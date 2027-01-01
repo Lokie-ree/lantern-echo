@@ -32,6 +32,7 @@ Tiny 2D Godot prototype, a loose sequel to Lantern Drift. The design source of t
 - Three autoloads: `Run` (clock, catches, best), `Sfx` (every sound, by name), `Touch` (fingers into named actions).
 - The web build lives in `web/`, committed so Vercel can serve it (`vercel.json`). Rebuild it whenever the game changes, then commit it: `"C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe" --headless --path . --export-release "Web" web/index.html`
 - A copy on a phone's home screen reads `web/manifest.webmanifest`, which is written by hand and survives a rebuild. The page's own full screen request is skipped in that copy, because asking brings up Android's message about how to leave. iPhones can't go full screen in the browser at all, so the title tells them how to add it.
+- The loading screen is Project Settings > Boot Splash, plus the `<style>` and small script in `html/head_include` that give it its bar, its breathing and its fade into the title. If the title's layout moves, check that the picture still lands in the right spot.
 - The icon and the loading screen picture are drawn by `tools/make_app_icon.gd`, never by hand in the `.png`. The top of it says how to run it.
 - Graybox visuals only: shapes drawn with `_draw()`. No imported art yet.
 - Never edit the `.godot/` folder.
