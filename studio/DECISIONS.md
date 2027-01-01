@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2027-01-01 | The loading screen shows the game's own picture, which shrinks into its place on the title | Godot's gray screen and the hard cut to the title looked unpolished, and it's the first thing players see | Randall |
 | 2026-12-31 | Give Drift and Echo what Lantern Leap has: a home screen copy with its own icon that opens full screen, and a README for visitors. The game itself stays as tagged | To finish the trilogy to one standard, and catch anything missed, before the studio kit is updated and the intermediate prototypes start | Randall |
 | 2026-12-17 | Write about players kindly and neutrally in the repo, and reword the notes that didn't. Playtest results get that check before they're logged | Students and family can read it once it's public: "it's a good thing to correct now early on in the process" | Randall |
 | 2026-12-17 | Make the repo public once v1.0 is ready, with a README and an MIT license | "I want this work to be available to anyone that comes across it" | Randall |

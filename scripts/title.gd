@@ -57,7 +57,7 @@ func _ready() -> void:
 	if Run.best_ticks >= 0:
 		_add_text("Best  %s" % Run.format_ticks(Run.best_ticks), 30, 570.0)
 	if _in_iphone_browser():
-		_add_note("For full screen: Share, then Add to Home Screen", 24, 640.0)
+		_add_note("For full screen: menu beside the address, Share, Add to Home Screen", 24, 640.0)
 
 	var layer := CanvasLayer.new()
 	add_child(layer)
