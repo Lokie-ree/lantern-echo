@@ -101,10 +101,11 @@ func let_go() -> void:
 
 
 ## Locking a phone drops the page out of full screen, and the page asks for it back on the next
-## tap. iPhones can't do full screen, so there the first tap plays as normal.
+## tap. iPhones can't do full screen, and a copy on the home screen already fills it, so there the
+## first tap plays as normal. (fromHomeScreen is set in the page: html/head_include in export_presets.cfg.)
 func _tap_restores_full_screen() -> bool:
 	return OS.has_feature("web") and JavaScriptBridge.eval(
-		"!document.fullscreenElement && !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)", true)
+		"!window.fromHomeScreen && !document.fullscreenElement && !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)", true)
 
 
 func _finger_down(finger: int, at: Vector2) -> void:

@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-31 | Give Drift and Echo what Lantern Leap has: a home screen copy with its own icon that opens full screen, and a README for visitors. The game itself stays as tagged | To finish the trilogy to one standard, and catch anything missed, before the studio kit is updated and the intermediate prototypes start | Randall |
 | 2026-12-17 | Write about players kindly and neutrally in the repo, and reword the notes that didn't. Playtest results get that check before they're logged | Students and family can read it once it's public: "it's a good thing to correct now early on in the process" | Randall |
 | 2026-12-17 | Make the repo public once v1.0 is ready, with a README and an MIT license | "I want this work to be available to anyone that comes across it" | Randall |
 | 2026-12-16 | Fix the pause: leaving mid-run freezes the run until your next move or call, and the tap that brings back full screen does nothing else | On his phone, unlocking dropped the page out of full screen, and "clicking back in wastes some time". The Brief says a locked screen doesn't ruin a time | Randall |

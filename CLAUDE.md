@@ -31,6 +31,8 @@ Tiny 2D Godot prototype, a loose sequel to Lantern Drift. The design source of t
 - Scripts live in `scripts/`, scenes in `scenes/`. The game starts at `scenes/title.tscn`.
 - Three autoloads: `Run` (clock, catches, best), `Sfx` (every sound, by name), `Touch` (fingers into named actions).
 - The web build lives in `web/`, committed so Vercel can serve it (`vercel.json`). Rebuild it whenever the game changes, then commit it: `"C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe" --headless --path . --export-release "Web" web/index.html`
+- A copy on a phone's home screen reads `web/manifest.webmanifest`, which is written by hand and survives a rebuild. The page's own full screen request is skipped in that copy, because asking brings up Android's message about how to leave. iPhones can't go full screen in the browser at all, so the title tells them how to add it.
+- The icon is drawn by `tools/make_app_icon.gd`, never by hand in the `.png`. The top of it says how to run it.
 - Graybox visuals only: shapes drawn with `_draw()`. No imported art yet.
 - Never edit the `.godot/` folder.
 
@@ -76,4 +78,5 @@ A gate passes only when Randall plays it and says "pass". Never start the next p
 - One change per branch and PR. Propose → Randall signs off → build → verify headless → Randall playtests.
 - Every call Randall makes goes in `studio/DECISIONS.md` the same day (date, decision, why). Don't re-open a logged decision unless Randall asks.
 - Update `studio/PHASE.md` at the end of each sitting.
+- Keep `README.md` current: it's the first thing a visitor sees. When a change affects what players see, the controls or how to run the game, update it in the same PR. Keep how each creature thinks, and the fast lines, out of it, because the game teaches them without words. Its screenshots live in `docs/`, which Godot skips.
 - Players can read this repo. Before logging a playtest, paraphrase anything that judges or singles out a person. No names, initials, or relatives.
